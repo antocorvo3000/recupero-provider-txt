@@ -70,17 +70,19 @@ fn main() -> Result<()> {
     });
 
     let mut snapshot = Snapshot::new();
+    let mut logos = sources::Logos::new();
     let mut updated = 0;
     for (id, result) in results {
-        let result = result.and_then(|values| {
+        let result = result.and_then(|(values, icons)| {
             let addresses: Addresses = values.iter().filter_map(|value| address(value)).collect();
             ensure!(!addresses.is_empty(), "nessun indirizzo valido dichiarato");
-            Ok(addresses)
+            Ok((addresses, icons))
         });
         match result {
-            Ok(addresses) => {
+            Ok((addresses, icons)) => {
                 println!("{id}  {} indirizzi", addresses.len());
                 snapshot.insert(id.clone(), addresses);
+                logos.extend(icons);
                 updated += 1;
             }
             Err(error) => {
@@ -110,6 +112,10 @@ fn main() -> Result<()> {
     let data = serde_json::to_string_pretty(&snapshot)? + "\n";
     write_atomic(Path::new("provider.txt"), list.as_bytes())?;
     write_atomic(Path::new(SNAPSHOT), data.as_bytes())?;
+    if !logos.is_empty() {
+        let index = serde_json::to_string_pretty(&logos)? + "\n";
+        write_atomic(Path::new("provider-logos.json"), index.as_bytes())?;
+    }
     println!(
         "provider.txt  {} URL distinti da {updated}/{} fonti aggiornate",
         urls.len(),

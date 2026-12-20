@@ -3,7 +3,8 @@ use regex::Regex;
 use reqwest::blocking::Client;
 use serde::Deserialize;
 use serde_json::Value;
-use std::{io::Read, path::Path, process::Command};
+use std::{collections::BTreeMap, io::Read, path::Path, process::Command};
+use url::Url;
 
 const MAX_SOURCE_BYTES: u64 = 512 * 1024;
 const KOTLIN_PLAYLIST: &str = r#"(?m)^[ \t]*(?:(?:val|var) (?:iptvUrl|playlistUrl)\s*=\s*|val data\s*=\s*IptvPlaylistParser\(\)\.parseM3U\(app\.get\()"(https?://[^"\s$]+\.m3u8?)""#;
@@ -29,8 +30,10 @@ pub enum Format {
     Corsaronero,
 }
 
+pub type Logos = BTreeMap<String, String>;
+
 impl Kind {
-    pub fn read(&self, id: &str, client: &Client) -> Result<Vec<String>> {
+    pub fn read(&self, id: &str, client: &Client) -> Result<(Vec<String>, Logos)> {
         match self {
             Self::Txt { url } => {
                 let mut bytes = Vec::new();
@@ -42,7 +45,7 @@ impl Kind {
                     .read_to_end(&mut bytes)?;
                 ensure!(bytes.len() as u64 <= MAX_SOURCE_BYTES, "feed troppo grande");
                 let text = std::str::from_utf8(&bytes)?.trim_start_matches('\u{feff}');
-                Ok(text.lines().map(str::to_owned).collect())
+                Ok((text.lines().map(str::to_owned).collect(), Logos::new()))
             }
             Self::Github { format } => {
                 ensure!(
@@ -72,10 +75,123 @@ impl Kind {
                         "HEAD",
                     ],
                 )?;
-                format.read(root)
+                let addresses = format.read(root)?;
+                let logos = if matches!(format, Format::Stream4me) {
+                    stream4me_logos(root).unwrap_or_default()
+                } else {
+                    Logos::new()
+                };
+                Ok((addresses, logos))
             }
         }
     }
+}
+
+fn stream4me_logos(root: &Path) -> Result<Logos> {
+    let data = json(root, "channels.json")?;
+    let mut logos = Logos::new();
+    for group in ["direct", "findhost"] {
+        let Some(channels) = data[group].as_object() else {
+            continue;
+        };
+        for (id, value) in channels {
+            if !id.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_') {
+                continue;
+            }
+            let Ok(profile) = json(root, &format!("channels/{id}.json")) else {
+                continue;
+            };
+            let Some(icon) = profile["thumbnail"].as_str().and_then(stream4me_thumbnail) else {
+                continue;
+            };
+            logos.insert(format!("profile:{id}"), icon.clone());
+            if let Some(host) = value
+                .as_str()
+                .and_then(|value| Url::parse(value).ok())
+                .and_then(|url| url.domain().map(str::to_owned))
+            {
+                logos.insert(host, icon);
+            }
+        }
+    }
+    let paths = git(
+        root,
+        &["ls-tree", "-r", "--name-only", "FETCH_HEAD", "servers"],
+    )?;
+    for path in paths
+        .lines()
+        .filter(|path| path.starts_with("servers/") && path.ends_with(".json"))
+    {
+        let Some(id) = path
+            .strip_prefix("servers/")
+            .and_then(|path| path.strip_suffix(".json"))
+        else {
+            continue;
+        };
+        if !id.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_') {
+            continue;
+        }
+        if let Ok(profile) = json(root, path) {
+            if let Some(icon) = profile["thumbnail"].as_str().and_then(stream4me_thumbnail) {
+                logos.insert(format!("resolver:{id}"), icon);
+            }
+        }
+    }
+    for (id, value) in stream4me_torrent_channels(root) {
+        let Ok(profile) = json(root, &format!("channels/{id}.json")) else {
+            continue;
+        };
+        let Some(icon) = profile["thumbnail"].as_str().and_then(stream4me_thumbnail) else {
+            continue;
+        };
+        if let Some(host) = Url::parse(&value)
+            .ok()
+            .and_then(|url| url.domain().map(str::to_owned))
+        {
+            logos.insert(host, icon);
+        }
+    }
+    Ok(logos)
+}
+
+fn stream4me_torrent_channels(root: &Path) -> Vec<(&'static str, String)> {
+    [
+        ("1337x", r#"(?m)^host\s*=\s*['"](https?://[a-zA-Z0-9.-]+)"#),
+        (
+            "thepiratebay",
+            r#"(?m)^\s*api_url\s*=\s*['"](https?://[a-zA-Z0-9.-]+)/"#,
+        ),
+    ]
+    .into_iter()
+    .flat_map(|(id, pattern)| {
+        captures(
+            pattern,
+            &file(root, &format!("channels/{id}.py")).unwrap_or_default(),
+        )
+        .into_iter()
+        .map(move |url| (id, url))
+    })
+    .collect()
+}
+
+fn stream4me_thumbnail(value: &str) -> Option<String> {
+    if let Ok(url) = Url::parse(value) {
+        return (url.scheme() == "https"
+            && url.domain().is_some()
+            && url.username().is_empty()
+            && url.password().is_none())
+        .then(|| url.into());
+    }
+    if value.is_empty()
+        || !value
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b"._-".contains(&b))
+    {
+        return None;
+    }
+    Some(format!(
+        "https://raw.githubusercontent.com/Stream4me/media/master/resources/thumb/{value}"
+    ))
 }
 
 impl Format {
@@ -87,6 +203,11 @@ impl Format {
                 for section in ["direct", "findhost"] {
                     urls.extend(mapping(&data[section], |_| true)?);
                 }
+                urls.extend(
+                    stream4me_torrent_channels(root)
+                        .into_iter()
+                        .map(|(_, url)| url),
+                );
                 Ok(urls
                     .into_iter()
                     .filter(|url| !url.starts_with("https://www.domainname.de/"))
