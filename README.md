@@ -1,6 +1,6 @@
 # Recupero provider TXT
 
-Il generatore Rust legge i metadati dei progetti e le liste pubblicate in `fonti.json`. Ricava gli indirizzi dichiarati dei provider e li scrive in `provider.txt`. Il TXT è UTF-8 senza BOM, ha un URL HTTP(S) per riga ed elimina i duplicati esatti dopo la normalizzazione. Mantiene i percorsi dichiarati, per esempio quelli di una playlist o di un manifesto. La7, RaiPlay e Mediaset sono esclusi.
+Il generatore Rust legge i metadati dei progetti e le liste pubblicate in `fonti.json`. Ricava gli indirizzi dichiarati dei provider e li scrive in `provider.txt`. Il TXT è UTF-8 senza BOM, con un URL HTTP(S) per riga, separatori CRLF e nessuna riga vuota finale. Gli URL alla radice vengono scritti senza la barra finale. Mantiene i percorsi dichiarati, per esempio quelli di una playlist o di un manifesto, ed elimina i duplicati. La7, RaiPlay e Mediaset sono esclusi.
 
 Lo snapshot conserva gli ultimi indirizzi validi di ciascuna fonte e li riusa se quella fonte smette di rispondere o di pubblicare dati leggibili. Togliendo una fonte da `fonti.json` si toglie anche il suo contributo alla prossima generazione riuscita. Il registro di esecuzione mostra il numero di indirizzi per fonte e riporta gli eventuali errori di lettura. Gli indirizzi nel TXT indicano ciò che le fonti pubblicano. La raggiungibilità, la ricerca per titolo e la riproduzione si verificano nel motore che usa la lista.
 

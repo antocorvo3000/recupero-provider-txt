@@ -1,2 +1,2 @@
-provider.txt text eol=lf
+provider.txt -text whitespace=cr-at-eol
 snapshot.json text eol=lf

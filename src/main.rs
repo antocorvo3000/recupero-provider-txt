@@ -167,8 +167,16 @@ fn render(urls: &Addresses) -> Result<String> {
     ensure!(urls.len() <= MAX_URLS, "La lista supera {MAX_URLS} URL");
     let list = urls
         .iter()
-        .map(|url| format!("{url}\n"))
-        .collect::<String>();
+        .map(|url| {
+            url.strip_suffix('/')
+                .filter(|root| {
+                    root.split_once("://")
+                        .is_some_and(|(_, host)| !host.contains('/'))
+                })
+                .unwrap_or(url)
+        })
+        .collect::<Vec<_>>()
+        .join("\r\n");
     ensure!(list.len() <= MAX_BYTES, "La lista supera 256 KiB");
     Ok(list)
 }
@@ -215,11 +223,15 @@ mod tests {
     }
 
     #[test]
-    fn renders_one_address_per_line_with_a_final_newline() {
-        let urls = Addresses::from(["https://archive.org/".into(), "https://www.arte.tv/".into()]);
+    fn renders_raw_feed_without_a_trailing_newline_or_root_slashes() {
+        let urls = Addresses::from([
+            "https://archive.org/".into(),
+            "https://www.arte.tv/catalog/".into(),
+            "https://www.arte.tv/list.m3u".into(),
+        ]);
         assert_eq!(
             render(&urls).unwrap(),
-            "https://archive.org/\nhttps://www.arte.tv/\n"
+            "https://archive.org\r\nhttps://www.arte.tv/catalog/\r\nhttps://www.arte.tv/list.m3u"
         );
         assert!(render(&Addresses::new()).is_err());
         let oversized = (0..=MAX_URLS)
