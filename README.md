@@ -22,3 +22,5 @@ https://raw.githubusercontent.com/antocorvo3000/recupero-provider-txt/main/provi
 ```
 
 Il motore desktop accetta lo stesso URL come feed oppure il TXT come file di input.
+
+Il file \`provider-logos.json\` contiene le icone dichiarate dai profili e dai resolver delle fonti. L'app legge questo indice dalla stessa cartella del TXT.

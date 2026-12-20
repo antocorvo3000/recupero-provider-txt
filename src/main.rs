@@ -82,7 +82,9 @@ fn main() -> Result<()> {
             Ok((addresses, icons)) => {
                 println!("{id}  {} indirizzi", addresses.len());
                 snapshot.insert(id.clone(), addresses);
-                logos.extend(icons);
+                for (id, icon) in icons {
+                    logos.entry(id).or_insert(icon);
+                }
                 updated += 1;
             }
             Err(error) => {

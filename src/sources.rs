@@ -76,15 +76,87 @@ impl Kind {
                     ],
                 )?;
                 let addresses = format.read(root)?;
-                let logos = if matches!(format, Format::Stream4me) {
-                    stream4me_logos(root).unwrap_or_default()
-                } else {
-                    Logos::new()
+                let logos = match format {
+                    Format::Stream4me => stream4me_logos(root).unwrap_or_default(),
+                    Format::Cloudstream => cloudstream_logos(root).unwrap_or_default(),
+                    _ => Logos::new(),
                 };
                 Ok((addresses, logos))
             }
         }
     }
+}
+
+fn cloudstream_logos(root: &Path) -> Result<Logos> {
+    let declarations = git(
+        root,
+        &[
+            "grep",
+            "-I",
+            "-n",
+            "-E",
+            "(mainUrl|DEFAULT_(BASE|SITE)_URL).*https?://",
+            "FETCH_HEAD",
+            "--",
+            "*.kt",
+            ":(exclude,icase,glob)**/extractors/**",
+            ":(exclude,icase,glob)**/*extractor*.kt",
+            ":(exclude,icase,glob)**/test/**",
+        ],
+    )?;
+    let icon_lines = git(
+        root,
+        &[
+            "grep",
+            "-I",
+            "-n",
+            "-E",
+            "iconUrl[[:blank:]]*=",
+            "FETCH_HEAD",
+            "--",
+            "*.gradle.kts",
+        ],
+    )?;
+    let key = |line: &str| {
+        let line = line.strip_prefix("FETCH_HEAD:")?;
+        let mut parts = line.splitn(3, ':');
+        let project = parts.next()?.split_once('/')?.0.to_owned();
+        parts.next()?;
+        Some((project, parts.next()?.to_owned()))
+    };
+    let icon_pattern = Regex::new(r#"^\s*iconUrl\s*=\s*"(https://[^"\s$]+)""#)?;
+    let published: Logos = icon_lines
+        .lines()
+        .filter_map(key)
+        .filter_map(|(project, line)| {
+            let icon = icon_pattern
+                .captures(&line)?
+                .get(1)?
+                .as_str()
+                .replace("%size%", "128");
+            let parsed = Url::parse(&icon).ok()?;
+            (parsed.scheme() == "https"
+                && parsed.domain().is_some()
+                && parsed.username().is_empty()
+                && parsed.password().is_none())
+            .then_some((project, icon))
+        })
+        .collect();
+    let mut logos = Logos::new();
+    for (project, line) in declarations.lines().filter_map(key) {
+        let Some(icon) = published.get(&project) else {
+            continue;
+        };
+        for value in captures(KOTLIN_DECLARATION, &line) {
+            if let Some(host) = Url::parse(&value)
+                .ok()
+                .and_then(|url| url.domain().map(str::to_owned))
+            {
+                logos.entry(host).or_insert_with(|| icon.clone());
+            }
+        }
+    }
+    Ok(logos)
 }
 
 fn stream4me_logos(root: &Path) -> Result<Logos> {
