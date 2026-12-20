@@ -1,0 +1,15 @@
+[
+  {"id":"EPGItalia", "type":"txt", "url":"https://www.epgitalia.tv/listaveezie"},
+  {"id":"Infotelematico", "type":"txt", "url":"https://pastebin.com/raw/2H8u433W"},
+  {"id":"Stream4me/addon", "type":"github", "format":"stream4me"},
+  {"id":"qwertyuiop8899/streamvix", "type":"github", "format":"streamvix"},
+  {"id":"DieGon7771/ItaliaInStreaming", "type":"github", "format":"cloudstream"},
+  {"id":"Gian-Fr/ItalianProvider", "type":"github", "format":"cloudstream"},
+  {"id":"doGior/doGiorsHadEnough", "type":"github", "format":"cloudstream"},
+  {"id":"recloudstream/extensions", "type":"github", "format":"cloudstream"},
+  {"id":"alfanowski/Streamload", "type":"github", "format":"streamload"},
+  {"id":"EdoardoFiore/StreamingCommunity-downloader", "type":"github", "format":"downloader"},
+  {"id":"KastroMugnaio/StreamingCommunity_api", "type":"github", "format":"streamingcommunity_api"},
+  {"id":"TheBeastLT/torrentio-scraper", "type":"github", "format":"torrentio"},
+  {"id":"riklus/ilcorsaronero-stremio-addon", "type":"github", "format":"corsaronero"}
+]

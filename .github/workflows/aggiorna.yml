@@ -1,0 +1,45 @@
+name: Aggiorna lista provider
+
+on:
+  schedule:
+    - cron: '27 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/aggiorna.yml
+      - Cargo.toml
+      - Cargo.lock
+      - fonti.json
+      - src/**
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aggiorna-provider
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+      - name: Prepara Rust
+        run: rustup toolchain install stable --profile minimal
+      - name: Verifica il generatore
+        run: cargo +stable test --locked
+      - name: Aggiorna il TXT
+        run: cargo +stable run --locked
+      - name: Salva la lista aggiornata
+        run: |
+          git add -- provider.txt snapshot.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Aggiorna la lista provider'
+          git push origin HEAD:main
