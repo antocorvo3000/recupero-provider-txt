@@ -1,43 +1,444 @@
 {
   "providers": {
+    "1337x.to": "1337x",
+    "action.direttecommunity.online": "calciostreaming",
+    "altadefinizione-01.stream": "altadefinizione01",
+    "altadefinizione-01.ws": "altadefinizione01",
+    "altadefinizione.autos": "altadefinizione_kotlin",
+    "altadefinizionegratis.center": "altadefinizione_kotlin",
     "altadefinizionestreaming.tv": "altadefinizione",
+    "altadefinizionex.ink": "altadefinizioneclick",
+    "animeforce.it": "animeforce",
     "animesaturn.cx": "animesaturn",
     "animesaturn.net": "animesaturn",
+    "animesaturn.tv": "animesaturn",
+    "animeunion.tv": "animeunion",
+    "animeunity.cv": "animeunity",
+    "animeunity.cx": "animeunity",
     "animeunity.so": "animeunity",
     "animeworld.ac": "animeworld",
+    "animeworld.so": "animeworld",
+    "aniplay.co": "aniplay",
+    "api.dailymotion.com": "dailymotion",
+    "apibay.org": "thepiratebay",
+    "archive.org": "internetarchive",
+    "arte.tv": "arte",
+    "bt4gprx.com": "bt4g",
+    "calciostreaming.me": "calciostreaming",
+    "casa-cinema.best": "casacinema",
+    "casacinema.media": "casacinema_kotlin",
+    "cb01.exchange": "cineblog",
     "cb01net.lol": "cb01",
+    "cb01new.one": "cb01anime",
+    "cb01uno.today": "cb01",
+    "cb01uno.uno": "cb01",
+    "cine-blog01.one": "cineblog001",
     "cinemacity.cc": "cinemacity",
+    "cinemalibero.cafe": "cinemalibero",
+    "cinestore.cinetecadibologna.it": "cinetecadibologna",
+    "daddylive.dad": "daddylive",
+    "db.corsaroviola.dpdns.org": "ilcorsaroviola",
+    "dinostreaming.it": "dinostreaming",
+    "discoveryplus.com": "discoveryplus",
+    "dlhd.dad": "daddylive",
     "dlstreams.pk": "dlhd",
+    "eurostream.buzz": "eurostreaming",
+    "eurostreaming.money": "eurostreaming",
     "evrostreamings.lol": "eurostreaming",
+    "film-streaming-ita.cam": "filmstreaming",
+    "filmpertutti.app": "filmpertutti",
+    "finale.direttecommunity.online": "calciostreaming",
     "guarda-serie.ovh": "guardaserie",
     "guardahd.stream": "guardahd",
     "guardaplay.autos": "guardaflix",
     "guardaserietv.autos": "guardaserie",
+    "guardaserietv.sale": "guardaserie",
+    "guardaseriex.bid": "eurostreaming_actor",
     "guardoserie.space": "guardoserie",
     "guardoseries.autos": "guardoserie",
+    "hd4me.net": "hd4me",
     "icv.stremio-italia.eu": "ilcorsaroviola",
+    "il-geniodellostreaming.one": "ilgeniodellostreaming_cam",
+    "il-geniodellostreaming.pics": "ilgeniodellostreaming",
     "ilcorsaronero.link": "ilcorsaronero",
+    "ilgeniodellostreaming.diy": "ilgeniodellostreaming",
+    "inv.nadeko.net": "invidious",
+    "italia-film.lifestyle": "italiafilm",
+    "justwatch.com": "justwatch",
+    "lordchannel.net": "lordchannel",
     "mostraguarda.stream": "guardahd",
+    "mtv.com": "paramount",
+    "nebula.tv": "nebula",
+    "onlineserietv.com": "onlineserietv",
     "onlineserietv.lol": "toonitalia",
+    "piratestreaming.design": "piratestreaming",
+    "pluto.tv": "plutotv",
+    "raw.githubusercontent.com": "freetv",
+    "simkl.com": "simkl",
+    "streamingcommunity.prof": "streamingcommunity",
+    "streamingcommunity.report": "streamingcommunity",
+    "streamingcommunityz.here": "streamingcommunity",
+    "streamingita.homes": "streamingita",
+    "streamingunity.fun": "streamingcommunity",
+    "tanti-film.blog": "tantifilm",
+    "tantifilm.casa": "tantifilm",
+    "toonitalia.green": "toonitalia",
     "toonitalia.xyz": "toonitalia",
     "torrentio.strem.fun": "torrentio",
+    "twitch.tv": "twitch",
     "v.vidxgo.co": "vidxgo",
     "vavoo.to": "vavoo",
-    "vixsrc.to": "vixsrc"
+    "vixsrc.to": "vixsrc",
+    "watch.plex.tv": "plexwatch",
+    "youtube.com": "youtube"
   },
   "video": {
+    "ahvsh.com": "streamhide",
     "audinifer": "streamhg",
     "d000d.com": "doodstream",
+    "deltabit.co": "deltabit",
     "dhcplay": "streamhg",
     "dhtpre": "streamhg",
     "dood.to": "doodstream",
     "dood.watch": "doodstream",
     "doodstream.co": "doodstream",
+    "dr0pstream.com": "dropload",
+    "filemoon.sx": "filemoon",
     "listeamed": "streamhg",
+    "m1xdrop.net": "mixdrop",
+    "miixdrop.net": "mixdrop",
+    "mixdrop.ag": "mixdrop",
+    "onlystream.tv": "onlystream",
+    "playtube.ws": "playtube",
+    "sendvid.com": "sendvid",
     "smoothpre": "streamhg",
+    "streamas.cloud": "streamsb",
     "streamhg": "streamhg",
+    "streamlare.com": "streamlare",
+    "streamta.pe": "streamtape",
+    "streamtape.com": "streamtape",
+    "supervideo.cc": "supervideo",
+    "upstream.to": "upstream",
+    "uqload.com": "uqload",
+    "userload.co": "userload",
+    "vcstream.to": "vidcloud",
+    "vidcloud.ru": "vidcloud",
     "vidhide": "streamhg",
     "vidhidepro": "streamhg",
-    "vidhidevip": "streamhg"
+    "vidhidevip": "streamhg",
+    "vidmoly.net": "vidmoly",
+    "vixsrc.to": "vixsrc",
+    "voe.sx": "voe",
+    "wolfstream.tv": "wolfstream"
+  },
+  "video_mirrors": {
+    "filemoon": [
+      "filemoon.sx"
+    ],
+    "mixdrop": [
+      "m1xdrop.net",
+      "mixdrop.ag"
+    ],
+    "streamtape": [
+      "streamta.pe"
+    ],
+    "supervideo": [
+      "supervideo.cc"
+    ]
+  },
+  "candidates": {
+    "1337x.to": [
+      "1337x"
+    ],
+    "action.direttecommunity.online": [
+      "calciostreaming"
+    ],
+    "altadefinizione-01.stream": [
+      "altadefinizione01"
+    ],
+    "altadefinizione-01.ws": [
+      "altadefinizione01"
+    ],
+    "altadefinizione.autos": [
+      "altadefinizione_kotlin"
+    ],
+    "altadefinizionegratis.center": [
+      "altadefinizione_kotlin"
+    ],
+    "altadefinizionestreaming.tv": [
+      "altadefinizione"
+    ],
+    "altadefinizionex.ink": [
+      "altadefinizioneclick"
+    ],
+    "animeforce.it": [
+      "animeforce"
+    ],
+    "animesaturn.cx": [
+      "animesaturn"
+    ],
+    "animesaturn.net": [
+      "animesaturn"
+    ],
+    "animesaturn.tv": [
+      "animesaturn"
+    ],
+    "animeunion.tv": [
+      "animeunion"
+    ],
+    "animeunity.cv": [
+      "animeunity"
+    ],
+    "animeunity.cx": [
+      "animeunity"
+    ],
+    "animeunity.so": [
+      "animeunity"
+    ],
+    "animeworld.ac": [
+      "animeworld",
+      "dreamsub"
+    ],
+    "animeworld.so": [
+      "animeworld"
+    ],
+    "aniplay.co": [
+      "aniplay"
+    ],
+    "api.dailymotion.com": [
+      "dailymotion"
+    ],
+    "apibay.org": [
+      "thepiratebay"
+    ],
+    "archive.org": [
+      "internetarchive"
+    ],
+    "arte.tv": [
+      "arte"
+    ],
+    "bt4gprx.com": [
+      "bt4g"
+    ],
+    "calciostreaming.me": [
+      "calciostreaming"
+    ],
+    "casa-cinema.best": [
+      "casacinema"
+    ],
+    "casacinema.media": [
+      "casacinema_kotlin"
+    ],
+    "cb01.exchange": [
+      "cineblog"
+    ],
+    "cb01net.lol": [
+      "cb01"
+    ],
+    "cb01new.one": [
+      "cb01anime"
+    ],
+    "cb01uno.today": [
+      "cb01"
+    ],
+    "cb01uno.uno": [
+      "cb01"
+    ],
+    "cine-blog01.one": [
+      "cineblog001"
+    ],
+    "cinemacity.cc": [
+      "cinemacity"
+    ],
+    "cinemalibero.cafe": [
+      "cinemalibero"
+    ],
+    "cinestore.cinetecadibologna.it": [
+      "cinetecadibologna"
+    ],
+    "daddylive.dad": [
+      "daddylive"
+    ],
+    "db.corsaroviola.dpdns.org": [
+      "ilcorsaroviola"
+    ],
+    "dinostreaming.it": [
+      "dinostreaming"
+    ],
+    "discoveryplus.com": [
+      "discoveryplus"
+    ],
+    "dlhd.dad": [
+      "daddylive"
+    ],
+    "dlstreams.pk": [
+      "dlhd"
+    ],
+    "eurostream.buzz": [
+      "eurostreaming"
+    ],
+    "eurostreaming.money": [
+      "eurostreaming"
+    ],
+    "evrostreamings.lol": [
+      "eurostreaming"
+    ],
+    "film-streaming-ita.cam": [
+      "filmstreaming"
+    ],
+    "filmpertutti.app": [
+      "filmpertutti"
+    ],
+    "finale.direttecommunity.online": [
+      "calciostreaming"
+    ],
+    "guarda-serie.ovh": [
+      "guardaserie"
+    ],
+    "guardahd.stream": [
+      "guardahd"
+    ],
+    "guardaplay.autos": [
+      "guardaflix",
+      "guardaplay"
+    ],
+    "guardaserietv.autos": [
+      "guardaserie"
+    ],
+    "guardaserietv.sale": [
+      "guardaserie"
+    ],
+    "guardaseriex.bid": [
+      "eurostreaming_actor",
+      "guardaseriecam"
+    ],
+    "guardoserie.space": [
+      "guardoserie"
+    ],
+    "guardoseries.autos": [
+      "guardoserie"
+    ],
+    "hd4me.net": [
+      "hd4me"
+    ],
+    "icv.stremio-italia.eu": [
+      "ilcorsaroviola"
+    ],
+    "il-geniodellostreaming.one": [
+      "ilgeniodellostreaming_cam"
+    ],
+    "il-geniodellostreaming.pics": [
+      "ilgeniodellostreaming"
+    ],
+    "ilcorsaronero.link": [
+      "ilcorsaronero",
+      "corsaronero_kotlin"
+    ],
+    "ilgeniodellostreaming.diy": [
+      "ilgeniodellostreaming"
+    ],
+    "inv.nadeko.net": [
+      "invidious"
+    ],
+    "italia-film.lifestyle": [
+      "italiafilm"
+    ],
+    "justwatch.com": [
+      "justwatch"
+    ],
+    "lordchannel.net": [
+      "lordchannel"
+    ],
+    "mostraguarda.stream": [
+      "guardahd"
+    ],
+    "mtv.com": [
+      "paramount"
+    ],
+    "nebula.tv": [
+      "nebula"
+    ],
+    "onlineserietv.com": [
+      "onlineserietv"
+    ],
+    "onlineserietv.lol": [
+      "toonitalia",
+      "onlineserietv"
+    ],
+    "piratestreaming.design": [
+      "piratestreaming"
+    ],
+    "pluto.tv": [
+      "plutotv"
+    ],
+    "raw.githubusercontent.com": [
+      "freetv",
+      "iptvorg"
+    ],
+    "simkl.com": [
+      "simkl"
+    ],
+    "streamingcommunity.prof": [
+      "streamingcommunity"
+    ],
+    "streamingcommunity.report": [
+      "streamingcommunity"
+    ],
+    "streamingcommunityz.here": [
+      "streamingcommunity"
+    ],
+    "streamingita.homes": [
+      "streamingita"
+    ],
+    "streamingunity.fun": [
+      "streamingcommunity"
+    ],
+    "tanti-film.blog": [
+      "tantifilm"
+    ],
+    "tantifilm.casa": [
+      "tantifilm"
+    ],
+    "toonitalia.green": [
+      "toonitalia"
+    ],
+    "toonitalia.xyz": [
+      "toonitalia"
+    ],
+    "torrentio.strem.fun": [
+      "torrentio"
+    ],
+    "twitch.tv": [
+      "twitch"
+    ],
+    "v.vidxgo.co": [
+      "vidxgo"
+    ],
+    "vavoo.to": [
+      "vavoo"
+    ],
+    "vixsrc.to": [
+      "vixsrc",
+      "streamingcommunity"
+    ],
+    "watch.plex.tv": [
+      "plexwatch"
+    ],
+    "youtube.com": [
+      "youtube"
+    ]
+  },
+  "revisions": {
+    "DieGon7771/ItaliaInStreaming": "e0f50d150414d55522283cb274f043407eecafa6",
+    "EdoardoFiore/StreamingCommunity-downloader": "59c0ba841ec97b93792691d3924cedaa07afc7f3",
+    "Gian-Fr/ItalianProvider": "4db51cdbdbd2ac2528e0fda6fd824a1338d7bac0",
+    "KastroMugnaio/StreamingCommunity_api": "5466d71e5774c17ad90be78af4f82550978f3eb4",
+    "Stream4me/addon": "acdf25e5af51b98d5f9e4e28a1e7effc5930458b",
+    "TheBeastLT/torrentio-scraper": "4c27553ad72fb195b93dae09c499d4cfca0ae453",
+    "Viren070/AIOStreams": "8ef5bfbf4f8cde7479b7173c1df938ff0c96d01a",
+    "doGior/doGiorsHadEnough": "d37a15bd58385e025898fb0c3cc7b28cadfc2286",
+    "qwertyuiop8899/streamvix": "b87a248c3a17f430547d84b6c2088d365275d22f",
+    "recloudstream/extensions": "cf16b3b45cda911a36ddca69f9acbe4763c6a4b1",
+    "riklus/ilcorsaronero-stremio-addon": "7ec5d7c55f326039b92629a2085e8bf1721a3c1f"
   }
 }

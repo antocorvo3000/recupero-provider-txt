@@ -37,6 +37,12 @@ pub type Logos = BTreeMap<String, String>;
 pub struct Profiles {
     pub providers: BTreeMap<String, String>,
     pub video: BTreeMap<String, String>,
+    #[serde(default)]
+    pub video_mirrors: BTreeMap<String, Vec<String>>,
+    #[serde(default)]
+    pub candidates: BTreeMap<String, Vec<String>>,
+    #[serde(default)]
+    pub revisions: BTreeMap<String, String>,
 }
 
 impl Profiles {
@@ -47,6 +53,25 @@ impl Profiles {
         for (domain, resolver) in other.video {
             self.video.entry(domain).or_insert(resolver);
         }
+        for (resolver, hosts) in other.video_mirrors {
+            let known = self.video_mirrors.entry(resolver).or_default();
+            for host in hosts {
+                if !known.contains(&host) {
+                    known.push(host);
+                }
+            }
+        }
+        for (domain, profiles) in other.candidates {
+            let known = self.candidates.entry(domain).or_default();
+            for profile in profiles {
+                if !known.contains(&profile) {
+                    known.push(profile);
+                }
+            }
+        }
+        for (source, revision) in other.revisions {
+            self.revisions.entry(source).or_insert(revision);
+        }
     }
 
     fn provider(&mut self, value: &str, profile: &str) {
@@ -54,9 +79,14 @@ impl Profiles {
             .and_then(|url| Url::parse(&url).ok())
             .and_then(|url| url.domain().map(str::to_owned));
         if let Some(domain) = domain {
+            let domain = domain.trim_start_matches("www.").to_owned();
             self.providers
-                .entry(domain.trim_start_matches("www.").to_owned())
+                .entry(domain.clone())
                 .or_insert_with(|| profile.to_owned());
+            let alternatives = self.candidates.entry(domain).or_default();
+            if !alternatives.iter().any(|known| known == profile) {
+                alternatives.push(profile.to_owned());
+            }
         }
     }
 }
@@ -114,7 +144,11 @@ impl Kind {
                     Format::Cloudstream => cloudstream_logos(root).unwrap_or_default(),
                     _ => Logos::new(),
                 };
-                let profiles = stremio_profiles(format, root, &addresses)?;
+                let mut profiles = source_profiles(format, root, &addresses)?;
+                profiles.revisions.insert(
+                    id.to_owned(),
+                    git(root, &["rev-parse", "FETCH_HEAD"])?.trim().to_owned(),
+                );
                 Ok((addresses, logos, profiles))
             }
         }
@@ -138,9 +172,65 @@ fn streamvix_public_defaults(root: &Path) -> Vec<(&'static str, String)> {
     }).collect()
 }
 
-fn stremio_profiles(format: &Format, root: &Path, addresses: &[String]) -> Result<Profiles> {
+fn source_profiles(format: &Format, root: &Path, addresses: &[String]) -> Result<Profiles> {
     let mut profiles = Profiles::default();
     match format {
+        Format::Stream4me => {
+            let data = json(root, "channels.json")?;
+            if let Some(entries) = data["direct"].as_object() {
+                for (id, value) in entries {
+                    for address in scalar_or_list(value) {
+                        profiles.provider(address, id);
+                    }
+                }
+            }
+            for (id, address) in stream4me_torrent_channels(root) {
+                profiles.provider(&address, id);
+            }
+            for server in STREAM4ME_VIDEO_SERVERS {
+                if let Ok(data) = json(root, &format!("servers/{server}.json")) {
+                    for (host, resolver) in stream4me_video_domains(server, &data) {
+                        profiles.video.insert(host, resolver);
+                    }
+                    let mirrors = stream4me_video_mirrors(server, &data);
+                    if !mirrors.is_empty() {
+                        profiles.video_mirrors.insert((*server).to_owned(), mirrors);
+                    }
+                }
+            }
+        }
+        Format::Cloudstream => {
+            let declarations = cloudstream_source_lines(root)?;
+            for (module, source_path, line) in declarations.lines().filter_map(cloudstream_line) {
+                let profile = cloudstream_profile(module, source_path);
+                for address in captures(KOTLIN_DECLARATION, line) {
+                    profiles.provider(&address, &profile);
+                }
+            }
+        }
+        Format::Streamload => {
+            let data = json(root, "domains.json")?;
+            if let Some(services) = data["services"].as_object() {
+                for (id, service) in services {
+                    for address in scalar_or_list(&service["primary"])
+                        .into_iter()
+                        .chain(scalar_or_list(&service["fallbacks"]))
+                    {
+                        profiles.provider(address, id);
+                    }
+                }
+            }
+        }
+        Format::Downloader | Format::StreamingcommunityApi => {
+            let profile = if matches!(format, Format::Downloader) {
+                "animeunity"
+            } else {
+                "streamingcommunity"
+            };
+            for address in addresses {
+                profiles.provider(address, profile);
+            }
+        }
         Format::Streamvix => {
             for path in ["config/domains.json", "config/provider_urls.json"] {
                 let data = json(root, path)?;
@@ -192,9 +282,107 @@ fn stremio_profiles(format: &Format, root: &Path, addresses: &[String]) -> Resul
                 profiles.provider(address, id);
             }
         }
-        _ => {}
     }
     Ok(profiles)
+}
+
+const STREAM4ME_VIDEO_SERVERS: &[&str] = &[
+    "clipwatching",
+    "deltabit",
+    "doodstream",
+    "dropload",
+    "filemoon",
+    "lulustream",
+    "maxstream",
+    "mixdrop",
+    "mp4upload",
+    "onlystream",
+    "playtube",
+    "sendvid",
+    "streamhide",
+    "streamhg",
+    "streamlare",
+    "streamruby",
+    "streamsb",
+    "streamtape",
+    "streamwish",
+    "streamz",
+    "supervideo",
+    "turbovid",
+    "upstream",
+    "uqload",
+    "userload",
+    "vidcloud",
+    "vidhide",
+    "vidmoly",
+    "vidoza",
+    "vixcloud",
+    "vixsrc",
+    "voe",
+    "vupplayer",
+    "wolfstream",
+    "wstream",
+];
+
+fn stream4me_video_domains(server: &str, data: &Value) -> Vec<(String, String)> {
+    if data["active"].as_bool() != Some(true) {
+        return Vec::new();
+    }
+    let resolver = if server == "vidhide" {
+        "streamhg"
+    } else {
+        server
+    };
+    let literal =
+        Regex::new(r"^(?:\(https\?://|https\?://|\()?([a-z0-9-]+(?:\\.[a-z0-9-]+)+)/").unwrap();
+    data.pointer("/find_videos/patterns")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .flat_map(|entry| {
+            let target = entry["url"]
+                .as_str()
+                .and_then(|value| Url::parse(value).ok())
+                .filter(|url| {
+                    url.scheme() == "https" && url.username().is_empty() && url.password().is_none()
+                })
+                .and_then(|url| url.domain().map(str::to_owned));
+            let input = entry["pattern"]
+                .as_str()
+                .and_then(|value| literal.captures(value))
+                .map(|parts| parts[1].replace(r"\.", "."));
+            target.into_iter().chain(input)
+        })
+        .filter(|host| host.contains('.'))
+        .map(|host| (host, resolver.to_owned()))
+        .collect()
+}
+
+// Import only declared /e/ URLs with a single captured public video identifier.
+fn stream4me_video_mirrors(server: &str, data: &Value) -> Vec<String> {
+    if data["active"].as_bool() != Some(true)
+        || !matches!(server, "filemoon" | "mixdrop" | "streamtape" | "supervideo")
+    {
+        return Vec::new();
+    }
+    let template = Regex::new(r"^https://([a-z0-9-]+(?:\.[a-z0-9-]+)+)/e/\\1$").unwrap();
+    let mut hosts = Vec::new();
+    for value in data
+        .pointer("/find_videos/patterns")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+    {
+        if let Some(parts) = value["url"]
+            .as_str()
+            .and_then(|value| template.captures(value))
+        {
+            if !hosts.iter().any(|host| host == &parts[1]) {
+                hosts.push(parts[1].to_owned());
+            }
+        }
+    }
+    hosts
 }
 
 fn scalar_or_list(value: &Value) -> Vec<&str> {
@@ -237,8 +425,8 @@ fn corsaroviola_defaults(text: &str) -> Result<Vec<String>> {
     Ok(captures(r"https://([a-zA-Z0-9.-]+)", values))
 }
 
-fn cloudstream_logos(root: &Path) -> Result<Logos> {
-    let declarations = git(
+fn cloudstream_source_lines(root: &Path) -> Result<String> {
+    git(
         root,
         &[
             "grep",
@@ -253,7 +441,35 @@ fn cloudstream_logos(root: &Path) -> Result<Logos> {
             ":(exclude,icase,glob)**/*extractor*.kt",
             ":(exclude,icase,glob)**/test/**",
         ],
-    )?;
+    )
+}
+
+fn cloudstream_line(line: &str) -> Option<(&str, &str, &str)> {
+    let mut parts = line.strip_prefix("FETCH_HEAD:")?.splitn(3, ':');
+    let path = parts.next()?;
+    let module = path.split_once('/')?.0;
+    parts.next()?;
+    Some((module, path, parts.next()?))
+}
+
+fn cloudstream_profile(module: &str, path: &str) -> String {
+    let module: String = module
+        .bytes()
+        .filter(u8::is_ascii_alphanumeric)
+        .map(|byte| byte.to_ascii_lowercase() as char)
+        .collect();
+    let profile = module.strip_suffix("provider").unwrap_or(&module);
+    match profile {
+        "altadefinizione" if path.ends_with("AltaDefinizioneV2.kt") => "altadefinizione01".into(),
+        "altadefinizione" => "altadefinizione_kotlin".into(),
+        "casacinema" => "casacinema_kotlin".into(),
+        "corsaronero" => "corsaronero_kotlin".into(),
+        _ => profile.into(),
+    }
+}
+
+fn cloudstream_logos(root: &Path) -> Result<Logos> {
+    let declarations = cloudstream_source_lines(root)?;
     let icon_lines = git(
         root,
         &[
@@ -268,11 +484,7 @@ fn cloudstream_logos(root: &Path) -> Result<Logos> {
         ],
     )?;
     let key = |line: &str| {
-        let line = line.strip_prefix("FETCH_HEAD:")?;
-        let mut parts = line.splitn(3, ':');
-        let project = parts.next()?.split_once('/')?.0.to_owned();
-        parts.next()?;
-        Some((project, parts.next()?.to_owned()))
+        cloudstream_line(line).map(|(module, _, value)| (module.to_owned(), value.to_owned()))
     };
     let icon_pattern = Regex::new(r#"^\s*iconUrl\s*=\s*"(https://[^"\s$]+)""#)?;
     let published: Logos = icon_lines
@@ -615,6 +827,20 @@ mod tests {
             video_hosts("streamhg", "streamhg|newhost|[a-z]"),
             ["streamhg", "newhost"]
         );
+    }
+
+    #[test]
+    fn accepts_only_plain_public_embed_templates() {
+        let data = serde_json::json!({"active": true, "find_videos": {"patterns": [
+            {"pattern": r"old\.example/e/([a-z0-9]+)", "url": r"https://new.example/e/\1"},
+            {"url": r"https://new.example/api/\1"},
+            {"url": r"https://new.example/e/\1?other=x"},
+            {"url": r"https://\1/e/\2"}
+        ]}});
+        assert_eq!(stream4me_video_mirrors("mixdrop", &data), ["new.example"]);
+        assert!(stream4me_video_mirrors("unknown", &data).is_empty());
+        let domains = stream4me_video_domains("mixdrop", &data);
+        assert!(domains.iter().any(|(domain, _)| domain == "old.example"));
     }
 
     #[test]

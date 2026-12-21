@@ -125,6 +125,10 @@ fn main() -> Result<()> {
         write_atomic(Path::new("provider-logos.json"), index.as_bytes())?;
     }
     // Keep mappings for domains still present in the feed when a source is temporarily unavailable.
+    let mut previous_profiles = previous_profiles;
+    previous_profiles
+        .candidates
+        .retain(|host, _| !profiles.candidates.contains_key(host));
     profiles.merge(previous_profiles);
     let known_domains: BTreeSet<_> = urls
         .iter()
@@ -137,6 +141,9 @@ fn main() -> Result<()> {
         .collect();
     profiles
         .providers
+        .retain(|host, _| known_domains.contains(host));
+    profiles
+        .candidates
         .retain(|host, _| known_domains.contains(host));
     let index = serde_json::to_string_pretty(&profiles)? + "\n";
     write_atomic(Path::new("provider-profiles.json"), index.as_bytes())?;

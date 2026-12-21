@@ -26,4 +26,4 @@ Il motore desktop accetta lo stesso URL come feed oppure il TXT come file di inp
 Il file \`provider-logos.json\` contiene le icone dichiarate dai profili e dai resolver delle fonti. L'app legge questo indice dalla stessa cartella del TXT.
 
 
-Il file `provider-profiles.json` associa i domini dichiarati da Streamvix, Torrentio e dagli addon Corsaro ai profili del motore. Include anche gli alias pubblici dichiarati dagli estrattori Streamvix supportati. L'app legge l'indice dalla cartella del TXT e applica le associazioni agli adattatori Rust disponibili.
+Il file `provider-profiles.json` pubblica i profili dei domini, i parser candidati dichiarati dalle fonti, gli alias e i mirror pubblici dei server video supportati, e le revisioni GitHub lette. L'app aggiorna le associazioni dalla stessa cartella del TXT. Le fonti forniscono metadati che il motore applica agli adattatori Rust disponibili. Le variazioni del codice degli adattatori richiedono una build.
