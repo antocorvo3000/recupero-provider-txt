@@ -35,7 +35,7 @@ jobs:
         run: cargo +stable run --locked
       - name: Salva la lista aggiornata
         run: |
-          git add -- provider.txt snapshot.json provider-logos.json
+          git add -- provider.txt snapshot.json provider-logos.json provider-profiles.json
           if git diff --cached --quiet; then
             exit 0
           fi

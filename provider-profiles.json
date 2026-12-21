@@ -1,0 +1,43 @@
+{
+  "providers": {
+    "altadefinizionestreaming.tv": "altadefinizione",
+    "animesaturn.cx": "animesaturn",
+    "animesaturn.net": "animesaturn",
+    "animeunity.so": "animeunity",
+    "animeworld.ac": "animeworld",
+    "cb01net.lol": "cb01",
+    "cinemacity.cc": "cinemacity",
+    "dlstreams.pk": "dlhd",
+    "evrostreamings.lol": "eurostreaming",
+    "guarda-serie.ovh": "guardaserie",
+    "guardahd.stream": "guardahd",
+    "guardaplay.autos": "guardaflix",
+    "guardaserietv.autos": "guardaserie",
+    "guardoserie.space": "guardoserie",
+    "guardoseries.autos": "guardoserie",
+    "icv.stremio-italia.eu": "ilcorsaroviola",
+    "ilcorsaronero.link": "ilcorsaronero",
+    "mostraguarda.stream": "guardahd",
+    "onlineserietv.lol": "toonitalia",
+    "toonitalia.xyz": "toonitalia",
+    "torrentio.strem.fun": "torrentio",
+    "v.vidxgo.co": "vidxgo",
+    "vavoo.to": "vavoo",
+    "vixsrc.to": "vixsrc"
+  },
+  "video": {
+    "audinifer": "streamhg",
+    "d000d.com": "doodstream",
+    "dhcplay": "streamhg",
+    "dhtpre": "streamhg",
+    "dood.to": "doodstream",
+    "dood.watch": "doodstream",
+    "doodstream.co": "doodstream",
+    "listeamed": "streamhg",
+    "smoothpre": "streamhg",
+    "streamhg": "streamhg",
+    "vidhide": "streamhg",
+    "vidhidepro": "streamhg",
+    "vidhidevip": "streamhg"
+  }
+}

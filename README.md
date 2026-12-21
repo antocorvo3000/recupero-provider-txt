@@ -6,7 +6,7 @@ Lo snapshot conserva gli ultimi indirizzi validi di ciascuna fonte e li riusa se
 
 ## Aggiornamento
 
-GitHub Actions esegue il generatore ogni sei ore e permette di avviarlo a mano dalla scheda **Actions → Aggiorna lista provider → Run workflow**. Salva gli aggiornamenti di `provider.txt` e `snapshot.json` nel repository. Per aggiornare in locale dalla cartella del repository servono Git e Rust.
+GitHub Actions esegue il generatore ogni sei ore e permette di avviarlo a mano dalla scheda **Actions → Aggiorna lista provider → Run workflow**. Salva gli aggiornamenti della lista, dello snapshot e degli indici nel repository. Per aggiornare in locale dalla cartella del repository servono Git e Rust.
 
 ```sh
 cargo test --locked
@@ -24,3 +24,6 @@ https://raw.githubusercontent.com/antocorvo3000/recupero-provider-txt/main/provi
 Il motore desktop accetta lo stesso URL come feed oppure il TXT come file di input.
 
 Il file \`provider-logos.json\` contiene le icone dichiarate dai profili e dai resolver delle fonti. L'app legge questo indice dalla stessa cartella del TXT.
+
+
+Il file `provider-profiles.json` associa i domini dichiarati da Streamvix, Torrentio e dagli addon Corsaro ai profili del motore. Include anche gli alias pubblici dichiarati dagli estrattori Streamvix supportati. L'app legge l'indice dalla cartella del TXT e applica le associazioni agli adattatori Rust disponibili.

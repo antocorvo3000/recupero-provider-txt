@@ -11,5 +11,6 @@
   {"id":"EdoardoFiore/StreamingCommunity-downloader", "type":"github", "format":"downloader"},
   {"id":"KastroMugnaio/StreamingCommunity_api", "type":"github", "format":"streamingcommunity_api"},
   {"id":"TheBeastLT/torrentio-scraper", "type":"github", "format":"torrentio"},
-  {"id":"riklus/ilcorsaronero-stremio-addon", "type":"github", "format":"corsaronero"}
+  {"id":"riklus/ilcorsaronero-stremio-addon", "type":"github", "format":"corsaronero"},
+  {"id":"Viren070/AIOStreams", "type":"github", "format":"corsaroviola"}
 ]

@@ -71,20 +71,26 @@ fn main() -> Result<()> {
 
     let mut snapshot = Snapshot::new();
     let mut logos = sources::Logos::new();
+    let mut profiles = sources::Profiles::default();
+    let previous_profiles: sources::Profiles = fs::read("provider-profiles.json")
+        .ok()
+        .and_then(|bytes| serde_json::from_slice(&bytes).ok())
+        .unwrap_or_default();
     let mut updated = 0;
     for (id, result) in results {
-        let result = result.and_then(|(values, icons)| {
+        let result = result.and_then(|(values, icons, source_profiles)| {
             let addresses: Addresses = values.iter().filter_map(|value| address(value)).collect();
             ensure!(!addresses.is_empty(), "nessun indirizzo valido dichiarato");
-            Ok((addresses, icons))
+            Ok((addresses, icons, source_profiles))
         });
         match result {
-            Ok((addresses, icons)) => {
+            Ok((addresses, icons, source_profiles)) => {
                 println!("{id}  {} indirizzi", addresses.len());
                 snapshot.insert(id.clone(), addresses);
                 for (id, icon) in icons {
                     logos.entry(id).or_insert(icon);
                 }
+                profiles.merge(source_profiles);
                 updated += 1;
             }
             Err(error) => {
@@ -118,6 +124,22 @@ fn main() -> Result<()> {
         let index = serde_json::to_string_pretty(&logos)? + "\n";
         write_atomic(Path::new("provider-logos.json"), index.as_bytes())?;
     }
+    // Keep mappings for domains still present in the feed when a source is temporarily unavailable.
+    profiles.merge(previous_profiles);
+    let known_domains: BTreeSet<_> = urls
+        .iter()
+        .filter_map(|url| {
+            Url::parse(url)
+                .ok()?
+                .domain()
+                .map(|name| name.trim_start_matches("www.").to_owned())
+        })
+        .collect();
+    profiles
+        .providers
+        .retain(|host, _| known_domains.contains(host));
+    let index = serde_json::to_string_pretty(&profiles)? + "\n";
+    write_atomic(Path::new("provider-profiles.json"), index.as_bytes())?;
     println!(
         "provider.txt  {} URL distinti da {updated}/{} fonti aggiornate",
         urls.len(),

@@ -1,7 +1,7 @@
 use anyhow::{Context, Result, bail, ensure};
 use regex::Regex;
 use reqwest::blocking::Client;
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::{collections::BTreeMap, io::Read, path::Path, process::Command};
 use url::Url;
@@ -28,12 +28,41 @@ pub enum Format {
     StreamingcommunityApi,
     Torrentio,
     Corsaronero,
+    Corsaroviola,
 }
 
 pub type Logos = BTreeMap<String, String>;
 
+#[derive(Default, Deserialize, Serialize)]
+pub struct Profiles {
+    pub providers: BTreeMap<String, String>,
+    pub video: BTreeMap<String, String>,
+}
+
+impl Profiles {
+    pub fn merge(&mut self, other: Self) {
+        for (domain, profile) in other.providers {
+            self.providers.entry(domain).or_insert(profile);
+        }
+        for (domain, resolver) in other.video {
+            self.video.entry(domain).or_insert(resolver);
+        }
+    }
+
+    fn provider(&mut self, value: &str, profile: &str) {
+        let domain = website(value)
+            .and_then(|url| Url::parse(&url).ok())
+            .and_then(|url| url.domain().map(str::to_owned));
+        if let Some(domain) = domain {
+            self.providers
+                .entry(domain.trim_start_matches("www.").to_owned())
+                .or_insert_with(|| profile.to_owned());
+        }
+    }
+}
+
 impl Kind {
-    pub fn read(&self, id: &str, client: &Client) -> Result<(Vec<String>, Logos)> {
+    pub fn read(&self, id: &str, client: &Client) -> Result<(Vec<String>, Logos, Profiles)> {
         match self {
             Self::Txt { url } => {
                 let mut bytes = Vec::new();
@@ -45,7 +74,11 @@ impl Kind {
                     .read_to_end(&mut bytes)?;
                 ensure!(bytes.len() as u64 <= MAX_SOURCE_BYTES, "feed troppo grande");
                 let text = std::str::from_utf8(&bytes)?.trim_start_matches('\u{feff}');
-                Ok((text.lines().map(str::to_owned).collect(), Logos::new()))
+                Ok((
+                    text.lines().map(str::to_owned).collect(),
+                    Logos::new(),
+                    Profiles::default(),
+                ))
             }
             Self::Github { format } => {
                 ensure!(
@@ -81,10 +114,127 @@ impl Kind {
                     Format::Cloudstream => cloudstream_logos(root).unwrap_or_default(),
                     _ => Logos::new(),
                 };
-                Ok((addresses, logos))
+                let profiles = stremio_profiles(format, root, &addresses)?;
+                Ok((addresses, logos, profiles))
             }
         }
     }
+}
+
+fn streamvix_public_defaults(root: &Path) -> Vec<(&'static str, String)> {
+    let providers = [
+        ("adn", "altadefinizione", "BASE_URL"),
+        ("cinemacity", "cinemacity", "BASE_URL"),
+        ("toon", "toonitalia", "BASE_URL"),
+        ("toonitalia", "toonitalia", "BASE_URL"),
+        ("vidxgo", "vidxgo", "VD_DOMAIN"),
+        ("guardahd", "guardahd", "base"),
+        ("cb01", "cb01", "baseFilm"),
+    ];
+    providers.into_iter().flat_map(|(name, profile, variable)| {
+        let pattern = format!(r#"(?m)^[ \t]*(?:const |private (?:readonly )?){variable}\s*=[^\r\n'"`]*['"](https?://[a-zA-Z0-9.-]+)['"]"#);
+        file(root, &format!("src/providers/{name}-provider.ts")).ok().into_iter()
+            .flat_map(move |text| captures(&pattern, &text).into_iter().map(move |url| (profile, url)))
+    }).collect()
+}
+
+fn stremio_profiles(format: &Format, root: &Path, addresses: &[String]) -> Result<Profiles> {
+    let mut profiles = Profiles::default();
+    match format {
+        Format::Streamvix => {
+            for path in ["config/domains.json", "config/provider_urls.json"] {
+                let data = json(root, path)?;
+                if let Some(entries) = data.as_object() {
+                    for (id, value) in entries {
+                        if id == "mapping_api" {
+                            continue;
+                        }
+                        for address in scalar_or_list(value) {
+                            profiles.provider(address, id);
+                        }
+                    }
+                }
+            }
+            for (id, address) in streamvix_public_defaults(root) {
+                profiles.provider(&address, id);
+            }
+            // Import only public hostname data from known extractor declarations.
+            let extractors = [
+                (
+                    "doodstream",
+                    r#"(?:DOOD_PRIMARY|DOOD_FALLBACKS)\s*=([^;]+)"#,
+                ),
+                ("streamhg", r#"STREAMHG_HOST_RE\s*=\s*/\(([^)]+)\)"#),
+            ];
+            for (id, declaration) in extractors {
+                let Ok(source) = file(root, &format!("src/extractors/{id}.ts")) else {
+                    continue;
+                };
+                for names in captures(declaration, &source) {
+                    for domain in video_hosts(id, &names) {
+                        profiles.video.insert(domain, id.to_owned());
+                    }
+                }
+            }
+        }
+        Format::Corsaronero => {
+            for address in addresses {
+                profiles.provider(address, "ilcorsaronero");
+            }
+        }
+        Format::Torrentio | Format::Corsaroviola => {
+            let id = if matches!(format, Format::Torrentio) {
+                "torrentio"
+            } else {
+                "ilcorsaroviola"
+            };
+            for address in addresses {
+                profiles.provider(address, id);
+            }
+        }
+        _ => {}
+    }
+    Ok(profiles)
+}
+
+fn scalar_or_list(value: &Value) -> Vec<&str> {
+    if let Some(text) = value.as_str() {
+        vec![text]
+    } else {
+        value
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(Value::as_str)
+            .collect()
+    }
+}
+
+fn video_hosts(id: &str, declaration: &str) -> Vec<String> {
+    if id == "doodstream" {
+        return captures(r#"https://([a-z0-9.-]+)"#, declaration);
+    }
+    declaration
+        .split('|')
+        .filter(|host| {
+            !host.is_empty()
+                && host
+                    .bytes()
+                    .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit())
+        })
+        .map(str::to_owned)
+        .collect()
+}
+
+fn corsaroviola_defaults(text: &str) -> Result<Vec<String>> {
+    let (presets, _) = text
+        .split_once("envBase: 'IL_CORSARO_VIOLA_URL'")
+        .context("Configurazione Corsaro Viola assente")?;
+    let (_, default) = presets
+        .rsplit_once("default:")
+        .context("Dominio predefinito assente")?;
+    let (values, _) = default.split_once(']').context("Lista domini assente")?;
+    Ok(captures(r"https://([a-zA-Z0-9.-]+)", values))
 }
 
 fn cloudstream_logos(root: &Path) -> Result<Logos> {
@@ -297,6 +447,11 @@ impl Format {
                     }
                 }
                 ensure!(errors.is_empty(), "{}", errors.join(", "));
+                urls.extend(
+                    streamvix_public_defaults(root)
+                        .into_iter()
+                        .map(|(_, url)| url),
+                );
                 Ok(urls)
             }
             Self::Cloudstream => {
@@ -356,6 +511,14 @@ impl Format {
                 Ok(captures(r"visit (https://[a-zA-Z0-9.-]+)", &text)
                     .into_iter()
                     .map(|url| format!("{url}/manifest.json"))
+                    .collect())
+            }
+            Self::Corsaroviola => {
+                let text = file(root, "packages/core/src/config/schema/presets.ts")?;
+                let domains = corsaroviola_defaults(&text)?;
+                Ok(domains
+                    .into_iter()
+                    .map(|host| format!("https://{host}/manifest.json"))
                     .collect())
             }
             Self::Corsaronero => {
@@ -435,6 +598,24 @@ fn website(value: &str) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn reads_viola_default_before_its_environment_option() {
+        let config = "default: ['https://icv.example.org'], envBase: 'IL_CORSARO_VIOLA_URL', default: ['https://other.example.org']";
+        assert_eq!(corsaroviola_defaults(config).unwrap(), ["icv.example.org"]);
+    }
+
+    #[test]
+    fn imports_host_data_without_running_the_extractor() {
+        assert_eq!(
+            video_hosts("doodstream", "['https://dood.to', 'https://dood.watch']"),
+            ["dood.to", "dood.watch"]
+        );
+        assert_eq!(
+            video_hosts("streamhg", "streamhg|newhost|[a-z]"),
+            ["streamhg", "newhost"]
+        );
+    }
 
     #[test]
     fn reads_declarations_without_comments_templates_or_request_urls() {
