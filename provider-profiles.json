@@ -77,6 +77,7 @@
     "simkl.com": "simkl",
     "streamingcommunity.prof": "streamingcommunity",
     "streamingcommunity.report": "streamingcommunity",
+    "streamingcommunityz.gratis": "streamingcommunity",
     "streamingcommunityz.here": "streamingcommunity",
     "streamingita.homes": "streamingita",
     "streamingunity.fun": "streamingcommunity",
@@ -384,6 +385,9 @@
     "streamingcommunity.report": [
       "streamingcommunity"
     ],
+    "streamingcommunityz.gratis": [
+      "streamingcommunity"
+    ],
     "streamingcommunityz.here": [
       "streamingcommunity"
     ],
@@ -433,9 +437,9 @@
     "EdoardoFiore/StreamingCommunity-downloader": "59c0ba841ec97b93792691d3924cedaa07afc7f3",
     "Gian-Fr/ItalianProvider": "4db51cdbdbd2ac2528e0fda6fd824a1338d7bac0",
     "KastroMugnaio/StreamingCommunity_api": "5466d71e5774c17ad90be78af4f82550978f3eb4",
-    "Stream4me/addon": "acdf25e5af51b98d5f9e4e28a1e7effc5930458b",
+    "Stream4me/addon": "9503673772be11669b7daaff83687312acf8f7dd",
     "TheBeastLT/torrentio-scraper": "4c27553ad72fb195b93dae09c499d4cfca0ae453",
-    "Viren070/AIOStreams": "8ef5bfbf4f8cde7479b7173c1df938ff0c96d01a",
+    "Viren070/AIOStreams": "00440a175d36777643ebf285ea077be2a5a36b15",
     "doGior/doGiorsHadEnough": "d37a15bd58385e025898fb0c3cc7b28cadfc2286",
     "qwertyuiop8899/streamvix": "b87a248c3a17f430547d84b6c2088d365275d22f",
     "recloudstream/extensions": "cf16b3b45cda911a36ddca69f9acbe4763c6a4b1",
