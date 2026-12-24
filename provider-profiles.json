@@ -43,8 +43,8 @@
     "dlhd.dad": "daddylive",
     "dlstreams.pk": "dlhd",
     "eurostream.buzz": "eurostreaming",
-    "eurostreaming.design": "eurostreaming",
     "eurostreaming.money": "eurostreaming",
+    "evrostreamings.lol": "eurostreaming",
     "film-streaming-ita.cam": "filmstreaming",
     "filmpertutti.app": "filmpertutti",
     "finale.direttecommunity.online": "calciostreaming",
@@ -277,10 +277,10 @@
     "eurostream.buzz": [
       "eurostreaming"
     ],
-    "eurostreaming.design": [
+    "eurostreaming.money": [
       "eurostreaming"
     ],
-    "eurostreaming.money": [
+    "evrostreamings.lol": [
       "eurostreaming"
     ],
     "film-streaming-ita.cam": [
@@ -430,14 +430,14 @@
   },
   "revisions": {
     "DieGon7771/ItaliaInStreaming": "e0f50d150414d55522283cb274f043407eecafa6",
-    "EdoardoFiore/StreamingCommunity-downloader": "59c0ba841ec97b93792691d3924cedaa07afc7f3",
+    "EdoardoFiore/StreamingCommunity-downloader": "9e3e5914630dd1596a304562f54ca973c5075e03",
     "Gian-Fr/ItalianProvider": "4db51cdbdbd2ac2528e0fda6fd824a1338d7bac0",
     "KastroMugnaio/StreamingCommunity_api": "5466d71e5774c17ad90be78af4f82550978f3eb4",
     "Stream4me/addon": "9503673772be11669b7daaff83687312acf8f7dd",
     "TheBeastLT/torrentio-scraper": "88c1756f8ca3ebb9cc12739b9c9b20a8c555525d",
-    "Viren070/AIOStreams": "a5dd3b73275cda47fe6d478b43c9933f27b05493",
+    "Viren070/AIOStreams": "04484d40f050c1f8df6dec56549de099076b9eee",
     "doGior/doGiorsHadEnough": "d37a15bd58385e025898fb0c3cc7b28cadfc2286",
-    "qwertyuiop8899/streamvix": "3531a5f988af6e30e056a0e6e1992bae1964113f",
+    "qwertyuiop8899/streamvix": "e62c4d4c99135f61845fd1974a3f136cd4f99464",
     "recloudstream/extensions": "cf16b3b45cda911a36ddca69f9acbe4763c6a4b1",
     "riklus/ilcorsaronero-stremio-addon": "7ec5d7c55f326039b92629a2085e8bf1721a3c1f"
   }
