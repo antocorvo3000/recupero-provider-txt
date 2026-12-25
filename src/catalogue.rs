@@ -238,8 +238,10 @@ fn replace(
     previous: History,
 ) -> (Addresses, History) {
     let mut output = Addresses::new();
-    let mut history = History::new();
+    let mut history = previous.clone();
+    let mut active = BTreeSet::new();
     for (origin, probe) in probes {
+        active.insert(origin.clone());
         let observation = match probe {
             Probe::Direct => None,
             Probe::Unavailable => previous.get(&origin).cloned(),
@@ -274,6 +276,19 @@ fn replace(
         output.insert(target.unwrap_or_else(|| origin.clone()));
         if let Some(observation) = observation {
             history.insert(origin, observation);
+        } else {
+            history.remove(&origin);
+        }
+    }
+    if history.len() > crate::MAX_URLS * 3 {
+        let remove: Vec<_> = history
+            .keys()
+            .filter(|url| !active.contains(*url))
+            .take(history.len() - crate::MAX_URLS * 3)
+            .cloned()
+            .collect();
+        for url in remove {
+            history.remove(&url);
         }
     }
     (output, history)
