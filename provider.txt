@@ -61,7 +61,7 @@ https://nebula.tv
 https://onlineserietv.com
 https://onlineserietv.lol
 https://piratestreaming.design
-https://pluto.tv/us/watch/live-tv
+https://pluto.tv/us/watch/live-tv/
 https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8
 https://raw.githubusercontent.com/Tundrak/IPTV-Italia/main/iptvitaplus.m3u
 https://simkl.com

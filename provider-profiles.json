@@ -1,7 +1,6 @@
 {
   "providers": {
     "1337x.to": "1337x",
-    "action.direttecommunity.online": "calciostreaming",
     "altadefinizione-01.boats": "altadefinizione01",
     "altadefinizionegratis.center": "altadefinizione_kotlin",
     "altadefinizionestreaming.org": "altadefinizione",
@@ -142,9 +141,6 @@
   "candidates": {
     "1337x.to": [
       "1337x"
-    ],
-    "action.direttecommunity.online": [
-      "calciostreaming"
     ],
     "altadefinizione-01.boats": [
       "altadefinizione01"
