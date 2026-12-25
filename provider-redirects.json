@@ -1,0 +1,122 @@
+{
+  "https://altadefinizione-01.stream/": {
+    "target": "https://altadefinizione-01.boats/",
+    "decision": "sostituito"
+  },
+  "https://altadefinizione-01.ws/": {
+    "target": "https://altadefinizione-01.boats/",
+    "decision": "sostituito"
+  },
+  "https://altadefinizione.autos/": {
+    "target": "https://altadefinizionex.pw/",
+    "decision": "sostituito"
+  },
+  "https://altadefinizionestreaming.tv/": {
+    "target": "https://altadefinizionestreaming.org/",
+    "decision": "sostituito"
+  },
+  "https://altadefinizionex.ink/": {
+    "target": "https://altadefinizionex.pw/",
+    "decision": "sostituito"
+  },
+  "https://animesaturn.net/": {
+    "target": "https://www.animesaturn.net/",
+    "decision": "sostituito"
+  },
+  "https://animeunity.cx/": {
+    "target": "https://animeunity.cv/",
+    "decision": "sostituito"
+  },
+  "https://animeunity.so/": {
+    "target": "https://ww38.animeunity.so",
+    "decision": "origine_estranea"
+  },
+  "https://animeworld.ac/": {
+    "target": "https://www.animeworld.ac/",
+    "decision": "sostituito"
+  },
+  "https://calciostreaming.me/": {
+    "target": "http://surveymrs.com",
+    "decision": "origine_estranea"
+  },
+  "https://cine-blog01.one/": {
+    "target": "https://cine-blog01.info/",
+    "decision": "sostituito"
+  },
+  "https://evrostreamings.lol/": {
+    "target": "https://evrstrmng.hair",
+    "decision": "origine_estranea"
+  },
+  "https://finale.direttecommunity.online/": {
+    "target": "https://palo.direttecommunity.online/",
+    "decision": "sostituito"
+  },
+  "https://guarda-serie.ovh/": {
+    "target": "https://guarda-serie.ovh",
+    "decision": "ciclo"
+  },
+  "https://guardaserietv.autos/": {
+    "target": "https://guardaserietv.hair",
+    "decision": "troppi_passaggi"
+  },
+  "https://guardaseriex.bid/": {
+    "target": "https://guardaseriex.fun/",
+    "decision": "sostituito"
+  },
+  "https://il-geniodellostreaming.one/": {
+    "target": "https://il-geniodellostreaming.guru/",
+    "decision": "sostituito"
+  },
+  "https://il-geniodellostreaming.pics/": {
+    "target": "https://il-geniodellostreaming.guru/",
+    "decision": "sostituito"
+  },
+  "https://inv.nadeko.net/": {
+    "target": "https://inv.nadeko.net/feed/popular",
+    "decision": "percorso_diverso"
+  },
+  "https://pluto.tv/us/watch/live-tv": {
+    "target": "https://pluto.tv/it/watch/live-tv/",
+    "decision": "percorso_diverso"
+  },
+  "https://streamingcommunity.report/": {
+    "target": "http://survey-twist.com",
+    "decision": "origine_estranea"
+  },
+  "https://streamingunity.fun/": {
+    "target": "https://streamingunity.day/",
+    "decision": "sostituito"
+  },
+  "https://tanti-film.blog/": {
+    "target": "https://tanti-film.tech/",
+    "decision": "sostituito"
+  },
+  "https://toonitalia.green/": {
+    "target": "http://survey-twist.com",
+    "decision": "origine_estranea"
+  },
+  "https://vavoo.to/": {
+    "target": "https://geil.to",
+    "decision": "origine_estranea"
+  },
+  "https://www.animesaturn.cx/": {
+    "target": "https://www.animesaturn.net/",
+    "decision": "sostituito"
+  },
+  "https://www.animeunity.so/": {
+    "target": "https://ww38.animeunity.so",
+    "decision": "origine_estranea"
+  },
+  "https://www.animeworld.so/": {
+    "target": "https://www.animeworld.ac/",
+    "decision": "sostituito"
+  },
+  "https://www.arte.tv/": {
+    "target": "https://www.arte.tv/en/",
+    "decision": "percorso_diverso"
+  },
+  "https://www.mtv.com/": {
+    "target": "https://www.mtv.it",
+    "decision": "origine_estranea"
+  }
+}

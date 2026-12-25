@@ -4,6 +4,8 @@ Il generatore Rust legge i metadati dei progetti e le liste pubblicate in `fonti
 
 Lo snapshot conserva gli ultimi indirizzi validi di ciascuna fonte e li riusa se quella fonte smette di rispondere o di pubblicare dati leggibili. Togliendo una fonte da `fonti.json` si toglie anche il suo contributo alla prossima generazione riuscita. Il registro di esecuzione mostra il numero di indirizzi per fonte e riporta gli eventuali errori di lettura. Gli indirizzi nel TXT indicano ciò che le fonti pubblicano. La raggiungibilità, la ricerca per titolo e la riproduzione si verificano nel motore che usa la lista.
 
+Il generatore pubblica `provider.txt` per film e serie, `provider-live.json` per le dirette sportive e `provider-redirects.json` per le migrazioni osservate. Il catalogo live associa ogni URL a un adattatore e viene letto dalla schermata eventi. Un indirizzo sostituisce il precedente quando la destinazione HTTPS risponde e appartiene alla stessa famiglia. I redirect estranei, i cicli e i cambi di percorso non confermati restano nel registro.
+
 ## Aggiornamento
 
 GitHub Actions esegue il generatore ogni sei ore e permette di avviarlo a mano dalla scheda **Actions → Aggiorna lista provider → Run workflow**. Salva gli aggiornamenti della lista, dello snapshot e degli indici nel repository. Per aggiornare in locale dalla cartella del repository servono Git e Rust.

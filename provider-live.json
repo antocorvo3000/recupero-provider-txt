@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://action.direttecommunity.online/",
+    "profile": "events_json"
+  },
+  {
+    "url": "https://calciostreaming.me/",
+    "profile": "events_html"
+  },
+  {
+    "url": "https://daddylive.dad/",
+    "profile": "schedule_json"
+  },
+  {
+    "url": "https://dlhd.dad/",
+    "profile": "schedule_json"
+  },
+  {
+    "url": "https://dlstreams.pk/",
+    "profile": "schedule_json"
+  },
+  {
+    "url": "https://palo.direttecommunity.online/",
+    "profile": "events_json"
+  }
+]

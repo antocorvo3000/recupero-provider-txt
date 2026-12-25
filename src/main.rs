@@ -1,3 +1,4 @@
+mod catalogue;
 mod sources;
 
 use anyhow::{Context, Result, ensure};
@@ -24,6 +25,12 @@ const EXCLUDED_HOSTS: &[&str] = &[
     "github.com",
     "themoviedb.org",
     "twitchtracker.com",
+    "dailymotion.com",
+    "dai.ly",
+    "youtube.com",
+    "youtu.be",
+    "discord.com",
+    "discord.gg",
 ];
 
 #[derive(Deserialize)]
@@ -116,7 +123,26 @@ fn main() -> Result<()> {
         .flatten()
         .filter_map(|value| address(value))
         .collect();
-    let list = render(&urls)?;
+    // Keep mappings for domains still present in the feed when a source is temporarily unavailable.
+    let mut previous_profiles = previous_profiles;
+    previous_profiles
+        .candidates
+        .retain(|host, _| !profiles.candidates.contains_key(host));
+    profiles.merge(previous_profiles);
+    let redirects = fs::read("provider-redirects.json")
+        .ok()
+        .and_then(|bytes| serde_json::from_slice(&bytes).ok())
+        .unwrap_or_default();
+    let (urls, redirects) = catalogue::refresh(urls, &mut profiles, redirects);
+    let (vod, live) = catalogue::split_live(urls.clone(), &profiles);
+    let list = render(&vod)?;
+    let live_index = serde_json::to_string_pretty(&live)? + "\n";
+    let redirect_index = serde_json::to_string_pretty(&redirects)? + "\n";
+    write_atomic(Path::new("provider-live.json"), live_index.as_bytes())?;
+    write_atomic(
+        Path::new("provider-redirects.json"),
+        redirect_index.as_bytes(),
+    )?;
     let data = serde_json::to_string_pretty(&snapshot)? + "\n";
     write_atomic(Path::new("provider.txt"), list.as_bytes())?;
     write_atomic(Path::new(SNAPSHOT), data.as_bytes())?;
@@ -124,12 +150,6 @@ fn main() -> Result<()> {
         let index = serde_json::to_string_pretty(&logos)? + "\n";
         write_atomic(Path::new("provider-logos.json"), index.as_bytes())?;
     }
-    // Keep mappings for domains still present in the feed when a source is temporarily unavailable.
-    let mut previous_profiles = previous_profiles;
-    previous_profiles
-        .candidates
-        .retain(|host, _| !profiles.candidates.contains_key(host));
-    profiles.merge(previous_profiles);
     let known_domains: BTreeSet<_> = urls
         .iter()
         .filter_map(|url| {
@@ -148,8 +168,9 @@ fn main() -> Result<()> {
     let index = serde_json::to_string_pretty(&profiles)? + "\n";
     write_atomic(Path::new("provider-profiles.json"), index.as_bytes())?;
     println!(
-        "provider.txt  {} URL distinti da {updated}/{} fonti aggiornate",
-        urls.len(),
+        "provider.txt  {} URL VOD, {} live da {updated}/{} fonti aggiornate",
+        vod.len(),
+        live.len(),
         sources.len()
     );
     Ok(())

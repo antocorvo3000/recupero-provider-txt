@@ -129,6 +129,7 @@
     "https://dlhd.dad/",
     "https://finale.direttecommunity.online/",
     "https://ilcorsaronero.link/",
+    "https://mihon.app/",
     "https://nebula.tv/",
     "https://onlineserietv.com/",
     "https://simkl.com/",
@@ -163,11 +164,9 @@
     "https://www.animeworld.ac/"
   ],
   "recloudstream/extensions": [
-    "https://api.dailymotion.com/",
     "https://archive.org/",
     "https://inv.nadeko.net/",
-    "https://twitch.tv/",
-    "https://www.youtube.com/"
+    "https://twitch.tv/"
   ],
   "riklus/ilcorsaronero-stremio-addon": [
     "https://ilcorsaronero.link/"
