@@ -87,8 +87,20 @@
     "target": "https://pluto.tv/us/watch/live-tv/",
     "decision": "sostituito"
   },
+  "https://strada101.club/": {
+    "target": "https://cb01official.uno",
+    "decision": "origine_estranea"
+  },
   "https://streamingcommunity.report/": {
     "target": "http://survey-twist.com",
+    "decision": "origine_estranea"
+  },
+  "https://streamingcommunityz.gratis/": {
+    "target": "https://streamingcommunityz.prof/",
+    "decision": "sostituito"
+  },
+  "https://streamingcommunityz.irish/": {
+    "target": "https://streamingcommunityz.prof",
     "decision": "origine_estranea"
   },
   "https://streamingcommunityz.llc/": {
