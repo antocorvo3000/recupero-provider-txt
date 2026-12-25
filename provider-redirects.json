@@ -91,6 +91,10 @@
     "target": "http://survey-twist.com",
     "decision": "origine_estranea"
   },
+  "https://streamingcommunityz.llc/": {
+    "target": "https://streamingcommunityz.gratis",
+    "decision": "origine_estranea"
+  },
   "https://streamingunity.fun/": {
     "target": "https://streamingunity.day/",
     "decision": "sostituito"
