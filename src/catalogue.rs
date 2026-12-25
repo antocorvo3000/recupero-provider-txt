@@ -1,4 +1,4 @@
-use crate::{Addresses, address, sources::Profiles};
+use crate::{Addresses, address, page, sources::Profiles};
 use reqwest::{StatusCode, blocking::Client, header::LOCATION, redirect::Policy};
 use serde::{Deserialize, Serialize};
 use std::{
@@ -28,6 +28,40 @@ enum Probe {
     Direct,
     Unavailable,
     Redirect(Redirect),
+}
+
+struct Sample {
+    status: StatusCode,
+    location: Option<String>,
+    body: String,
+}
+
+enum Fetch {
+    Temporary,
+    Definitive(&'static str),
+    Reply(Sample),
+}
+
+pub fn dns_class(error: &std::io::Error) -> &'static str {
+    let detail = error.to_string().to_ascii_lowercase();
+    if error.kind() == std::io::ErrorKind::TimedOut || detail.contains("timed out") {
+        return "temporaneo";
+    }
+    if matches!(error.raw_os_error(), Some(11001))
+        || detail.contains("no such host")
+        || detail.contains("name or service not known")
+    {
+        return "dns";
+    }
+    if matches!(error.raw_os_error(), Some(11004))
+        || detail.contains("no address associated with hostname")
+    {
+        return "dns_senza_indirizzi";
+    }
+    if matches!(error.raw_os_error(), Some(11002)) {
+        return "temporaneo";
+    }
+    "temporaneo"
 }
 
 fn domain(url: &Url) -> Option<&str> {
@@ -117,18 +151,55 @@ fn public_ip(ip: IpAddr) -> bool {
     }
 }
 
-fn head(url: &Url) -> Option<(StatusCode, Option<String>)> {
-    let host = url.domain()?;
-    let port = url.port_or_known_default()?;
-    let addrs: Vec<_> = (host, port)
-        .to_socket_addrs()
-        .ok()?
+fn markers_for(profiles: &Profiles, source: &Url) -> Vec<String> {
+    let Some(host) = domain(source) else {
+        return Vec::new();
+    };
+    let Some(profile) = profiles.providers.get(host) else {
+        return Vec::new();
+    };
+    if let Some(markers) = profiles.catalog.get(profile).filter(|markers| !markers.is_empty()) {
+        return markers.clone();
+    }
+    let family_name = family(profile);
+    profiles
+        .catalog
+        .get(family_name)
+        .cloned()
+        .filter(|markers| !markers.is_empty())
+        .unwrap_or_else(|| {
+            page::builtin_markers(family_name)
+                .iter()
+                .map(|marker| (*marker).to_owned())
+                .collect()
+        })
+}
+
+fn sample(url: &Url) -> Fetch {
+    let Some(host) = url.domain() else {
+        return Fetch::Definitive("rete_privata");
+    };
+    let Some(port) = url.port_or_known_default() else {
+        return Fetch::Definitive("rete_privata");
+    };
+    let resolved = match (host, port).to_socket_addrs() {
+        Ok(addresses) => addresses.collect::<Vec<_>>(),
+        Err(error) => {
+            return if dns_class(&error) == "temporaneo" {
+                Fetch::Temporary
+            } else {
+                Fetch::Definitive(dns_class(&error))
+            };
+        }
+    };
+    let addrs: Vec<_> = resolved
+        .into_iter()
         .filter(|addr| public_ip(addr.ip()))
         .collect();
     if addrs.is_empty() {
-        return None;
+        return Fetch::Definitive("rete_privata");
     }
-    let client = Client::builder()
+    let Ok(client) = Client::builder()
         .user_agent("recupero-provider-txt/0.1")
         .no_proxy()
         .redirect(Policy::none())
@@ -136,66 +207,109 @@ fn head(url: &Url) -> Option<(StatusCode, Option<String>)> {
         .connect_timeout(Duration::from_secs(3))
         .timeout(Duration::from_secs(6))
         .build()
-        .ok()?;
-    let response = client.head(url.clone()).send().ok()?;
+    else {
+        return Fetch::Temporary;
+    };
+    let Ok(response) = client.get(url.clone()).send() else {
+        return Fetch::Temporary;
+    };
+    let status = response.status();
     let location = response
         .headers()
         .get(LOCATION)
         .and_then(|value| value.to_str().ok())
         .map(str::to_owned);
-    Some((response.status(), location))
+    let body = response
+        .text()
+        .unwrap_or_default()
+        .chars()
+        .take(32 * 1024)
+        .collect();
+    Fetch::Reply(Sample {
+        status,
+        location,
+        body,
+    })
 }
 
 fn inspect(
     source: Url,
     profiles: &Profiles,
-    request: impl Fn(&Url) -> Option<(StatusCode, Option<String>)>,
+    request: impl Fn(&Url) -> Fetch,
 ) -> Probe {
+    let markers = markers_for(profiles, &source);
     let mut current = source.clone();
     let mut seen = BTreeSet::from([source.clone()]);
     for _ in 0..5 {
-        let Some((status, location)) = request(&current) else {
-            return Probe::Unavailable;
-        };
-        if status.is_success() {
-            if current == source {
-                return Probe::Direct;
+        match request(&current) {
+            Fetch::Temporary => return Probe::Unavailable,
+            Fetch::Definitive(decision) => {
+                return Probe::Redirect(Redirect {
+                    target: current.to_string(),
+                    decision,
+                });
             }
-            let same_catalogue = (source.path() == "/" && current.path() == "/")
-                || (source.path() != "/"
-                    && source.path().trim_end_matches('/') == current.path().trim_end_matches('/'));
-            return Probe::Redirect(Redirect {
-                target: current.into(),
-                decision: if same_catalogue {
-                    "sostituito"
-                } else {
-                    "percorso_diverso"
-                },
-            });
+            Fetch::Reply(sample) => {
+                let status = sample.status;
+                if status.is_success() || matches!(status.as_u16(), 401 | 403 | 429 | 451) {
+                    return finish(source, current, &sample.body, status.as_u16(), &markers);
+                }
+                if !matches!(status.as_u16(), 301 | 302 | 303 | 307 | 308) {
+                    return Probe::Unavailable;
+                }
+                let Some(target) = sample.location.and_then(|raw| current.join(&raw).ok()) else {
+                    return Probe::Unavailable;
+                };
+                if !compatible(&source, &target, profiles) {
+                    return Probe::Redirect(Redirect {
+                        target: target.origin().ascii_serialization(),
+                        decision: "origine_estranea",
+                    });
+                }
+                if !seen.insert(target.clone()) {
+                    return Probe::Redirect(Redirect {
+                        target: target.origin().ascii_serialization(),
+                        decision: "ciclo",
+                    });
+                }
+                current = target;
+            }
         }
-        if !matches!(status.as_u16(), 301 | 302 | 303 | 307 | 308) {
-            return Probe::Unavailable;
-        }
-        let Some(target) = location.and_then(|raw| current.join(&raw).ok()) else {
-            return Probe::Unavailable;
-        };
-        if !compatible(&source, &target, profiles) {
-            return Probe::Redirect(Redirect {
-                target: target.origin().ascii_serialization(),
-                decision: "origine_estranea",
-            });
-        }
-        if !seen.insert(target.clone()) {
-            return Probe::Redirect(Redirect {
-                target: target.origin().ascii_serialization(),
-                decision: "ciclo",
-            });
-        }
-        current = target;
     }
     Probe::Redirect(Redirect {
         target: current.origin().ascii_serialization(),
         decision: "troppi_passaggi",
+    })
+}
+
+fn finish(source: Url, current: Url, body: &str, status: u16, markers: &[String]) -> Probe {
+    let kind = page::page_kind(status, body);
+    if current == source {
+        if kind == page::PageKind::Document && (markers.is_empty() || page::catalog_matches(body, markers))
+        {
+            return Probe::Direct;
+        }
+        return Probe::Redirect(Redirect {
+            target: current.to_string(),
+            decision: page::decision_name(kind),
+        });
+    }
+    let same_catalogue = (source.path() == "/" && current.path() == "/")
+        || (source.path() != "/"
+            && source.path().trim_end_matches('/') == current.path().trim_end_matches('/'));
+    let confirmed = page::catalog_matches(body, markers);
+    let decision = if confirmed && same_catalogue {
+        "sostituito"
+    } else if confirmed {
+        "percorso_diverso"
+    } else if kind == page::PageKind::Document {
+        "http_generico"
+    } else {
+        page::decision_name(kind)
+    };
+    Probe::Redirect(Redirect {
+        target: current.to_string(),
+        decision,
     })
 }
 
@@ -218,7 +332,7 @@ pub fn refresh(
                         .map(|value| {
                             let result = Url::parse(value)
                                 .ok()
-                                .map_or(Probe::Unavailable, |url| inspect(url, profiles, head));
+                                .map_or(Probe::Unavailable, |url| inspect(url, profiles, sample));
                             ((*value).clone(), result)
                         })
                         .collect::<Vec<_>>()
@@ -300,6 +414,16 @@ pub struct LiveEntry {
     pub profile: &'static str,
 }
 
+pub fn summarize(history: &History) -> BTreeMap<String, usize> {
+    let mut counts = BTreeMap::new();
+    for row in history.values() {
+        if row.decision != "sostituito" {
+            *counts.entry(row.decision.clone()).or_default() += 1;
+        }
+    }
+    counts
+}
+
 pub fn split_live(urls: Addresses, profiles: &Profiles) -> (Addresses, Vec<LiveEntry>) {
     let mut vod = Addresses::new();
     let mut live = Vec::new();
@@ -338,14 +462,23 @@ mod tests {
         profiles
             .providers
             .insert("guardaserietv.org".into(), "guardaseriecam".into());
+        profiles.catalog.insert(
+            "guardaseriecam".into(),
+            vec!["catalogo-locale".into()],
+        );
         let probe = inspect(from.clone(), &profiles, |url| {
             if url == &from {
-                Some((
-                    StatusCode::MOVED_PERMANENTLY,
-                    Some("https://guardaseriex.net/".into()),
-                ))
+                Fetch::Reply(Sample {
+                    status: StatusCode::MOVED_PERMANENTLY,
+                    location: Some("https://guardaseriex.net/".into()),
+                    body: String::new(),
+                })
             } else {
-                Some((StatusCode::OK, None))
+                Fetch::Reply(Sample {
+                    status: StatusCode::OK,
+                    location: None,
+                    body: "catalogo-locale".into(),
+                })
             }
         });
         let (urls, history) = replace(
@@ -357,10 +490,11 @@ mod tests {
         assert_eq!(history[from.as_str()].decision, "sostituito");
         assert_eq!(profiles.providers["guardaseriex.net"], "guardaseriecam");
         let probe = inspect(from.clone(), &profiles, |_| {
-            Some((
-                StatusCode::FOUND,
-                Some("https://survey.example.net/".into()),
-            ))
+            Fetch::Reply(Sample {
+                status: StatusCode::FOUND,
+                location: Some("https://survey.example.net/".into()),
+                body: String::new(),
+            })
         });
         assert!(matches!(
             probe,
@@ -369,6 +503,81 @@ mod tests {
                 ..
             })
         ));
+        let generic = inspect(from.clone(), &profiles, |url| {
+            if url == &from {
+                Fetch::Reply(Sample {
+                    status: StatusCode::MOVED_PERMANENTLY,
+                    location: Some("https://guardaseriex.net/".into()),
+                    body: String::new(),
+                })
+            } else {
+                Fetch::Reply(Sample {
+                    status: StatusCode::OK,
+                    location: None,
+                    body: "<html><title>Home</title></html>".into(),
+                })
+            }
+        });
+        assert!(matches!(
+            generic,
+            Probe::Redirect(Redirect {
+                decision: "http_generico",
+                ..
+            })
+        ));
+        let parked = inspect(from, &profiles, |_| {
+            Fetch::Reply(Sample {
+                status: StatusCode::OK,
+                location: None,
+                body: "<html>buy this domain</html>".into(),
+            })
+        });
+        assert!(matches!(
+            parked,
+            Probe::Redirect(Redirect {
+                decision: "parking",
+                ..
+            })
+        ));
+        let (kept, history) = replace(
+            vec![(
+                "https://guardaserietv.org/".into(),
+                Probe::Unavailable,
+            )],
+            &mut profiles,
+            history,
+        );
+        assert_eq!(
+            kept,
+            Addresses::from(["https://guardaseriex.net/".into()])
+        );
+        assert_eq!(history["https://guardaserietv.org/"].decision, "sostituito");
+    }
+
+    #[test]
+    fn dns_tiene_distinti_nxdomain_timeout_e_reti_private() {
+        assert_eq!(
+            dns_class(&std::io::Error::from_raw_os_error(11001)),
+            "dns"
+        );
+        assert_eq!(
+            dns_class(&std::io::Error::from_raw_os_error(11004)),
+            "dns_senza_indirizzi"
+        );
+        assert_eq!(
+            dns_class(&std::io::Error::new(std::io::ErrorKind::TimedOut, "timed out")),
+            "temporaneo"
+        );
+        assert!(!public_ip("10.1.2.3".parse().unwrap()));
+        assert!(!public_ip("2001:db8::1".parse().unwrap()));
+        let counts = summarize(&History::from([(
+            "https://origine.example/".into(),
+            Observation {
+                target: "https://origine.example/".into(),
+                decision: "http_403".into(),
+            },
+        )]));
+        assert_eq!(counts["http_403"], 1);
     }
 
     #[test]

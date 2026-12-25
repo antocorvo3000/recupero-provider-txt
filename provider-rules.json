@@ -1,0 +1,534 @@
+{
+  "schema": 1,
+  "aliases": [
+    {
+      "profile": "altadefinizione_kotlin",
+      "family": "altadefinizione"
+    },
+    {
+      "profile": "altadefinizioneclick",
+      "family": "altadefinizione"
+    },
+    {
+      "profile": "altadefinizionex",
+      "family": "altadefinizione"
+    },
+    {
+      "profile": "altaregistrazione",
+      "family": "altadefinizionecommunity"
+    },
+    {
+      "profile": "calcio_html",
+      "family": "calciostreaming"
+    },
+    {
+      "profile": "cb01official",
+      "family": "cb01"
+    },
+    {
+      "profile": "cb01one",
+      "family": "cb01"
+    },
+    {
+      "profile": "cb01uno",
+      "family": "cb01"
+    },
+    {
+      "profile": "cineblog001",
+      "family": "cb01"
+    },
+    {
+      "profile": "cineblog01",
+      "family": "cb01"
+    },
+    {
+      "profile": "direttecommunity",
+      "family": "calciostreaming"
+    },
+    {
+      "profile": "dlhd",
+      "family": "daddylive"
+    },
+    {
+      "profile": "eurostream",
+      "family": "eurostreaming"
+    },
+    {
+      "profile": "eurostreamings",
+      "family": "eurostreaming"
+    },
+    {
+      "profile": "filmsenzalimit",
+      "family": "filmsenzalimiti"
+    },
+    {
+      "profile": "guardacalcio",
+      "family": "calciostreaming"
+    },
+    {
+      "profile": "guardaserie_dle",
+      "family": "guardaserie"
+    },
+    {
+      "profile": "guardaserie_kotlin",
+      "family": "guardaserie"
+    },
+    {
+      "profile": "guardaseriecam",
+      "family": "guardaserie"
+    },
+    {
+      "profile": "guardaserieicu",
+      "family": "guardaserie"
+    },
+    {
+      "profile": "guardaserietv",
+      "family": "guardaserie"
+    },
+    {
+      "profile": "guardaseriex",
+      "family": "guardaserie"
+    },
+    {
+      "profile": "ilgeniodellostreaming_cam",
+      "family": "ilgeniodellostreaming"
+    },
+    {
+      "profile": "streamingcommunityz",
+      "family": "streamingcommunity"
+    },
+    {
+      "profile": "tantifilm_kotlin",
+      "family": "tantifilm"
+    },
+    {
+      "profile": "tantifilmz",
+      "family": "tantifilm"
+    }
+  ],
+  "catalog": [
+    {
+      "profile": "arte",
+      "markers": [
+        "\"programs\""
+      ]
+    },
+    {
+      "profile": "plutotv",
+      "markers": [
+        "\"timelines\""
+      ]
+    }
+  ],
+  "routes": [],
+  "priorities": [],
+  "resolvers": [
+    {
+      "id": "filemoon",
+      "hosts": [
+        "filemoon.sx"
+      ],
+      "rank": 100
+    },
+    {
+      "id": "mixdrop",
+      "hosts": [
+        "m1xdrop.net",
+        "mixdrop.ag"
+      ],
+      "rank": 100
+    },
+    {
+      "id": "streamtape",
+      "hosts": [
+        "streamta.pe"
+      ],
+      "rank": 100
+    },
+    {
+      "id": "supervideo",
+      "hosts": [
+        "supervideo.cc"
+      ],
+      "rank": 100
+    }
+  ],
+  "origins": [
+    {
+      "profile": "1337x",
+      "host": "1337x.to"
+    },
+    {
+      "profile": "calciostreaming",
+      "host": "action.direttecommunity.online"
+    },
+    {
+      "profile": "altadefinizione01",
+      "host": "altadefinizione-01.stream"
+    },
+    {
+      "profile": "altadefinizione01",
+      "host": "altadefinizione-01.ws"
+    },
+    {
+      "profile": "altadefinizione_kotlin",
+      "host": "altadefinizione.autos"
+    },
+    {
+      "profile": "altadefinizione_kotlin",
+      "host": "altadefinizionegratis.center"
+    },
+    {
+      "profile": "altadefinizione",
+      "host": "altadefinizionestreaming.tv"
+    },
+    {
+      "profile": "altadefinizioneclick",
+      "host": "altadefinizionex.ink"
+    },
+    {
+      "profile": "animeforce",
+      "host": "animeforce.it"
+    },
+    {
+      "profile": "animesaturn",
+      "host": "animesaturn.cx"
+    },
+    {
+      "profile": "animesaturn",
+      "host": "animesaturn.net"
+    },
+    {
+      "profile": "animesaturn",
+      "host": "animesaturn.tv"
+    },
+    {
+      "profile": "animeunion",
+      "host": "animeunion.tv"
+    },
+    {
+      "profile": "animeunity",
+      "host": "animeunity.cv"
+    },
+    {
+      "profile": "animeunity",
+      "host": "animeunity.cx"
+    },
+    {
+      "profile": "animeunity",
+      "host": "animeunity.so"
+    },
+    {
+      "profile": "animeworld",
+      "host": "animeworld.ac"
+    },
+    {
+      "profile": "animeworld",
+      "host": "animeworld.so"
+    },
+    {
+      "profile": "aniplay",
+      "host": "aniplay.co"
+    },
+    {
+      "profile": "thepiratebay",
+      "host": "apibay.org"
+    },
+    {
+      "profile": "internetarchive",
+      "host": "archive.org"
+    },
+    {
+      "profile": "arte",
+      "host": "arte.tv"
+    },
+    {
+      "profile": "drama_catalog_api",
+      "host": "asiantv1.lol"
+    },
+    {
+      "profile": "bt4g",
+      "host": "bt4gprx.com"
+    },
+    {
+      "profile": "calciostreaming",
+      "host": "calciostreaming.me"
+    },
+    {
+      "profile": "casacinema",
+      "host": "casa-cinema.best"
+    },
+    {
+      "profile": "casacinema_kotlin",
+      "host": "casacinema.media"
+    },
+    {
+      "profile": "cineblog",
+      "host": "cb01.exchange"
+    },
+    {
+      "profile": "cb01",
+      "host": "cb01net.lol"
+    },
+    {
+      "profile": "cb01anime",
+      "host": "cb01new.one"
+    },
+    {
+      "profile": "cb01",
+      "host": "cb01uno.today"
+    },
+    {
+      "profile": "cb01",
+      "host": "cb01uno.uno"
+    },
+    {
+      "profile": "cineblog001",
+      "host": "cine-blog01.one"
+    },
+    {
+      "profile": "cinemacity",
+      "host": "cinemacity.cc"
+    },
+    {
+      "profile": "cinemalibero",
+      "host": "cinemalibero.cafe"
+    },
+    {
+      "profile": "cinetecadibologna",
+      "host": "cinestore.cinetecadibologna.it"
+    },
+    {
+      "profile": "daddylive",
+      "host": "daddylive.dad"
+    },
+    {
+      "profile": "ilcorsaroviola",
+      "host": "db.corsaroviola.dpdns.org"
+    },
+    {
+      "profile": "dinostreaming",
+      "host": "dinostreaming.it"
+    },
+    {
+      "profile": "discoveryplus",
+      "host": "discoveryplus.com"
+    },
+    {
+      "profile": "daddylive",
+      "host": "dlhd.dad"
+    },
+    {
+      "profile": "dlhd",
+      "host": "dlstreams.pk"
+    },
+    {
+      "profile": "drama_episode_query",
+      "host": "dramadizilerim.com"
+    },
+    {
+      "profile": "drama_episode_index",
+      "host": "dubbindo.site"
+    },
+    {
+      "profile": "eurostreaming",
+      "host": "eurostream.buzz"
+    },
+    {
+      "profile": "eurostreaming",
+      "host": "eurostreaming.money"
+    },
+    {
+      "profile": "eurostreaming",
+      "host": "evrostreamings.lol"
+    },
+    {
+      "profile": "filmstreaming",
+      "host": "film-streaming-ita.cam"
+    },
+    {
+      "profile": "filmpertutti",
+      "host": "filmpertutti.app"
+    },
+    {
+      "profile": "calciostreaming",
+      "host": "finale.direttecommunity.online"
+    },
+    {
+      "profile": "guardaserie",
+      "host": "guarda-serie.ovh"
+    },
+    {
+      "profile": "guardahd",
+      "host": "guardahd.stream"
+    },
+    {
+      "profile": "guardaflix",
+      "host": "guardaplay.autos"
+    },
+    {
+      "profile": "guardaserie",
+      "host": "guardaserietv.autos"
+    },
+    {
+      "profile": "guardaserie",
+      "host": "guardaserietv.sale"
+    },
+    {
+      "profile": "eurostreaming_actor",
+      "host": "guardaseriex.bid"
+    },
+    {
+      "profile": "guardoserie",
+      "host": "guardoserie.space"
+    },
+    {
+      "profile": "guardoserie",
+      "host": "guardoseries.autos"
+    },
+    {
+      "profile": "hd4me",
+      "host": "hd4me.net"
+    },
+    {
+      "profile": "ilcorsaroviola",
+      "host": "icv.stremio-italia.eu"
+    },
+    {
+      "profile": "ilgeniodellostreaming_cam",
+      "host": "il-geniodellostreaming.one"
+    },
+    {
+      "profile": "ilgeniodellostreaming",
+      "host": "il-geniodellostreaming.pics"
+    },
+    {
+      "profile": "ilcorsaronero",
+      "host": "ilcorsaronero.link"
+    },
+    {
+      "profile": "ilgeniodellostreaming",
+      "host": "ilgeniodellostreaming.diy"
+    },
+    {
+      "profile": "invidious",
+      "host": "inv.nadeko.net"
+    },
+    {
+      "profile": "italiafilm",
+      "host": "italia-film.lifestyle"
+    },
+    {
+      "profile": "justwatch",
+      "host": "justwatch.com"
+    },
+    {
+      "profile": "drama_public_player",
+      "host": "kissasian.com.gr"
+    },
+    {
+      "profile": "lordchannel",
+      "host": "lordchannel.net"
+    },
+    {
+      "profile": "streamcenter",
+      "host": "mihon.app"
+    },
+    {
+      "profile": "guardahd",
+      "host": "mostraguarda.stream"
+    },
+    {
+      "profile": "nebula",
+      "host": "nebula.tv"
+    },
+    {
+      "profile": "onlineserietv",
+      "host": "onlineserietv.com"
+    },
+    {
+      "profile": "toonitalia",
+      "host": "onlineserietv.lol"
+    },
+    {
+      "profile": "drama_tmdb_json",
+      "host": "phimapi.com"
+    },
+    {
+      "profile": "piratestreaming",
+      "host": "piratestreaming.design"
+    },
+    {
+      "profile": "plutotv",
+      "host": "pluto.tv"
+    },
+    {
+      "profile": "simkl",
+      "host": "simkl.com"
+    },
+    {
+      "profile": "streamingcommunity",
+      "host": "streamingcommunity.prof"
+    },
+    {
+      "profile": "streamingcommunity",
+      "host": "streamingcommunity.report"
+    },
+    {
+      "profile": "streamingcommunity",
+      "host": "streamingcommunityz.gratis"
+    },
+    {
+      "profile": "streamingita",
+      "host": "streamingita.homes"
+    },
+    {
+      "profile": "streamingcommunity",
+      "host": "streamingunity.fun"
+    },
+    {
+      "profile": "tantifilm",
+      "host": "tanti-film.blog"
+    },
+    {
+      "profile": "tantifilm",
+      "host": "tantifilm.casa"
+    },
+    {
+      "profile": "toonitalia",
+      "host": "toonitalia.green"
+    },
+    {
+      "profile": "toonitalia",
+      "host": "toonitalia.xyz"
+    },
+    {
+      "profile": "torrentio",
+      "host": "torrentio.strem.fun"
+    },
+    {
+      "profile": "twitch",
+      "host": "twitch.tv"
+    },
+    {
+      "profile": "vidxgo",
+      "host": "v.vidxgo.co"
+    },
+    {
+      "profile": "vavoo",
+      "host": "vavoo.to"
+    },
+    {
+      "profile": "vixsrc",
+      "host": "vixsrc.to"
+    },
+    {
+      "profile": "drama_embed_api",
+      "host": "vsmov.com"
+    },
+    {
+      "profile": "plexwatch",
+      "host": "watch.plex.tv"
+    }
+  ]
+}

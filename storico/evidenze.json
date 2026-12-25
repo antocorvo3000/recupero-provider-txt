@@ -1,0 +1,128 @@
+[
+  {
+    "source": "DieGon7771/ItaliaInStreaming",
+    "revision": "e0f50d150414d55522283cb274f043407eecafa6",
+    "files": [
+      "*.kt"
+    ]
+  },
+  {
+    "source": "EdoardoFiore/StreamingCommunity-downloader",
+    "revision": "9e3e5914630dd1596a304562f54ca973c5075e03",
+    "files": [
+      "app/config.py"
+    ]
+  },
+  {
+    "source": "Gian-Fr/ItalianProvider",
+    "revision": "4db51cdbdbd2ac2528e0fda6fd824a1338d7bac0",
+    "files": [
+      "*.kt"
+    ]
+  },
+  {
+    "source": "JustSadY/Cloudstream-Lykia",
+    "revision": "c43e3d6537a5e6188ebe66f5438ff92bbd6bf328",
+    "files": [
+      "DramaDizilerim/src/main/kotlin/com/lykia/DramaDizilerim.kt"
+    ]
+  },
+  {
+    "source": "KastroMugnaio/StreamingCommunity_api",
+    "revision": "5466d71e5774c17ad90be78af4f82550978f3eb4",
+    "files": [
+      "data.json"
+    ]
+  },
+  {
+    "source": "Kraptor123/Cs-Karma",
+    "revision": "11d8a5204760999afcec4926176285833e526de2",
+    "files": [
+      "Dubbindo/src/main/kotlin/com/byayzen/Dubbindo.kt"
+    ]
+  },
+  {
+    "source": "Stream4me/addon",
+    "revision": "9503673772be11669b7daaff83687312acf8f7dd",
+    "files": [
+      "channels.json",
+      "channels/1337x.py",
+      "channels/thepiratebay.py",
+      "servers"
+    ]
+  },
+  {
+    "source": "TheBeastLT/torrentio-scraper",
+    "revision": "88c1756f8ca3ebb9cc12739b9c9b20a8c555525d",
+    "files": [
+      "addon/crates/addon/src/http/manifest.rs"
+    ]
+  },
+  {
+    "source": "Viren070/AIOStreams",
+    "revision": "3afcd3f92400a42ba6de7d3f44777eed8f62ad53",
+    "files": [
+      "packages/core/src/config/schema/presets.ts"
+    ]
+  },
+  {
+    "source": "WizardOfXerox/VyseTV-Extensions",
+    "revision": "e9647a7c6134a3340b943e22fd6b312e536546b0",
+    "files": [
+      "kissasian/kissasian.js"
+    ]
+  },
+  {
+    "source": "doGior/doGiorsHadEnough",
+    "revision": "a9ffa4d1554f0d2e7b63622d3305120b1ba0ff79",
+    "files": [
+      "*.kt"
+    ]
+  },
+  {
+    "source": "henryhnguy/vietstream-nuvio-addon",
+    "revision": "4e845f3da0a154bf5ef628201462f8f858960a6c",
+    "files": [
+      "src/config.js",
+      "src/providers/phim4k.js"
+    ]
+  },
+  {
+    "source": "hoangtamthai/yastream",
+    "revision": "4935de6aecb88dfdd9061111b39d1f6298348915",
+    "files": [
+      "src/source/kkphim.ts",
+      "src/source/asiantv.ts",
+      "src/utils/constant.ts"
+    ]
+  },
+  {
+    "source": "qwertyuiop8899/streamvix",
+    "revision": "ec3bf7c2290607b33ac1d21888688eee595f435a",
+    "files": [
+      "config/domains.json",
+      "config/provider_urls.json",
+      "src/providers/adn-provider.ts",
+      "src/providers/cb01-provider.ts",
+      "src/providers/cinemacity-provider.ts",
+      "src/providers/guardahd-provider.ts",
+      "src/providers/toon-provider.ts",
+      "src/providers/toonitalia-provider.ts",
+      "src/providers/vidxgo-provider.ts"
+    ]
+  },
+  {
+    "source": "recloudstream/extensions",
+    "revision": "cf16b3b45cda911a36ddca69f9acbe4763c6a4b1",
+    "files": [
+      "*.kt"
+    ]
+  },
+  {
+    "source": "riklus/ilcorsaronero-stremio-addon",
+    "revision": "7ec5d7c55f326039b92629a2085e8bf1721a3c1f",
+    "files": [
+      "addon.js"
+    ]
+  }
+]

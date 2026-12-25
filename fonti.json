@@ -12,5 +12,10 @@
   {"id":"KastroMugnaio/StreamingCommunity_api", "type":"github", "format":"streamingcommunity_api"},
   {"id":"TheBeastLT/torrentio-scraper", "type":"github", "format":"torrentio"},
   {"id":"riklus/ilcorsaronero-stremio-addon", "type":"github", "format":"corsaronero"},
-  {"id":"Viren070/AIOStreams", "type":"github", "format":"corsaroviola"}
+  {"id":"Viren070/AIOStreams", "type":"github", "format":"corsaroviola"},
+  {"id":"WizardOfXerox/VyseTV-Extensions", "type":"github", "format":"drama_javascript"},
+  {"id":"JustSadY/Cloudstream-Lykia", "type":"github", "format":"drama_kotlin"},
+  {"id":"Kraptor123/Cs-Karma", "type":"github", "format":"drama_episode_index"},
+  {"id":"hoangtamthai/yastream", "type":"github", "format":"drama_tmdb_json"},
+  {"id":"henryhnguy/vietstream-nuvio-addon", "type":"github", "format":"drama_embed_api"}
 ]

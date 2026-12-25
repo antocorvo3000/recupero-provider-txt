@@ -1,5 +1,9 @@
 [
   {
+    "url": "https://action.direttecommunity.online/",
+    "profile": "events_json"
+  },
+  {
     "url": "https://calciostreaming.me/",
     "profile": "events_html"
   },
@@ -16,7 +20,7 @@
     "profile": "schedule_json"
   },
   {
-    "url": "https://palo.direttecommunity.online/",
+    "url": "https://finale.direttecommunity.online/",
     "profile": "events_json"
   }
 ]

@@ -3,7 +3,7 @@ use regex::Regex;
 use reqwest::blocking::Client;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use std::{collections::BTreeMap, io::Read, path::Path, process::Command};
+use std::{collections::{BTreeMap, BTreeSet}, io::Read, path::Path, process::Command};
 use url::Url;
 
 const MAX_SOURCE_BYTES: u64 = 512 * 1024;
@@ -29,11 +29,17 @@ pub enum Format {
     Torrentio,
     Corsaronero,
     Corsaroviola,
+    DramaJavascript,
+    DramaKotlin,
+    DramaEpisodeIndex,
+    DramaTmdbJson,
+    DramaCatalogApi,
+    DramaEmbedApi,
 }
 
 pub type Logos = BTreeMap<String, String>;
 
-#[derive(Default, Deserialize, Serialize)]
+#[derive(Clone, Default, Deserialize, Serialize)]
 pub struct Profiles {
     pub providers: BTreeMap<String, String>,
     pub video: BTreeMap<String, String>,
@@ -41,7 +47,9 @@ pub struct Profiles {
     pub video_mirrors: BTreeMap<String, Vec<String>>,
     #[serde(default)]
     pub candidates: BTreeMap<String, Vec<String>>,
-    #[serde(default)]
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub catalog: BTreeMap<String, Vec<String>>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub revisions: BTreeMap<String, String>,
 }
 
@@ -71,6 +79,14 @@ impl Profiles {
         }
         for (source, revision) in other.revisions {
             self.revisions.entry(source).or_insert(revision);
+        }
+        for (profile, markers) in other.catalog {
+            let known = self.catalog.entry(profile).or_default();
+            for marker in markers {
+                if !known.contains(&marker) {
+                    known.push(marker);
+                }
+            }
         }
     }
 
@@ -145,6 +161,9 @@ impl Kind {
                     _ => Logos::new(),
                 };
                 let mut profiles = source_profiles(format, root, &addresses)?;
+                if let Some(pack) = rule_pack(root)? {
+                    pack.apply(&addresses, &mut profiles)?;
+                }
                 profiles.revisions.insert(
                     id.to_owned(),
                     git(root, &["rev-parse", "FETCH_HEAD"])?.trim().to_owned(),
@@ -152,6 +171,91 @@ impl Kind {
                 Ok((addresses, logos, profiles))
             }
         }
+    }
+}
+
+fn rule_pack(root: &Path) -> Result<Option<RulePack>> {
+    const FILE: &str = "provider-rules.json";
+    let entry = git(root, &["ls-tree", "FETCH_HEAD", "--", FILE])?;
+    if entry.is_empty() {
+        return Ok(None);
+    }
+    ensure!(entry.starts_with("100644 blob "), "Il file di regole deve essere un documento JSON");
+    serde_json::from_str(&file(root, FILE)?).map(Some).context("File di regole non valido")
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct RulePack {
+    version: u8,
+    #[serde(default)]
+    providers: BTreeMap<String, String>,
+    #[serde(default)]
+    video: BTreeMap<String, String>,
+    #[serde(default)]
+    candidates: BTreeMap<String, Vec<String>>,
+    #[serde(default)]
+    video_mirrors: BTreeMap<String, Vec<String>>,
+}
+
+impl RulePack {
+    fn apply(self, addresses: &[String], profiles: &mut Profiles) -> Result<()> {
+        ensure!(self.version == 1, "Versione delle regole non supportata");
+        ensure!(
+            self.providers.len() + self.video.len() + self.candidates.len() <= crate::MAX_URLS
+                && self.video_mirrors.len() <= 40,
+            "Troppe regole nella fonte"
+        );
+        let known_hosts = crate::hosts(
+            &addresses.iter().filter_map(|value| crate::address(value)).collect(),
+        );
+        let known_profiles: BTreeSet<_> = profiles.providers.values().cloned()
+            .chain(profiles.candidates.values().flatten().cloned()).collect();
+        let known_resolvers: BTreeSet<_> = profiles.video.values().cloned().collect();
+        let domain = |host: &str| {
+            let url = format!("https://{host}/");
+            crate::address(&url).as_deref() == Some(url.as_str())
+                && Url::parse(&url).ok().is_some_and(|url| url.domain() == Some(host))
+        };
+        // Validate the entire document before applying any of its changes.
+        ensure!(self.providers.iter().all(|(host, profile)| {
+            domain(host) && known_hosts.contains(host) && known_profiles.contains(profile)
+        }), "Il file contiene domini o adattatori non dichiarati per il catalogo");
+        ensure!(self.video.iter().all(|(host, resolver)| {
+            domain(host) && known_resolvers.contains(resolver)
+                && profiles.video.get(host).is_none_or(|current| current == resolver)
+        }), "Il file contiene un resolver sconosciuto o incompatibile");
+        ensure!(self.candidates.iter().all(|(host, candidates)| {
+            domain(host) && known_hosts.contains(host)
+                && (1..=8).contains(&candidates.len())
+                && candidates.iter().all(|profile| known_profiles.contains(profile))
+        }), "Il file contiene adattatori alternativi non validi");
+        ensure!(self.video_mirrors.iter().all(|(resolver, hosts)| {
+            known_resolvers.contains(resolver)
+                && (1..=4).contains(&hosts.len())
+                && hosts.iter().all(|host| {
+                    let mapped = self.video.get(host).or_else(|| profiles.video.get(host));
+                    domain(host) && mapped == Some(resolver)
+                })
+        }), "Il file contiene destinazioni video incompatibili");
+        for (host, mut candidates) in self.candidates {
+            let mut seen = BTreeSet::new();
+            candidates.retain(|candidate| seen.insert(candidate.clone()));
+            profiles.candidates.insert(host, candidates);
+        }
+        for (host, profile) in self.providers {
+            let candidates = profiles.candidates.entry(host.clone()).or_default();
+            candidates.retain(|candidate| candidate != &profile);
+            candidates.insert(0, profile.clone());
+            profiles.providers.insert(host, profile);
+        }
+        profiles.video.extend(self.video);
+        for (resolver, mut hosts) in self.video_mirrors {
+            let mut seen = BTreeSet::new();
+            hosts.retain(|host| seen.insert(host.clone()));
+            profiles.video_mirrors.insert(resolver, hosts);
+        }
+        Ok(())
     }
 }
 
@@ -170,6 +274,51 @@ fn streamvix_public_defaults(root: &Path) -> Vec<(&'static str, String)> {
         file(root, &format!("src/providers/{name}-provider.ts")).ok().into_iter()
             .flat_map(move |text| captures(&pattern, &text).into_iter().map(move |url| (profile, url)))
     }).collect()
+}
+
+fn drama_origin(format: &Format, root: &Path) -> Result<(String, &'static str)> {
+    if matches!(format, Format::DramaEmbedApi) {
+        let config = file(root, "src/config.js")?;
+        let pattern = r#"(?m)^[ \t]*apiUrl\s*:\s*process\.env\.PHIM4K_API_URL\s*\|\|\s*['"](https://[^'"\s/]+/api/?)['"]"#;
+        let found = captures(pattern, &config);
+        ensure!(found.len() == 1, "Origine univoca dell'API drama assente");
+        let mut url = Url::parse(&found[0])?;
+        ensure!(url.port().is_none() && url.domain().is_some(), "Origine API drama non valida");
+        url.set_path("/");
+        return Ok((url.to_string(), "drama_embed_api"));
+    }
+    let (path, property, profile) = match format {
+        Format::DramaJavascript => (
+            "kissasian/kissasian.js", r"(?:const|let|var)\s+BASE",
+            "drama_public_player",
+        ),
+        Format::DramaKotlin => (
+            "DramaDizilerim/src/main/kotlin/com/lykia/DramaDizilerim.kt", r"override\s+var\s+mainUrl",
+            "drama_episode_query",
+        ),
+        Format::DramaEpisodeIndex => (
+            "Dubbindo/src/main/kotlin/com/byayzen/Dubbindo.kt", r"override\s+var\s+mainUrl",
+            "drama_episode_index",
+        ),
+        Format::DramaTmdbJson => (
+            "src/source/kkphim.ts", r"readonly\s+baseUrl",
+            "drama_tmdb_json",
+        ),
+        Format::DramaCatalogApi => (
+            "src/utils/constant.ts", r"export\s+const\s+ASIANTV_ORIGIN",
+            "drama_catalog_api",
+        ),
+        _ => bail!("Formato catalogo drama non supportato"),
+    };
+    let text = file(root, path)?;
+    let pattern = format!(r#"(?m)^[ \t]*{property}\s*=\s*['"](https://[^'"\s/]+/?)['"]"#);
+    let mut declared: BTreeSet<_> = captures(&pattern, &text).iter().filter_map(|value| {
+        let address = crate::address(value)?;
+        let url = Url::parse(&address).ok()?;
+        (url.path() == "/" && url.port().is_none()).then_some(address)
+    }).collect();
+    ensure!(declared.len() == 1, "Origine univoca del catalogo drama assente");
+    Ok((declared.pop_first().unwrap(), profile))
 }
 
 fn source_profiles(format: &Format, root: &Path, addresses: &[String]) -> Result<Profiles> {
@@ -266,6 +415,16 @@ fn source_profiles(format: &Format, root: &Path, addresses: &[String]) -> Result
                     }
                 }
             }
+        }
+        Format::DramaTmdbJson => {
+            for source in [Format::DramaTmdbJson, Format::DramaCatalogApi] {
+                let (origin, profile) = drama_origin(&source, root)?;
+                profiles.provider(&origin, profile);
+            }
+        }
+        Format::DramaJavascript | Format::DramaKotlin | Format::DramaEpisodeIndex | Format::DramaCatalogApi | Format::DramaEmbedApi => {
+            let (origin, profile) = drama_origin(format, root)?;
+            profiles.provider(&origin, profile);
         }
         Format::Corsaronero => {
             for address in addresses {
@@ -647,6 +806,14 @@ impl Format {
                     .filter(|url| !url.starts_with("https://www.domainname.de/"))
                     .collect())
             }
+            Self::DramaTmdbJson => [Self::DramaTmdbJson, Self::DramaCatalogApi]
+                .iter()
+                .map(|source| drama_origin(source, root).map(|(origin, _)| origin))
+                .collect(),
+            Self::DramaJavascript | Self::DramaKotlin | Self::DramaEpisodeIndex | Self::DramaCatalogApi | Self::DramaEmbedApi => {
+                let (origin, _) = drama_origin(self, root)?;
+                Ok(vec![origin])
+            }
             Self::Streamvix => {
                 let mut urls = Vec::new();
                 let mut errors = Vec::new();
@@ -810,6 +977,73 @@ fn website(value: &str) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn reads_rule_changes_from_the_latest_fetched_git_revision() {
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path();
+        git(root, &["init", "--quiet"]).unwrap();
+        let candidate = |text| {
+            std::fs::write(root.join("provider-rules.json"), text).unwrap();
+            git(root, &["add", "--", "provider-rules.json"]).unwrap();
+            git(root, &[
+                "-c", "user.name=Rule Test", "-c", "user.email=rules@example.invalid",
+                "-c", "commit.gpgsign=false", "-c", "core.hooksPath=.git/no-hooks",
+                "commit", "--quiet", "-m", "Update test rules",
+            ]).unwrap();
+            let revision = git(root, &["rev-parse", "HEAD"]).unwrap();
+            std::fs::write(root.join(".git/FETCH_HEAD"), revision).unwrap();
+        };
+        let addresses = vec!["https://media.example.org/".to_owned()];
+        let mut profiles = Profiles::default();
+        profiles.provider(&addresses[0], "primary");
+        profiles.provider("https://other.example.org", "alternative");
+
+        candidate(r#"{"version":1,"providers":{"media.example.org":"primary"}}"#);
+        rule_pack(root).unwrap().unwrap().apply(&addresses, &mut profiles).unwrap();
+        assert_eq!(profiles.providers["media.example.org"], "primary");
+
+        candidate(r#"{"version":1,"providers":{"media.example.org":"alternative"}}"#);
+        rule_pack(root).unwrap().unwrap().apply(&addresses, &mut profiles).unwrap();
+        assert_eq!(profiles.providers["media.example.org"], "alternative");
+
+        candidate(r#"{"version":1,"script":"untrusted-field"}"#);
+        assert!(rule_pack(root).is_err());
+    }
+
+    #[test]
+    fn imports_versioned_rules_only_after_validating_the_entire_document() {
+        let addresses = vec!["https://media.example.org/".to_owned()];
+        let mut profiles = Profiles::default();
+        profiles.provider(&addresses[0], "primary");
+        profiles.provider("https://other.example.org", "alternative");
+        profiles.video.insert("video.example.org".into(), "shared".into());
+        let valid: RulePack = serde_json::from_str(
+            r#"{"version":1,"providers":{"media.example.org":"alternative"},"video":{"mirror.example.org":"shared"},"candidates":{"media.example.org":["primary","primary"]},"video_mirrors":{"shared":["mirror.example.org"]}}"#,
+        ).unwrap();
+        valid.apply(&addresses, &mut profiles).unwrap();
+        assert_eq!(profiles.providers["media.example.org"], "alternative");
+        assert_eq!(profiles.candidates["media.example.org"], ["alternative", "primary"]);
+        assert_eq!(profiles.video["mirror.example.org"], "shared");
+        assert_eq!(profiles.video_mirrors["shared"], ["mirror.example.org"]);
+
+        let bad: RulePack = serde_json::from_str(
+            r#"{"version":1,"providers":{"media.example.org":"primary"},"video":{"127.0.0.1":"shared"}}"#,
+        ).unwrap();
+        assert!(bad.apply(&addresses, &mut profiles).is_err());
+        assert_eq!(profiles.providers["media.example.org"], "alternative");
+        for invalid in [
+            r#"{"version":2}"#,
+            r#"{"version":1,"providers":{"foreign.example.org":"alternative"}}"#,
+            r#"{"version":1,"video":{"foreign.example.org":"unknown"}}"#,
+            r#"{"version":1,"providers":{"www.mtv.com":"alternative"}}"#,
+            r#"{"version":1,"video_mirrors":{"shared":["unknown.example.org"]}}"#,
+        ] {
+            let rule: RulePack = serde_json::from_str(invalid).unwrap();
+            assert!(rule.apply(&addresses, &mut profiles).is_err(), "{invalid}");
+        }
+        assert!(serde_json::from_str::<RulePack>(r#"{"version":1,"command":"anything"}"#).is_err());
+    }
 
     #[test]
     fn reads_viola_default_before_its_environment_option() {
