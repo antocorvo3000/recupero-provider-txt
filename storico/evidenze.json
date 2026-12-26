@@ -53,7 +53,7 @@
   },
   {
     "source": "TheBeastLT/torrentio-scraper",
-    "revision": "88c1756f8ca3ebb9cc12739b9c9b20a8c555525d",
+    "revision": "d73294ef962e428b7ce8f04219577f14c17709be",
     "files": [
       "addon/crates/addon/src/http/manifest.rs"
     ]

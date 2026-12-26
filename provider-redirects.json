@@ -51,13 +51,9 @@
     "target": "https://www.animesaturn.net/",
     "decision": "http_generico"
   },
-  "https://animeunity.cv/": {
-    "target": "https://animeunity.cv/",
-    "decision": "http_403"
-  },
   "https://animeunity.cx/": {
-    "target": "https://animeunity.cx/",
-    "decision": "http_403"
+    "target": "https://animeunity.cv/",
+    "decision": "http_generico"
   },
   "https://animeunity.so/": {
     "target": "https://ww38.animeunity.so",
@@ -248,7 +244,7 @@
     "decision": "origine_estranea"
   },
   "https://streamingcommunityz.gratis/": {
-    "target": "https://streamingcommunityz.how",
+    "target": "https://streamingcommunityz.phd",
     "decision": "origine_estranea"
   },
   "https://streamingcommunityz.irish/": {
@@ -256,11 +252,11 @@
     "decision": "origine_estranea"
   },
   "https://streamingcommunityz.llc/": {
-    "target": "https://streamingcommunityz.prof",
+    "target": "https://streamingcommunityz.phd",
     "decision": "origine_estranea"
   },
   "https://streamingcommunityz.prof/": {
-    "target": "https://streamingcommunityz.how/",
+    "target": "https://streamingcommunityz.phd/",
     "decision": "http_generico"
   },
   "https://streamingunity.fun/": {
@@ -270,10 +266,6 @@
   "https://tanti-film.blog/": {
     "target": "https://tantifilmz.bond/",
     "decision": "verifica_browser"
-  },
-  "https://toonitalia.green/": {
-    "target": "http://ww547.toonitalia.green",
-    "decision": "origine_estranea"
   },
   "https://toonitalia.xyz/": {
     "target": "https://toonitalia.xyz/",
