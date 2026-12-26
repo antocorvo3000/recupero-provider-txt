@@ -135,7 +135,7 @@
   },
   "EPGItalia": {
     "addresses": [
-      "https://adi.altadefinizionex.bid/",
+      "https://alta.altadefinizionex.bid/",
       "https://animeunity.cv/",
       "https://casa-cinema.fun/",
       "https://film-pertutti.info/",
@@ -365,7 +365,7 @@
         ]
       },
       "revisions": {
-        "Kraptor123/Cs-Karma": "11d8a5204760999afcec4926176285833e526de2"
+        "Kraptor123/Cs-Karma": "c588a254301dfb336c6c6c053702fd14e491f7fc"
       }
     },
     "logos": {}

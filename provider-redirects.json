@@ -15,6 +15,10 @@
     "target": "https://adi.altadefinizionex.bid/",
     "decision": "verifica_browser"
   },
+  "https://alta.altadefinizionex.bid/": {
+    "target": "https://alta.altadefinizionex.bid/",
+    "decision": "verifica_browser"
+  },
   "https://altadefinizione-01.stream/": {
     "target": "https://altadefinizione-01.boats/",
     "decision": "verifica_browser"
@@ -24,7 +28,7 @@
     "decision": "verifica_browser"
   },
   "https://altadefinizione.autos/": {
-    "target": "https://adi.altadefinizionex.bid",
+    "target": "https://alta.altadefinizionex.bid",
     "decision": "origine_estranea"
   },
   "https://altadefinizionegratis.center/": {
@@ -132,7 +136,7 @@
     "decision": "verifica_browser"
   },
   "https://evrostreamings.lol/": {
-    "target": "https://evrstrmng.hair",
+    "target": "https://evrstrmng.autos",
     "decision": "origine_estranea"
   },
   "https://film-pertutti.info/": {
@@ -266,6 +270,10 @@
   "https://tanti-film.blog/": {
     "target": "https://tantifilmz.bond/",
     "decision": "verifica_browser"
+  },
+  "https://toonitalia.green/": {
+    "target": "http://ww547.toonitalia.green",
+    "decision": "origine_estranea"
   },
   "https://toonitalia.xyz/": {
     "target": "https://toonitalia.xyz/",
