@@ -135,7 +135,7 @@
   },
   "EPGItalia": {
     "addresses": [
-      "https://altadefinizionex.ws/",
+      "https://ad.altadefinizionex.bid/",
       "https://animeunity.cv/",
       "https://casa-cinema.fun/",
       "https://film-pertutti.info/",
@@ -399,7 +399,7 @@
       "https://lordchannel.net/",
       "https://piratestreaming.design/",
       "https://pluto.tv/us/watch/live-tv",
-      "https://streamingcommunityz.gratis/",
+      "https://streamingcommunityz.prof/",
       "https://streamingita.homes/",
       "https://tanti-film.blog/",
       "https://toonitalia.xyz/",
@@ -445,7 +445,7 @@
         "piratestreaming.design": "piratestreaming",
         "pluto.tv": "plutotv",
         "raiplay.it": "raiplay",
-        "streamingcommunityz.gratis": "streamingcommunity",
+        "streamingcommunityz.prof": "streamingcommunity",
         "streamingita.homes": "streamingita",
         "tanti-film.blog": "tantifilm",
         "toonitalia.xyz": "toonitalia",
@@ -593,7 +593,7 @@
         "raiplay.it": [
           "raiplay"
         ],
-        "streamingcommunityz.gratis": [
+        "streamingcommunityz.prof": [
           "streamingcommunity"
         ],
         "streamingita.homes": [
@@ -616,7 +616,7 @@
         ]
       },
       "revisions": {
-        "Stream4me/addon": "9503673772be11669b7daaff83687312acf8f7dd"
+        "Stream4me/addon": "2a60a5b72340f930f20163982267b84b88c839df"
       }
     },
     "logos": {
@@ -696,7 +696,7 @@
       "resolver:playtube": "https://raw.githubusercontent.com/Stream4me/media/master/resources/thumb/playtube.png",
       "resolver:voe": "https://i.postimg.cc/4xzBfwBd/voe.png",
       "resolver:youdbox": "https://raw.githubusercontent.com/Stream4me/media/master/resources/thumb/youdbox.png",
-      "streamingcommunityz.gratis": "https://raw.githubusercontent.com/Stream4me/media/master/resources/thumb/streamingcommunity.png",
+      "streamingcommunityz.prof": "https://raw.githubusercontent.com/Stream4me/media/master/resources/thumb/streamingcommunity.png",
       "streamingita.homes": "https://raw.githubusercontent.com/Stream4me/media/master/resources/thumb/streamingita.png",
       "tanti-film.blog": "https://raw.githubusercontent.com/Stream4me/media/master/resources/thumb/tantifilm.png",
       "toonitalia.xyz": "https://raw.githubusercontent.com/Stream4me/media/master/resources/thumb/toonitalia.png",
@@ -751,7 +751,7 @@
         ]
       },
       "revisions": {
-        "Viren070/AIOStreams": "3afcd3f92400a42ba6de7d3f44777eed8f62ad53"
+        "Viren070/AIOStreams": "02fe7e49b8d917934e3c99035c3d3bfc8977ee1d"
       }
     },
     "logos": {}

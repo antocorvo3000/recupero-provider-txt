@@ -43,7 +43,7 @@
   },
   {
     "source": "Stream4me/addon",
-    "revision": "9503673772be11669b7daaff83687312acf8f7dd",
+    "revision": "2a60a5b72340f930f20163982267b84b88c839df",
     "files": [
       "channels.json",
       "channels/1337x.py",
@@ -60,7 +60,7 @@
   },
   {
     "source": "Viren070/AIOStreams",
-    "revision": "3afcd3f92400a42ba6de7d3f44777eed8f62ad53",
+    "revision": "02fe7e49b8d917934e3c99035c3d3bfc8977ee1d",
     "files": [
       "packages/core/src/config/schema/presets.ts"
     ]
