@@ -11,6 +11,10 @@
     "target": "https://ad.altadefinizionex.bid/",
     "decision": "verifica_browser"
   },
+  "https://adi.altadefinizionex.bid/": {
+    "target": "https://adi.altadefinizionex.bid/",
+    "decision": "verifica_browser"
+  },
   "https://altadefinizione-01.stream/": {
     "target": "https://altadefinizione-01.boats/",
     "decision": "verifica_browser"
@@ -20,8 +24,8 @@
     "decision": "verifica_browser"
   },
   "https://altadefinizione.autos/": {
-    "target": "https://altadefinizionex.bid/",
-    "decision": "verifica_browser"
+    "target": "https://adi.altadefinizionex.bid",
+    "decision": "origine_estranea"
   },
   "https://altadefinizionegratis.center/": {
     "target": "https://altadefinizionegratis.center/",
@@ -240,7 +244,7 @@
     "decision": "origine_estranea"
   },
   "https://streamingcommunityz.gratis/": {
-    "target": "https://streamingcommunityz.prof",
+    "target": "https://streamingcommunityz.how",
     "decision": "origine_estranea"
   },
   "https://streamingcommunityz.irish/": {
@@ -251,6 +255,10 @@
     "target": "https://streamingcommunityz.prof",
     "decision": "origine_estranea"
   },
+  "https://streamingcommunityz.prof/": {
+    "target": "https://streamingcommunityz.how/",
+    "decision": "http_generico"
+  },
   "https://streamingunity.fun/": {
     "target": "https://streamingunity.day/",
     "decision": "http_generico"
@@ -258,10 +266,6 @@
   "https://tanti-film.blog/": {
     "target": "https://tantifilmz.bond/",
     "decision": "verifica_browser"
-  },
-  "https://toonitalia.green/": {
-    "target": "http://ww547.toonitalia.green",
-    "decision": "origine_estranea"
   },
   "https://toonitalia.xyz/": {
     "target": "https://toonitalia.xyz/",
