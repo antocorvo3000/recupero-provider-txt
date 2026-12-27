@@ -267,6 +267,10 @@
     "target": "https://tantifilmz.bond/",
     "decision": "verifica_browser"
   },
+  "https://toonitalia.green/": {
+    "target": "http://ww547.toonitalia.green",
+    "decision": "origine_estranea"
+  },
   "https://toonitalia.xyz/": {
     "target": "https://toonitalia.xyz/",
     "decision": "verifica_browser"
