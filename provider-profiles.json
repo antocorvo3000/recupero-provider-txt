@@ -45,8 +45,8 @@
     "dramadizilerim.com": "drama_episode_query",
     "dubbindo.site": "drama_episode_index",
     "eurostream.buzz": "eurostreaming",
+    "eurostreaming.design": "eurostreaming",
     "eurostreaming.money": "eurostreaming",
-    "evrostreamings.lol": "eurostreaming",
     "film-streaming-ita.cam": "filmstreaming",
     "filmpertutti.app": "filmpertutti",
     "finale.direttecommunity.online": "calciostreaming",
@@ -287,10 +287,10 @@
     "eurostream.buzz": [
       "eurostreaming"
     ],
-    "eurostreaming.money": [
+    "eurostreaming.design": [
       "eurostreaming"
     ],
-    "evrostreamings.lol": [
+    "eurostreaming.money": [
       "eurostreaming"
     ],
     "film-streaming-ita.cam": [
