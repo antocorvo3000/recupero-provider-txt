@@ -228,8 +228,8 @@
     "decision": "login"
   },
   "https://strada101.club/": {
-    "target": "https://cb01official.uno",
-    "decision": "origine_estranea"
+    "target": "https://strada101.club/",
+    "decision": "verifica_browser"
   },
   "https://streamingcommunity.prof/": {
     "target": "https://streamingcommunity.prof/",
@@ -239,8 +239,12 @@
     "target": "http://ww547.streamingcommunity.report",
     "decision": "origine_estranea"
   },
+  "https://streamingcommunityz.giving/": {
+    "target": "https://streamingcommunityz.lighting",
+    "decision": "origine_estranea"
+  },
   "https://streamingcommunityz.gratis/": {
-    "target": "https://streamingcommunityz.giving",
+    "target": "https://streamingcommunityz.lighting",
     "decision": "origine_estranea"
   },
   "https://streamingcommunityz.irish/": {
@@ -252,7 +256,7 @@
     "decision": "origine_estranea"
   },
   "https://streamingcommunityz.phd/": {
-    "target": "https://streamingcommunityz.giving/",
+    "target": "https://streamingcommunityz.lighting/",
     "decision": "http_generico"
   },
   "https://streamingcommunityz.prof/": {
@@ -270,6 +274,10 @@
   "https://tom.altadefinizionex.bid/": {
     "target": "https://tom.altadefinizionex.bid/",
     "decision": "verifica_browser"
+  },
+  "https://toonitalia.green/": {
+    "target": "http://ww547.toonitalia.green",
+    "decision": "origine_estranea"
   },
   "https://toonitalia.xyz/": {
     "target": "https://toonitalia.xyz/",
