@@ -111,9 +111,13 @@
     "target": "https://cb01uno.uno/",
     "decision": "verifica_browser"
   },
+  "https://cine-blog01.info/": {
+    "target": "https://cine-blog01.info/",
+    "decision": "verifica_browser"
+  },
   "https://cine-blog01.one/": {
     "target": "https://cine-blog01.info/",
-    "decision": "http_generico"
+    "decision": "verifica_browser"
   },
   "https://cinemacity.cc/": {
     "target": "https://cinemacity.cc/",
@@ -138,6 +142,10 @@
   "https://evrostreamings.lol/": {
     "target": "https://evrstrmng.autos/",
     "decision": "sostituito"
+  },
+  "https://film-pertutti.info/": {
+    "target": "https://film-pertutti.info/",
+    "decision": "verifica_browser"
   },
   "https://film-streaming-ita.cam/": {
     "target": "https://film-streaming-ita.cam/",
@@ -174,6 +182,14 @@
   "https://guardoserie.space/": {
     "target": "https://guardoseries.autos/",
     "decision": "sostituito"
+  },
+  "https://guardoseries.autos/": {
+    "target": "https://guardoseries.autos/",
+    "decision": "verifica_browser"
+  },
+  "https://hd.altadefinizionex.bid/": {
+    "target": "https://hd.altadefinizionex.bid/",
+    "decision": "verifica_browser"
   },
   "https://hd4me.net/": {
     "target": "https://hd4me.net/",
@@ -224,16 +240,24 @@
     "decision": "dns"
   },
   "https://pluto.tv/us/watch/live-tv": {
-    "target": "https://pluto.tv/it/watch/live-tv/",
+    "target": "https://pluto.tv/us/watch/live-tv/",
     "decision": "http_generico"
   },
   "https://simkl.com/": {
     "target": "https://simkl.com/",
     "decision": "login"
   },
+  "https://strada101.club/": {
+    "target": "https://strada101.club/",
+    "decision": "verifica_browser"
+  },
   "https://streamingcommunity.prof/": {
     "target": "https://streaming-community.day/",
     "decision": "sostituito"
+  },
+  "https://streamingcommunity.report/": {
+    "target": "http://ww547.streamingcommunity.report",
+    "decision": "origine_estranea"
   },
   "https://streamingcommunityz.giving/": {
     "target": "https://streamingcommunityz.giving/",
@@ -279,6 +303,10 @@
     "target": "https://hd.altadefinizionex.bid",
     "decision": "origine_estranea"
   },
+  "https://toonitalia.green/": {
+    "target": "http://ww547.toonitalia.green",
+    "decision": "origine_estranea"
+  },
   "https://toonitalia.xyz/": {
     "target": "https://toonitalia.xyz/",
     "decision": "verifica_browser"
@@ -304,8 +332,8 @@
     "decision": "rete_privata"
   },
   "https://www.animesaturn.cx/": {
-    "target": "https://www.animesaturn.net/",
-    "decision": "http_generico"
+    "target": "https://www.animesaturn.cx/",
+    "decision": "http_403"
   },
   "https://www.animeunity.so/": {
     "target": "https://ww38.animeunity.so",
