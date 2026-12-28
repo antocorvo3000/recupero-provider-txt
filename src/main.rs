@@ -256,28 +256,36 @@ fn apply_conoscenze(
             alternatives.push(profile.clone());
         }
     }
-    for value in &urls {
-        let Some(url) = Url::parse(value).ok() else {
-            filtrate.insert(value.clone());
+    // Le sostituzioni possono formare catene: un dominio ne sostituisce un
+    // altro che a sua volta ha un successore verificato. Si ripassa sulla
+    // lista fino a quando ogni host ha raggiunto il suo successore finale;
+    // il limite di profondita' blocca anche eventuali cicli.
+    let mut lavoro: Vec<(String, usize)> = urls.into_iter().map(|value| (value, 0)).collect();
+    while let Some((value, profondita)) = lavoro.pop() {
+        let Some(url) = Url::parse(&value).ok() else {
+            filtrate.insert(value);
             continue;
         };
         let Some(host) = url
             .domain()
             .map(|host| host.trim_start_matches("www.").to_owned())
         else {
-            filtrate.insert(value.clone());
+            filtrate.insert(value);
             continue;
         };
         if esclusi.contains(&host) {
             continue;
         }
-        let Some(target) = sostituzioni.get(&host) else {
-            filtrate.insert(value.clone());
+        let Some(target) = sostituzioni
+            .get(&host)
+            .filter(|target| target.as_str() != host.as_str())
+        else {
+            filtrate.insert(value);
             continue;
         };
         let mut next = url;
         if next.set_host(Some(target.as_str())).is_err() {
-            filtrate.insert(value.clone());
+            filtrate.insert(value);
             continue;
         }
         let profile = providers
@@ -292,7 +300,12 @@ fn apply_conoscenze(
             }
         }
         sostituite.push((value.clone(), next.clone().into()));
-        filtrate.insert(next.into());
+        let next_value: String = next.into();
+        if profondita < sostituzioni.len() {
+            lavoro.push((next_value, profondita + 1));
+        } else {
+            filtrate.insert(next_value);
+        }
     }
     // I successori verificati restano in lista anche quando la fonte li ha
     // dimenticati: la sostituzione non e' solo una correzione ma un'aggiunta.
@@ -303,6 +316,11 @@ fn apply_conoscenze(
             .map(|host| host.trim_start_matches("www.").to_owned())
     };
     for target in sostituzioni.values() {
+        // Un target che ha a sua volta un successore non e' finale: nella
+        // lista entra solo il successore ultimo della catena.
+        if sostituzioni.contains_key(target.as_str()) {
+            continue;
+        }
         if esclusi.contains(target)
             || filtrate
                 .iter()
@@ -533,6 +551,36 @@ mod tests {
         assert_eq!(row.target, "https://erede.example/vecchia-pagina");
         assert_eq!(redirects["https://cambio.example/"].target, "https://vivo.example/");
         assert_eq!(redirects["https://parcheggiato.example/"].target, "https://altrove.example/");
+    }
+
+    #[test]
+    fn apply_conoscenze_segue_le_catene_di_sostituzione() {
+        let value: conoscenze::Conoscenze = serde_json::from_str(
+            r#"{"schema":1,
+                 "providers":{"primo.example":"cb01","secondo.example":"cb01","finale.example":"cb01"},
+                 "sostituzioni":{"primo.example":"secondo.example","secondo.example":"finale.example"},
+                 "esclusi":[]}"#,
+        )
+        .unwrap();
+        let mut profiles = sources::Profiles::default();
+        let mut logos = sources::Logos::new();
+        let mut redirects = catalogue::History::new();
+        let urls = Addresses::from(["https://primo.example/pagina".to_string()]);
+        let out = apply_conoscenze(urls, &mut profiles, &mut logos, &mut redirects, &value);
+        // La catena arriva fino al successore finale in un solo passaggio.
+        assert!(out.contains("https://finale.example/pagina"));
+        assert!(!out.iter().any(|url| url.contains("primo.example")));
+        assert!(!out.iter().any(|url| url.contains("secondo.example")));
+        // Ogni salto resta nella cronologia dei redirect come "sostituito".
+        assert_eq!(
+            redirects["https://primo.example/pagina"].target,
+            "https://secondo.example/pagina"
+        );
+        assert_eq!(
+            redirects["https://secondo.example/pagina"].target,
+            "https://finale.example/pagina"
+        );
+        assert_eq!(profiles.providers["finale.example"], "cb01");
     }
 
     #[test]
