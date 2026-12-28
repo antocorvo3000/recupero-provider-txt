@@ -2,8 +2,6 @@
   "providers": {
     "1337x.to": "1337x",
     "action.direttecommunity.online": "calcio_html",
-    "altadefinizione-01.stream": "altadefinizione01",
-    "altadefinizione-01.ws": "altadefinizione01",
     "altadefinizionegratis.center": "altadefinizione_kotlin",
     "altadefinizionestreaming.tv": "altadefinizione",
     "altaregistrazione.net": "altaregistrazione",
@@ -61,7 +59,6 @@
     "hd4me.net": "hd4me",
     "icv.stremio-italia.eu": "ilcorsaroviola",
     "il-geniodellostreaming.guru": "ilgeniodellostreaming",
-    "il-geniodellostreaming.one": "ilgeniodellostreaming_cam",
     "il-geniodellostreaming.pics": "ilgeniodellostreaming",
     "ilcorsaronero.link": "ilcorsaronero",
     "inv.nadeko.net": "invidious",
@@ -156,12 +153,6 @@
     "action.direttecommunity.online": [
       "calciostreaming",
       "calcio_html"
-    ],
-    "altadefinizione-01.stream": [
-      "altadefinizione01"
-    ],
-    "altadefinizione-01.ws": [
-      "altadefinizione01"
     ],
     "altadefinizionegratis.center": [
       "altadefinizione_kotlin"
@@ -339,9 +330,6 @@
     ],
     "il-geniodellostreaming.guru": [
       "ilgeniodellostreaming"
-    ],
-    "il-geniodellostreaming.one": [
-      "ilgeniodellostreaming_cam"
     ],
     "il-geniodellostreaming.pics": [
       "ilgeniodellostreaming"

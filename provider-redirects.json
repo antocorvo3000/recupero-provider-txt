@@ -20,12 +20,12 @@
     "decision": "verifica_browser"
   },
   "https://altadefinizione-01.stream/": {
-    "target": "https://altadefinizione-01.boats/",
-    "decision": "verifica_browser"
+    "target": "https://hd.altadefinizionex.bid/",
+    "decision": "sostituito"
   },
   "https://altadefinizione-01.ws/": {
-    "target": "https://altadefinizione-01.ws/",
-    "decision": "verifica_browser"
+    "target": "https://hd.altadefinizionex.bid/",
+    "decision": "sostituito"
   },
   "https://altadefinizione.autos/": {
     "target": "https://hd.altadefinizionex.bid/",
@@ -188,8 +188,8 @@
     "decision": "verifica_browser"
   },
   "https://il-geniodellostreaming.one/": {
-    "target": "https://il-geniodellostreaming.blog/",
-    "decision": "verifica_browser"
+    "target": "https://il-geniodellostreaming.guru/",
+    "decision": "sostituito"
   },
   "https://il-geniodellostreaming.pics/": {
     "target": "https://il-geniodellostreaming.guru/",
