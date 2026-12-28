@@ -60,7 +60,7 @@
   },
   {
     "source": "Viren070/AIOStreams",
-    "revision": "02fe7e49b8d917934e3c99035c3d3bfc8977ee1d",
+    "revision": "192aebb0839ecaca106272432f0ac6f0769e64e9",
     "files": [
       "packages/core/src/config/schema/presets.ts"
     ]
