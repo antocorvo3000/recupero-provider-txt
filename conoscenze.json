@@ -2,7 +2,6 @@
   "schema": 1,
   "providers": {
     "action.direttecommunity.online": "calcio_html",
-    "altaregistrazione.net": "altaregistrazione",
     "archive.org": "archive",
     "calciostreaming.me": "calcio_html",
     "casa-cinema.surf": "casacinema",
@@ -52,6 +51,7 @@
     "vavoo.to": "geil.to"
   },
   "esclusi": [
+    "altaregistrazione.net",
     "aniplay.co",
     "animealtadefinizione.it",
     "animeforce.it",

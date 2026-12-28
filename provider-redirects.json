@@ -71,10 +71,6 @@
     "target": "https://bt4gprx.com/",
     "decision": "verifica_browser"
   },
-  "https://calciostreaming.me/": {
-    "target": "http://ww547.calciostreaming.me",
-    "decision": "origine_estranea"
-  },
   "https://casa-cinema.best/": {
     "target": "https://casa-cinema.surf/",
     "decision": "sostituito"
