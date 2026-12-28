@@ -21,7 +21,6 @@
     "casa-cinema.surf": "casacinema",
     "casacinema.media": "casacinema_kotlin",
     "cb01net.lol": "cb01",
-    "cb01official.uno": "cb01",
     "cb01one.life": "cb01",
     "cb01one.world": "cb01",
     "cb01uno.today": "cb01",
@@ -39,7 +38,7 @@
     "dramadizilerim.com": "drama_episode_query",
     "dubbindo.site": "drama_episode_index",
     "eurostream.buzz": "eurostreaming",
-    "evrstrmng.autos": "eurostreaming",
+    "evrstrmng.boats": "eurostreaming",
     "film-pertutti.info": "filmpertutti",
     "filmpertuttiiii.nuovo.live": "filmpertutti",
     "filmsenzalimit.uno": "filmsenzalimiti",
@@ -210,9 +209,6 @@
     "cb01net.lol": [
       "cb01"
     ],
-    "cb01official.uno": [
-      "cb01"
-    ],
     "cb01one.life": [
       "cb01"
     ],
@@ -264,7 +260,7 @@
     "eurostream.buzz": [
       "eurostreaming"
     ],
-    "evrstrmng.autos": [
+    "evrstrmng.boats": [
       "eurostreaming"
     ],
     "film-pertutti.info": [
