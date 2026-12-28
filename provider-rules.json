@@ -577,5 +577,6 @@
       "profile": "plexwatch",
       "host": "watch.plex.tv"
     }
-  ]
+  ],
+  "drivers": []
 }

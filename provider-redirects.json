@@ -259,10 +259,6 @@
     "target": "https://streaming-community.day/",
     "decision": "sostituito"
   },
-  "https://streamingcommunity.report/": {
-    "target": "http://ww547.streamingcommunity.report",
-    "decision": "origine_estranea"
-  },
   "https://streamingcommunityz.giving/": {
     "target": "https://streamingcommunityz.giving/",
     "decision": "verifica_browser"
@@ -276,8 +272,8 @@
     "decision": "origine_estranea"
   },
   "https://streamingcommunityz.llc/": {
-    "target": "https://streamingcommunityz.llc/",
-    "decision": "verifica_browser"
+    "target": "https://streamingcommunityz.lighting/",
+    "decision": "http_generico"
   },
   "https://streamingcommunityz.phd/": {
     "target": "https://streamingcommunityz.lighting/",
