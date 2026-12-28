@@ -1,7 +1,7 @@
 {
   "https://1337x.to/": {
-    "target": "https://1337x.to/",
-    "decision": "verifica_browser"
+    "target": "https://1337x.pro/",
+    "decision": "sostituito"
   },
   "https://action.direttecommunity.online/": {
     "target": "https://palo.direttecommunity.online/",
@@ -96,8 +96,8 @@
     "decision": "dns"
   },
   "https://cb01official.uno/": {
-    "target": "https://cb01official.uno/",
-    "decision": "verifica_browser"
+    "target": "https://cb01one.world/",
+    "decision": "http_generico"
   },
   "https://cb01one.life/": {
     "target": "https://cb01one.life/",
@@ -144,8 +144,8 @@
     "decision": "ciclo"
   },
   "https://eurostreamings.digital/": {
-    "target": "https://eurostreamings.digital/",
-    "decision": "verifica_browser"
+    "target": "https://eurostream.buzz/",
+    "decision": "sostituito"
   },
   "https://evrostreamings.lol/": {
     "target": "https://evrstrmng.autos/",
@@ -153,7 +153,7 @@
   },
   "https://evrstrmng.autos/": {
     "target": "https://evrstrmng.boats/",
-    "decision": "verifica_browser"
+    "decision": "http_generico"
   },
   "https://film-pertutti.info/": {
     "target": "https://film-pertutti.info/",
@@ -366,5 +366,9 @@
   "https://www.arte.tv/": {
     "target": "https://www.arte.tv/en/",
     "decision": "http_generico"
+  },
+  "https://eurostreaming.money/": {
+    "target": "https://eurostream.buzz/",
+    "decision": "sostituito"
   }
 }
