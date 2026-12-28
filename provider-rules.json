@@ -179,10 +179,6 @@
     },
     {
       "profile": "altadefinizione_kotlin",
-      "host": "altadefinizione.autos"
-    },
-    {
-      "profile": "altadefinizione_kotlin",
       "host": "altadefinizionegratis.center"
     },
     {
@@ -190,16 +186,8 @@
       "host": "altadefinizionestreaming.tv"
     },
     {
-      "profile": "altadefinizioneclick",
-      "host": "altadefinizionex.ink"
-    },
-    {
       "profile": "altaregistrazione",
       "host": "altaregistrazione.net"
-    },
-    {
-      "profile": "animeforce",
-      "host": "animeforce.it"
     },
     {
       "profile": "animesaturn",
@@ -224,10 +212,6 @@
     {
       "profile": "animeunity",
       "host": "animeunity.cx"
-    },
-    {
-      "profile": "animeunity",
-      "host": "animeunity.so"
     },
     {
       "profile": "animeworld",
@@ -278,10 +262,6 @@
       "host": "cb01net.lol"
     },
     {
-      "profile": "cb01anime",
-      "host": "cb01new.one"
-    },
-    {
       "profile": "cb01",
       "host": "cb01official.uno"
     },
@@ -322,10 +302,6 @@
       "host": "daddylive.dad"
     },
     {
-      "profile": "ilcorsaroviola",
-      "host": "db.corsaroviola.dpdns.org"
-    },
-    {
       "profile": "dinostreaming",
       "host": "dinostreaming.it"
     },
@@ -363,15 +339,11 @@
     },
     {
       "profile": "eurostreaming",
-      "host": "evrostreamings.lol"
+      "host": "evrstrmng.autos"
     },
     {
       "profile": "filmpertutti",
       "host": "film-pertutti.info"
-    },
-    {
-      "profile": "filmstreaming",
-      "host": "film-streaming-ita.cam"
     },
     {
       "profile": "filmpertutti",
@@ -386,8 +358,8 @@
       "host": "finale.direttecommunity.online"
     },
     {
-      "profile": "guardaserie",
-      "host": "guarda-serie.ovh"
+      "profile": "vavoo",
+      "host": "geil.to"
     },
     {
       "profile": "guardahd",
@@ -396,10 +368,6 @@
     {
       "profile": "guardaflix",
       "host": "guardaplay.autos"
-    },
-    {
-      "profile": "guardaserie",
-      "host": "guardaserietv.autos"
     },
     {
       "profile": "guardaserie",
@@ -420,6 +388,10 @@
     {
       "profile": "guardoserie",
       "host": "guardoseries.autos"
+    },
+    {
+      "profile": "altadefinizioneclick",
+      "host": "hd.altadefinizionex.bid"
     },
     {
       "profile": "hd4me",
@@ -459,7 +431,7 @@
     },
     {
       "profile": "drama_public_player",
-      "host": "kissasian.com.gr"
+      "host": "kissasian.com.ci"
     },
     {
       "profile": "lordchannel",
@@ -468,10 +440,6 @@
     {
       "profile": "streamcenter",
       "host": "mihon.app"
-    },
-    {
-      "profile": "guardahd",
-      "host": "mostraguarda.stream"
     },
     {
       "profile": "nebula",
@@ -483,15 +451,11 @@
     },
     {
       "profile": "toonitalia",
-      "host": "onlineserietv.lol"
+      "host": "onlineserietv.mom"
     },
     {
       "profile": "drama_tmdb_json",
       "host": "phimapi.com"
-    },
-    {
-      "profile": "piratestreaming",
-      "host": "piratestreaming.design"
     },
     {
       "profile": "plutotv",
@@ -520,10 +484,6 @@
     {
       "profile": "streamingcommunity",
       "host": "streamingcommunityz.llc"
-    },
-    {
-      "profile": "streamingcommunity",
-      "host": "streamingcommunityz.rodeo"
     },
     {
       "profile": "streamingita",
@@ -560,10 +520,6 @@
     {
       "profile": "vidxgo",
       "host": "v.vidxgo.co"
-    },
-    {
-      "profile": "vavoo",
-      "host": "vavoo.to"
     },
     {
       "profile": "vixsrc",
