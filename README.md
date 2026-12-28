@@ -30,6 +30,8 @@ Il file \`provider-logos.json\` contiene le icone dichiarate dai profili e dai r
 
 Il file `provider-profiles.json` pubblica i profili dei domini, i parser candidati dichiarati dalle fonti, gli alias e i mirror pubblici dei server video supportati, e i relativi abbinamenti. L'app aggiorna le associazioni dalla stessa cartella del TXT. Le fonti forniscono metadati che il motore applica agli adattatori Rust disponibili. Le variazioni del codice degli adattatori richiedono una build.
 
+Il file `provider-adapters.json` è una mappa host -> profilo per l'identificazione dinamica dei siti.
+
 ## Aggiornamento automatico delle regole
 
 GitHub Actions ricontrolla ogni ora le fonti configurate in `fonti.json`. Il generatore salva l'ultima acquisizione valida per ciascuna fonte, con revisione, domini e profili, in `snapshot.json`. Una fonte che risponde con un errore conserva la sua acquisizione precedente. I file usati dall'app contengono le regole pubblicate e omettono le revisioni e i nomi dei repository sorgente.

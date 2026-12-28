@@ -170,6 +170,14 @@ pub fn from_profiles(profiles: &Profiles) -> Rules {
     }
 }
 
+pub fn adapters(profiles: &Profiles) -> BTreeMap<String, String> {
+    profiles
+        .providers
+        .iter()
+        .map(|(host, profile)| (host.clone(), profile.clone()))
+        .collect()
+}
+
 pub fn evidence(profiles: &Profiles) -> Vec<Evidence> {
     profiles
         .revisions
@@ -238,14 +246,14 @@ pub fn vet(bytes: &[u8]) -> Result<Rules> {
     Ok(rules)
 }
 
-fn token_ok(value: &str) -> bool {
+pub(crate) fn token_ok(value: &str) -> bool {
     (1..=48).contains(&value.len())
         && value
             .bytes()
             .all(|byte| byte.is_ascii_alphanumeric() || byte == b'_')
 }
 
-fn host_allowed(value: &str) -> bool {
+pub(crate) fn host_allowed(value: &str) -> bool {
     let lower = value.to_ascii_lowercase();
     lower == value
         && lower.contains('.')
@@ -321,5 +329,21 @@ mod tests {
             .unwrap();
         assert!(known.files.iter().any(|file| file == "channels.json"));
         assert!(vet(br#"{"schema":1,"aliases":[],"catalog":[],"routes":[],"priorities":[],"resolvers":[],"origins":[{"profile":"x","host":"https://github.com/a"}]}"#).is_err());
+    }
+
+    #[test]
+    fn adapters_restituisce_mappa_ordinata_host_profile() {
+        let mut profiles = Profiles::default();
+        profiles
+            .providers
+            .insert("zeta.example.org".into(), "zeta".into());
+        profiles
+            .providers
+            .insert("alpha.example.org".into(), "alpha".into());
+        let map = adapters(&profiles);
+        let keys: Vec<&String> = map.keys().collect();
+        assert_eq!(keys, vec!["alpha.example.org", "zeta.example.org"]);
+        assert_eq!(map.get("alpha.example.org").map(String::as_str), Some("alpha"));
+        assert_eq!(map.get("zeta.example.org").map(String::as_str), Some("zeta"));
     }
 }

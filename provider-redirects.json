@@ -28,12 +28,16 @@
     "decision": "verifica_browser"
   },
   "https://altadefinizione.autos/": {
-    "target": "https://hd.altadefinizionex.bid",
-    "decision": "origine_estranea"
+    "target": "https://altadefinizione.autos/",
+    "decision": "rete_privata"
+  },
+  "https://altadefinizionegratis.center/": {
+    "target": "https://altadefinizionegratis.center/",
+    "decision": "rete_privata"
   },
   "https://altadefinizionestreaming.tv/": {
-    "target": "https://altadefinizionestreaming.org/",
-    "decision": "http_generico"
+    "target": "https://altadefinizionestreaming.tv/",
+    "decision": "rete_privata"
   },
   "https://altadefinizionex.ink/": {
     "target": "https://altadefinizionex.ink/",
@@ -47,13 +51,9 @@
     "target": "https://www.animesaturn.net/",
     "decision": "http_generico"
   },
-  "https://animeunity.cv/": {
-    "target": "https://animeunity.cv/",
-    "decision": "http_403"
-  },
   "https://animeunity.cx/": {
-    "target": "https://animeunity.cx/",
-    "decision": "http_403"
+    "target": "https://animeunity.cv/",
+    "decision": "http_generico"
   },
   "https://animeunity.so/": {
     "target": "https://ww38.animeunity.so",
@@ -67,33 +67,37 @@
     "target": "https://apibay.org/",
     "decision": "verifica_browser"
   },
+  "https://archive.org/": {
+    "target": "https://archive.org/",
+    "decision": "http_generico"
+  },
   "https://bt4gprx.com/": {
     "target": "https://bt4gprx.com/",
     "decision": "verifica_browser"
   },
-  "https://calciostreaming.me/": {
-    "target": "http://ww547.calciostreaming.me",
-    "decision": "origine_estranea"
-  },
   "https://casa-cinema.best/": {
-    "target": "https://casa-cinema.best/",
-    "decision": "dns"
+    "target": "https://casa-cinema.surf/",
+    "decision": "sostituito"
   },
   "https://casa-cinema.fun/": {
     "target": "https://casa-cinema.fun/",
     "decision": "verifica_browser"
   },
   "https://cb01.exchange/": {
-    "target": "https://cb01.exchange/",
-    "decision": "dns"
+    "target": "https://cb01official.uno/",
+    "decision": "sostituito"
+  },
+  "https://cb01net.lol/": {
+    "target": "https://cb01net.lol/",
+    "decision": "rete_privata"
   },
   "https://cb01new.one/": {
     "target": "https://cb01new.one/",
-    "decision": "dns"
+    "decision": "rete_privata"
   },
   "https://cb01official.uno/": {
-    "target": "https://cb01official.uno/",
-    "decision": "verifica_browser"
+    "target": "https://cb01one.world",
+    "decision": "origine_estranea"
   },
   "https://cb01one.life/": {
     "target": "https://cb01one.life/",
@@ -107,13 +111,9 @@
     "target": "https://cb01uno.uno/",
     "decision": "verifica_browser"
   },
-  "https://cine-blog01.info/": {
-    "target": "https://cine-blog01.info/",
-    "decision": "verifica_browser"
-  },
   "https://cine-blog01.one/": {
-    "target": "https://cine-blog01.info/",
-    "decision": "verifica_browser"
+    "target": "https://cine-blog01.one/",
+    "decision": "rete_privata"
   },
   "https://cinemacity.cc/": {
     "target": "https://cinemacity.cc/",
@@ -139,21 +139,25 @@
     "target": "https://eurostreaming.design",
     "decision": "ciclo"
   },
+  "https://eurostreaming.money/": {
+    "target": "https://eurostreaming.money/",
+    "decision": "rete_privata"
+  },
   "https://evrostreamings.lol/": {
-    "target": "https://evrostreamings.lol/",
-    "decision": "http_403"
+    "target": "https://evrstrmng.autos",
+    "decision": "origine_estranea"
   },
   "https://film-pertutti.info/": {
     "target": "https://film-pertutti.info/",
-    "decision": "verifica_browser"
+    "decision": "rete_privata"
   },
   "https://film-streaming-ita.cam/": {
     "target": "https://film-streaming-ita.cam/",
     "decision": "dns"
   },
   "https://filmpertutti.app/": {
-    "target": "https://filmpertutti.app/",
-    "decision": "dns"
+    "target": "https://film-pertutti.info/",
+    "decision": "sostituito"
   },
   "https://filmsenzalimit.uno/": {
     "target": "https://filmsenzalimit.uno/",
@@ -164,12 +168,16 @@
     "decision": "http_generico"
   },
   "https://guarda-serie.ovh/": {
-    "target": "https://guarda-serie.ovh",
-    "decision": "ciclo"
+    "target": "https://guarda-serie.ovh/",
+    "decision": "rete_privata"
   },
   "https://guardaserietv.autos/": {
-    "target": "https://guardaserietv.hair",
-    "decision": "troppi_passaggi"
+    "target": "https://guardaserietv.autos/",
+    "decision": "rete_privata"
+  },
+  "https://guardaserietv.sale/": {
+    "target": "https://guardaserietv.sale/",
+    "decision": "rete_privata"
   },
   "https://guardaseriex.bid/": {
     "target": "https://guardaseriex.fun/",
@@ -180,12 +188,8 @@
     "decision": "verifica_browser"
   },
   "https://guardoserie.space/": {
-    "target": "https://guardoserie.space/",
-    "decision": "dns_senza_indirizzi"
-  },
-  "https://guardoseries.autos/": {
-    "target": "https://guardoseries.autos/",
-    "decision": "verifica_browser"
+    "target": "https://guardoserie.rent/",
+    "decision": "sostituito"
   },
   "https://hd4me.net/": {
     "target": "https://hd4me.net/",
@@ -207,6 +211,10 @@
     "target": "https://ilcorsaronero.link/",
     "decision": "dns_senza_indirizzi"
   },
+  "https://ilgeniodellostreaming.diy/": {
+    "target": "https://il-geniodellostreaming.guru/",
+    "decision": "sostituito"
+  },
   "https://inv.nadeko.net/": {
     "target": "https://inv.nadeko.net/feed/popular",
     "decision": "http_generico"
@@ -217,7 +225,7 @@
   },
   "https://mostraguarda.stream/": {
     "target": "https://mostraguarda.stream/",
-    "decision": "dns_senza_indirizzi"
+    "decision": "dns"
   },
   "https://onlineserietv.com/": {
     "target": "https://onlineserietv.com/",
@@ -232,20 +240,16 @@
     "decision": "dns"
   },
   "https://pluto.tv/us/watch/live-tv": {
-    "target": "https://pluto.tv/us/watch/live-tv/",
+    "target": "https://pluto.tv/it/watch/live-tv/",
     "decision": "http_generico"
   },
   "https://simkl.com/": {
     "target": "https://simkl.com/",
     "decision": "login"
   },
-  "https://strada101.club/": {
-    "target": "https://strada101.club/",
-    "decision": "verifica_browser"
-  },
   "https://streamingcommunity.prof/": {
-    "target": "https://streamingcommunity.prof/",
-    "decision": "dns_senza_indirizzi"
+    "target": "https://streaming-community.day/",
+    "decision": "sostituito"
   },
   "https://streamingcommunity.report/": {
     "target": "http://ww547.streamingcommunity.report",
@@ -263,10 +267,6 @@
     "target": "https://streamingcommunityz.prof",
     "decision": "origine_estranea"
   },
-  "https://streamingcommunityz.lighting/": {
-    "target": "https://streamingcommunityz.lighting/",
-    "decision": "verifica_browser"
-  },
   "https://streamingcommunityz.llc/": {
     "target": "https://streamingcommunityz.llc/",
     "decision": "verifica_browser"
@@ -279,20 +279,24 @@
     "target": "https://streamingcommunityz.phd/",
     "decision": "http_generico"
   },
+  "https://streamingcommunityz.rodeo/": {
+    "target": "https://streamingcommunityz.rodeo/",
+    "decision": "rete_privata"
+  },
   "https://streamingunity.fun/": {
     "target": "https://streamingunity.fun/",
     "decision": "verifica_browser"
   },
   "https://tanti-film.blog/": {
-    "target": "https://tantifilmz.bond/",
-    "decision": "verifica_browser"
+    "target": "https://tantifilm.store/",
+    "decision": "sostituito"
+  },
+  "https://tantifilm.store/": {
+    "target": "https://www.tantifilm.store/",
+    "decision": "http_generico"
   },
   "https://tom.altadefinizionex.bid/": {
     "target": "https://hd.altadefinizionex.bid",
-    "decision": "origine_estranea"
-  },
-  "https://toonitalia.green/": {
-    "target": "http://ww547.toonitalia.green",
     "decision": "origine_estranea"
   },
   "https://toonitalia.xyz/": {
@@ -311,9 +315,13 @@
     "target": "https://geil.to",
     "decision": "origine_estranea"
   },
-  "https://vixsrc.to/": {
-    "target": "https://vixsrc.to/",
-    "decision": "verifica_browser"
+  "https://www.animealtadefinizione.it/": {
+    "target": "https://www.animealtadefinizione.it/",
+    "decision": "rete_privata"
+  },
+  "https://www.animeforce.it/": {
+    "target": "https://www.animeforce.it/",
+    "decision": "rete_privata"
   },
   "https://www.animesaturn.cx/": {
     "target": "https://www.animesaturn.net/",

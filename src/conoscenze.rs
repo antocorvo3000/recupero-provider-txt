@@ -1,0 +1,124 @@
+//! Conoscenze curate a mano: nomi di profilo verificati, sostituzioni di dominio
+//! e host esclusi. Il file `conoscenze.json` corregge le fonti esterne senza
+//! dipendere da esse: un profilo scritto male da una fonte viene renormalizzato,
+//! un dominio morto viene sostituito dal suo successore verificato.
+
+use crate::rules::{host_allowed, token_ok};
+use anyhow::{Result, ensure};
+use serde::Deserialize;
+use std::{collections::BTreeMap, fs, path::Path};
+
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Conoscenze {
+    pub schema: u32,
+    #[serde(default)]
+    pub providers: BTreeMap<String, String>,
+    #[serde(default)]
+    pub sostituzioni: BTreeMap<String, String>,
+    #[serde(default)]
+    pub esclusi: Vec<String>,
+}
+
+impl Conoscenze {
+    /// Legge il file; `None` se non esiste (le conoscenze sono opzionali).
+    pub fn read(path: &Path) -> Result<Option<Self>> {
+        let bytes = match fs::read(path) {
+            Ok(bytes) => bytes,
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(None),
+            Err(error) => return Err(error.into()),
+        };
+        let value: Self = serde_json::from_slice(&bytes)?;
+        value.validate()?;
+        Ok(Some(value))
+    }
+
+    pub fn validate(&self) -> Result<()> {
+        ensure!(self.schema == 1, "Schema conoscenze non supportato");
+        for (host, profile) in &self.providers {
+            ensure!(host_allowed(host), "Host non valido: {host}");
+            ensure!(token_ok(profile), "Profilo non valido: {profile}");
+        }
+        for (old, new) in &self.sostituzioni {
+            ensure!(old != new, "Sostituzione identica: {old}");
+            ensure!(host_allowed(old), "Host non valido: {old}");
+            ensure!(host_allowed(new), "Host non valido: {new}");
+        }
+        for host in &self.esclusi {
+            ensure!(host_allowed(host), "Host non valido: {host}");
+        }
+        Ok(())
+    }
+
+    /// Host normalizzati (senza `www.`) per la ricerca in tabella.
+    fn normalized(map: &BTreeMap<String, String>) -> BTreeMap<String, String> {
+        map.iter()
+            .map(|(host, profile)| (host.trim_start_matches("www.").to_owned(), profile.clone()))
+            .collect()
+    }
+
+    pub fn providers(&self) -> BTreeMap<String, String> {
+        Self::normalized(&self.providers)
+    }
+
+    pub fn sostituzioni(&self) -> BTreeMap<String, String> {
+        Self::normalized(&self.sostituzioni)
+    }
+
+    pub fn esclusi(&self) -> Vec<String> {
+        self.esclusi
+            .iter()
+            .map(|host| host.trim_start_matches("www.").to_owned())
+            .collect()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn accetta_un_file_minimo_e_rifiuta_scheme_sconosciuti() {
+        let value: Conoscenze =
+            serde_json::from_str(r#"{"schema":1,"providers":{"a.example.org":"cb01"}}"#).unwrap();
+        value.validate().unwrap();
+        assert_eq!(value.providers()["a.example.org"], "cb01");
+        assert!(value.sostituzioni().is_empty());
+        assert!(value.esclusi().is_empty());
+
+        let bad: Conoscenze = serde_json::from_str(r#"{"schema":2}"#).unwrap();
+        assert!(bad.validate().is_err());
+        assert!(serde_json::from_str::<Conoscenze>(r#"{"schema":1,"extra":true}"#).is_err());
+        let host: Conoscenze =
+            serde_json::from_str(r#"{"schema":1,"providers":{"https://a.example.org":"cb01"}}"#)
+                .unwrap();
+        assert!(host.validate().is_err());
+        let profile: Conoscenze =
+            serde_json::from_str(r#"{"schema":1,"providers":{"a.example.org":"Profilo!"}}"#)
+                .unwrap();
+        assert!(profile.validate().is_err());
+        let same: Conoscenze =
+            serde_json::from_str(r#"{"schema":1,"sostituzioni":{"a.example.org":"a.example.org"}}"#)
+                .unwrap();
+        assert!(same.validate().is_err());
+    }
+
+    #[test]
+    fn normalizza_il_prefisso_www() {
+        let value: Conoscenze = serde_json::from_str(
+            r#"{"schema":1,"providers":{"www.a.example.org":"cb01"},
+                 "sostituzioni":{"www.morto.example":"vivo.example"},
+                 "esclusi":["www.parcheggiato.example"]}"#,
+        )
+        .unwrap();
+        assert_eq!(value.providers()["a.example.org"], "cb01");
+        assert_eq!(value.sostituzioni()["morto.example"], "vivo.example");
+        assert_eq!(value.esclusi(), vec!["parcheggiato.example"]);
+    }
+
+    #[test]
+    fn legge_il_file_assente_senza_errore() {
+        let missing = Path::new("conoscenze-assente.json");
+        assert!(Conoscenze::read(missing).unwrap().is_none());
+    }
+}

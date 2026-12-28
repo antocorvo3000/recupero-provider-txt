@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "providers": {
+    "action.direttecommunity.online": "calcio_html",
+    "altaregistrazione.net": "altaregistrazione",
+    "archive.org": "archive",
+    "calciostreaming.me": "calcio_html",
+    "casa-cinema.surf": "casacinema",
+    "cb01.exchange": "cb01",
+    "cb01official.uno": "cb01",
+    "cb01one.life": "cb01",
+    "cine-blog01.info": "cineblog001",
+    "cineblog001.cloud": "cineblog001",
+    "eurostreamings.digital": "eurostreaming",
+    "film-pertutti.info": "filmpertutti",
+    "filmpertuttiiii.nuovo.live": "filmpertutti",
+    "filmsenzalimit.uno": "filmsenzalimiti",
+    "finale.direttecommunity.online": "calcio_html",
+    "guardaseriex.fun": "guardaserie",
+    "guardoserie.rent": "guardoserie",
+    "il-geniodellostreaming.guru": "ilgeniodellostreaming",
+    "partite-diretta.cc": "calcio_html",
+    "streaming-community.day": "streamingcommunity",
+    "streamingcommunityz.gratis": "streamingcommunity",
+    "streamingcommunityz.llc": "streamingcommunity",
+    "streamingcommunityz.rodeo": "streamingcommunity",
+    "tanti-film.tech": "tantifilm",
+    "tantifilm.store": "tantifilm"
+  },
+  "sostituzioni": {
+    "cb01.exchange": "cb01official.uno",
+    "casa-cinema.best": "casa-cinema.surf",
+    "filmpertutti.app": "film-pertutti.info",
+    "guardoserie.space": "guardoserie.rent",
+    "ilgeniodellostreaming.diy": "il-geniodellostreaming.guru",
+    "streamingcommunity.prof": "streaming-community.day",
+    "streamingcommunityz.giving": "streamingcommunityz.rodeo",
+    "tanti-film.blog": "tantifilm.store"
+  },
+  "esclusi": [
+    "ww38.animeunity.so",
+    "geil.to",
+    "evrstrmng.autos"
+  ]
+}

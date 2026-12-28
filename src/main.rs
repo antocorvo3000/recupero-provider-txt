@@ -1,4 +1,5 @@
 mod catalogue;
+mod conoscenze;
 mod page;
 mod rules;
 mod sources;
@@ -134,7 +135,7 @@ fn main() -> Result<()> {
         updated > 0,
         "Nessuna fonte aggiornata. Lista precedente conservata"
     );
-    let urls: Addresses = snapshot
+    let mut urls: Addresses = snapshot
         .values()
         .flat_map(SnapshotEntry::addresses)
         .filter_map(|value| address(value))
@@ -163,10 +164,16 @@ fn main() -> Result<()> {
     }
     // Source revisions are retained in the generator snapshot only.
     let proof = serde_json::to_string_pretty(&rules::evidence(&profiles))? + "\n";
-    let redirects = fs::read("provider-redirects.json")
+    let mut redirects = fs::read("provider-redirects.json")
         .ok()
         .and_then(|bytes| serde_json::from_slice(&bytes).ok())
         .unwrap_or_default();
+    // Conoscenze curate: nomi di profilo verificati, sostituzioni di dominio e
+    // esclusioni. Correggono le fonti senza dipendere da esse e registrano le
+    // sostituzioni come redirect verificati per il motore.
+    if let Some(conoscenze) = conoscenze::Conoscenze::read(Path::new("conoscenze.json"))? {
+        urls = apply_conoscenze(urls, &mut profiles, &mut logos, &mut redirects, &conoscenze);
+    }
     let (urls, mut redirects) = catalogue::refresh(urls, &mut profiles, redirects);
     redirects.retain(|source, row| {
         !excluded_address(source) && !excluded_address(&row.target)
@@ -189,10 +196,12 @@ fn main() -> Result<()> {
     logos.retain(|host, icon| !excluded_host(host) && !excluded_address(icon));
     let emitted = rules::from_profiles(&profiles);
     let rules_index = serde_json::to_string_pretty(&emitted)? + "\n";
+    let adapter_index = serde_json::to_string_pretty(&rules::adapters(&profiles))? + "\n";
     rules::vet(rules_index.as_bytes())?;
     profiles.revisions.clear();
     let sidecars = [
         ("provider-rules.json", rules_index),
+        ("provider-adapters.json", adapter_index),
         ("provider-live.json", serde_json::to_string_pretty(&live)? + "\n"),
         ("provider-redirects.json", serde_json::to_string_pretty(&redirects)? + "\n"),
         ("provider-profiles.json", serde_json::to_string_pretty(&profiles)? + "\n"),
@@ -223,6 +232,99 @@ fn main() -> Result<()> {
         sources.len()
     );
     Ok(())
+}
+
+/// Applica le conoscenze curate: rinomina i profili, sostituisce i domini morti
+/// con i loro successori verificati e scarta gli host esclusi. Le sostituzioni
+/// vengono registrate anche nella cronologia dei redirect come "sostituito".
+fn apply_conoscenze(
+    urls: Addresses,
+    profiles: &mut sources::Profiles,
+    logos: &mut sources::Logos,
+    redirects: &mut catalogue::History,
+    conoscenze: &conoscenze::Conoscenze,
+) -> Addresses {
+    let providers = conoscenze.providers();
+    let sostituzioni = conoscenze.sostituzioni();
+    let esclusi: BTreeSet<String> = conoscenze.esclusi().into_iter().collect();
+    let mut sostituite: Vec<(String, String)> = Vec::new();
+    let mut filtrate = Addresses::new();
+    for (host, profile) in &providers {
+        profiles.providers.insert(host.clone(), profile.clone());
+        let alternatives = profiles.candidates.entry(host.clone()).or_default();
+        if !alternatives.iter().any(|known| known == profile) {
+            alternatives.push(profile.clone());
+        }
+    }
+    for value in &urls {
+        let Some(url) = Url::parse(value).ok() else {
+            filtrate.insert(value.clone());
+            continue;
+        };
+        let Some(host) = url
+            .domain()
+            .map(|host| host.trim_start_matches("www.").to_owned())
+        else {
+            filtrate.insert(value.clone());
+            continue;
+        };
+        if esclusi.contains(&host) {
+            continue;
+        }
+        let Some(target) = sostituzioni.get(&host) else {
+            filtrate.insert(value.clone());
+            continue;
+        };
+        let mut next = url;
+        if next.set_host(Some(target.as_str())).is_err() {
+            filtrate.insert(value.clone());
+            continue;
+        }
+        let profile = providers
+            .get(target)
+            .cloned()
+            .or_else(|| profiles.providers.get(&host).cloned());
+        if let Some(profile) = profile {
+            profiles.providers.insert(target.clone(), profile.clone());
+            let alternatives = profiles.candidates.entry(target.clone()).or_default();
+            if !alternatives.iter().any(|known| known == &profile) {
+                alternatives.push(profile);
+            }
+        }
+        sostituite.push((value.clone(), next.clone().into()));
+        filtrate.insert(next.into());
+    }
+    // I successori verificati restano in lista anche quando la fonte li ha
+    // dimenticati: la sostituzione non e' solo una correzione ma un'aggiunta.
+    let host_of = |value: &String| -> Option<String> {
+        Url::parse(value)
+            .ok()
+            .and_then(|url| url.domain().map(str::to_owned))
+            .map(|host| host.trim_start_matches("www.").to_owned())
+    };
+    for target in sostituzioni.values() {
+        if esclusi.contains(target)
+            || filtrate
+                .iter()
+                .any(|value| host_of(value).is_some_and(|host| &host == target))
+        {
+            continue;
+        }
+        filtrate.insert(format!("https://{target}/"));
+    }
+    profiles.providers.retain(|host, _| !esclusi.contains(host));
+    profiles.candidates.retain(|host, _| !esclusi.contains(host));
+    logos.retain(|host, _| !esclusi.contains(host));
+    for (origin, target) in sostituite {
+        redirects.insert(
+            origin,
+            catalogue::Observation {
+                target,
+                decision: "sostituito".to_owned(),
+            },
+        );
+    }
+    filtrate
 }
 
 fn hosts(addresses: &Addresses) -> BTreeSet<String> {
@@ -377,6 +479,60 @@ mod tests {
         let public = serde_json::to_string(&profiles).unwrap();
         assert!(!public.contains("example/repo"));
         assert!(!public.contains("revisions"));
+    }
+
+    #[test]
+    fn apply_conoscenze_rinomina_sostituisce_ed_esclude() {
+        let value: conoscenze::Conoscenze = serde_json::from_str(
+            r#"{"schema":1,
+                 "providers":{"cb01.exchange":"cb01","vivo.example":"casacinema"},
+                 "sostituzioni":{"morto.example":"erede.example","cambio.example":"vivo.example",
+                                 "parcheggiato.example":"altrove.example",
+                                 "dimenticato.example":"successore.example"},
+                 "esclusi":["www.scarto.example"]}"#,
+        )
+        .unwrap();
+        let mut profiles = sources::Profiles::default();
+        profiles.providers.insert("morto.example".into(), "casacinema".into());
+        profiles.providers.insert("scarto.example".into(), "generic".into());
+        let mut logos = sources::Logos::new();
+        logos.insert("scarto.example".into(), "https://logo.example/x.png".into());
+        let mut redirects = catalogue::History::new();
+        let urls = Addresses::from([
+            "https://cb01.exchange/".to_string(),
+            "https://morto.example/vecchia-pagina".to_string(),
+            "https://www.scarto.example/".to_string(),
+            "https://cambio.example/".to_string(),
+            "https://parcheggiato.example/".to_string(),
+            "https://intatto.example/".to_string(),
+        ]);
+        let out = apply_conoscenze(urls, &mut profiles, &mut logos, &mut redirects, &value);
+        assert!(out.contains("https://cb01.exchange/"));
+        assert!(out.contains("https://erede.example/vecchia-pagina"));
+        assert!(out.contains("https://vivo.example/"));
+        assert!(out.contains("https://altrove.example/"));
+        assert!(out.contains("https://intatto.example/"));
+        // La fonte non dichiara piu' dimenticato.example: il successore entra comunque.
+        assert!(out.contains("https://successore.example/"));
+        assert!(!out.iter().any(|url| url.contains("dimenticato.example")));
+        assert!(!out.iter().any(|url| url.contains("morto.example")));
+        assert!(!out.iter().any(|url| url.contains("scarto.example")));
+        assert!(!out.iter().any(|url| url.contains("cambio.example")));
+        assert!(!out.iter().any(|url| url.contains("parcheggiato.example")));
+        assert_eq!(profiles.providers["cb01.exchange"], "cb01");
+        assert_eq!(profiles.providers["erede.example"], "casacinema");
+        assert_eq!(profiles.providers["vivo.example"], "casacinema");
+        assert!(profiles.providers.get("scarto.example").is_none());
+        assert!(profiles
+            .candidates
+            .get("erede.example")
+            .is_some_and(|list| list.contains(&"casacinema".to_string())));
+        assert!(logos.is_empty());
+        let row = &redirects["https://morto.example/vecchia-pagina"];
+        assert_eq!(row.decision, "sostituito");
+        assert_eq!(row.target, "https://erede.example/vecchia-pagina");
+        assert_eq!(redirects["https://cambio.example/"].target, "https://vivo.example/");
+        assert_eq!(redirects["https://parcheggiato.example/"].target, "https://altrove.example/");
     }
 
     #[test]

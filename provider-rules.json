@@ -108,6 +108,13 @@
   ],
   "catalog": [
     {
+      "profile": "archive",
+      "markers": [
+        "\"numFound\"",
+        "\"docs\""
+      ]
+    },
+    {
       "profile": "arte",
       "markers": [
         "\"programs\""
@@ -159,7 +166,7 @@
       "host": "1337x.to"
     },
     {
-      "profile": "calciostreaming",
+      "profile": "calcio_html",
       "host": "action.direttecommunity.online"
     },
     {
@@ -185,6 +192,10 @@
     {
       "profile": "altadefinizioneclick",
       "host": "altadefinizionex.ink"
+    },
+    {
+      "profile": "altaregistrazione",
+      "host": "altaregistrazione.net"
     },
     {
       "profile": "animeforce",
@@ -235,7 +246,7 @@
       "host": "apibay.org"
     },
     {
-      "profile": "internetarchive",
+      "profile": "archive",
       "host": "archive.org"
     },
     {
@@ -251,20 +262,16 @@
       "host": "bt4gprx.com"
     },
     {
-      "profile": "calciostreaming",
+      "profile": "calcio_html",
       "host": "calciostreaming.me"
     },
     {
       "profile": "casacinema",
-      "host": "casa-cinema.best"
+      "host": "casa-cinema.surf"
     },
     {
       "profile": "casacinema_kotlin",
       "host": "casacinema.media"
-    },
-    {
-      "profile": "cineblog",
-      "host": "cb01.exchange"
     },
     {
       "profile": "cb01",
@@ -276,11 +283,23 @@
     },
     {
       "profile": "cb01",
+      "host": "cb01official.uno"
+    },
+    {
+      "profile": "cb01",
+      "host": "cb01one.life"
+    },
+    {
+      "profile": "cb01",
       "host": "cb01uno.today"
     },
     {
       "profile": "cb01",
       "host": "cb01uno.uno"
+    },
+    {
+      "profile": "cineblog001",
+      "host": "cine-blog01.info"
     },
     {
       "profile": "cineblog001",
@@ -340,7 +359,15 @@
     },
     {
       "profile": "eurostreaming",
+      "host": "eurostreamings.digital"
+    },
+    {
+      "profile": "eurostreaming",
       "host": "evrostreamings.lol"
+    },
+    {
+      "profile": "filmpertutti",
+      "host": "film-pertutti.info"
     },
     {
       "profile": "filmstreaming",
@@ -348,10 +375,14 @@
     },
     {
       "profile": "filmpertutti",
-      "host": "filmpertutti.app"
+      "host": "filmpertuttiiii.nuovo.live"
     },
     {
-      "profile": "calciostreaming",
+      "profile": "filmsenzalimiti",
+      "host": "filmsenzalimit.uno"
+    },
+    {
+      "profile": "calcio_html",
       "host": "finale.direttecommunity.online"
     },
     {
@@ -379,8 +410,12 @@
       "host": "guardaseriex.bid"
     },
     {
+      "profile": "guardaserie",
+      "host": "guardaseriex.fun"
+    },
+    {
       "profile": "guardoserie",
-      "host": "guardoserie.space"
+      "host": "guardoserie.rent"
     },
     {
       "profile": "guardoserie",
@@ -395,6 +430,10 @@
       "host": "icv.stremio-italia.eu"
     },
     {
+      "profile": "ilgeniodellostreaming",
+      "host": "il-geniodellostreaming.guru"
+    },
+    {
       "profile": "ilgeniodellostreaming_cam",
       "host": "il-geniodellostreaming.one"
     },
@@ -405,10 +444,6 @@
     {
       "profile": "ilcorsaronero",
       "host": "ilcorsaronero.link"
-    },
-    {
-      "profile": "ilgeniodellostreaming",
-      "host": "ilgeniodellostreaming.diy"
     },
     {
       "profile": "invidious",
@@ -468,7 +503,7 @@
     },
     {
       "profile": "streamingcommunity",
-      "host": "streamingcommunity.prof"
+      "host": "streaming-community.day"
     },
     {
       "profile": "streamingcommunity",
@@ -476,7 +511,19 @@
     },
     {
       "profile": "streamingcommunity",
+      "host": "streamingcommunityz.gratis"
+    },
+    {
+      "profile": "streamingcommunity",
       "host": "streamingcommunityz.lighting"
+    },
+    {
+      "profile": "streamingcommunity",
+      "host": "streamingcommunityz.llc"
+    },
+    {
+      "profile": "streamingcommunity",
+      "host": "streamingcommunityz.rodeo"
     },
     {
       "profile": "streamingita",
@@ -488,11 +535,11 @@
     },
     {
       "profile": "tantifilm",
-      "host": "tanti-film.blog"
+      "host": "tantifilm.casa"
     },
     {
       "profile": "tantifilm",
-      "host": "tantifilm.casa"
+      "host": "tantifilm.store"
     },
     {
       "profile": "toonitalia",

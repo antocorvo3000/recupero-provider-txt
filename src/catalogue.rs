@@ -1,4 +1,4 @@
-use crate::{Addresses, address, page, sources::Profiles};
+use crate::{Addresses, address, page, rules, sources::Profiles};
 use reqwest::{StatusCode, blocking::Client, header::LOCATION, redirect::Policy};
 use serde::{Deserialize, Serialize};
 use std::{
@@ -15,7 +15,7 @@ pub struct Redirect {
     pub decision: &'static str,
 }
 
-type History = BTreeMap<String, Observation>;
+pub type History = BTreeMap<String, Observation>;
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
 pub struct Observation {
@@ -69,18 +69,7 @@ fn domain(url: &Url) -> Option<&str> {
 }
 
 fn family(name: &str) -> &str {
-    match name {
-        "altadefinizione_kotlin" | "altadefinizionex" | "altadefinizioneclick" => "altadefinizione",
-        "guardaseriex" | "guardaserietv" | "guardaseriecam" | "guardaserieicu"
-        | "guardaserie_dle" => "guardaserie",
-        "streamingcommunityz" => "streamingcommunity",
-        "ilgeniodellostreaming_cam" => "ilgeniodellostreaming",
-        "tantifilmz" | "tantifilm_kotlin" => "tantifilm",
-        "cb01one" | "cb01uno" | "cb01official" | "cineblog01" => "cb01",
-        "dlhd" => "daddylive",
-        "direttecommunity" | "calcio_html" | "guardacalcio" => "calciostreaming",
-        other => other,
-    }
+    rules::family_name(name)
 }
 
 fn label(host: &str) -> Option<String> {
@@ -596,5 +585,16 @@ mod tests {
             live.iter().map(|row| row.profile).collect::<Vec<_>>(),
             ["events_json", "events_html", "schedule_json"]
         );
+    }
+
+    #[test]
+    fn family_delegates_to_rules_family_name() {
+        assert_eq!(family("cineblog001"), "cb01");
+        assert_eq!(family("filmsenzalimit"), "filmsenzalimiti");
+        assert_eq!(family("eurostream"), "eurostreaming");
+        assert_eq!(family("eurostreamings"), "eurostreaming");
+        assert_eq!(family("altaregistrazione"), "altadefinizionecommunity");
+        assert_eq!(family("guardaserie_kotlin"), "guardaserie");
+        assert_eq!(family("sito-sconosciuto"), "sito-sconosciuto");
     }
 }
