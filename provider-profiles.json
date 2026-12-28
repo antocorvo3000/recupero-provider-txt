@@ -87,7 +87,19 @@
     "v.vidxgo.co": "vidxgo",
     "vixsrc.to": "vixsrc",
     "vsmov.com": "drama_embed_api",
-    "watch.plex.tv": "plexwatch"
+    "watch.plex.tv": "plexwatch",
+    "1337x.pro": "1337x",
+    "cb01one.world": "cb01",
+    "cine-blog01.ink": "cineblog001",
+    "cb.cine-blog01.ink": "cineblog001",
+    "cb01.cine-blog01.ink": "cineblog001",
+    "evrstrmng.boats": "eurostreaming",
+    "ad.altadefinizionex.bid": "altadefinizioneclick",
+    "adi.altadefinizionex.bid": "altadefinizioneclick",
+    "alta.altadefinizionex.bid": "altadefinizioneclick",
+    "tom.altadefinizionex.bid": "altadefinizioneclick",
+    "vero.altadefinizionex.loan": "altadefinizioneclick",
+    "vedi.altadefinizionex.loan": "altadefinizioneclick"
   },
   "video": {
     "ahvsh.com": "streamhide",
@@ -417,6 +429,42 @@
     ],
     "watch.plex.tv": [
       "plexwatch"
+    ],
+    "1337x.pro": [
+      "1337x"
+    ],
+    "cb01one.world": [
+      "cb01"
+    ],
+    "cine-blog01.ink": [
+      "cineblog001"
+    ],
+    "cb.cine-blog01.ink": [
+      "cineblog001"
+    ],
+    "cb01.cine-blog01.ink": [
+      "cineblog001"
+    ],
+    "evrstrmng.boats": [
+      "eurostreaming"
+    ],
+    "ad.altadefinizionex.bid": [
+      "altadefinizioneclick"
+    ],
+    "adi.altadefinizionex.bid": [
+      "altadefinizioneclick"
+    ],
+    "alta.altadefinizionex.bid": [
+      "altadefinizioneclick"
+    ],
+    "tom.altadefinizionex.bid": [
+      "altadefinizioneclick"
+    ],
+    "vero.altadefinizionex.loan": [
+      "altadefinizioneclick"
+    ],
+    "vedi.altadefinizionex.loan": [
+      "altadefinizioneclick"
     ]
   }
 }
