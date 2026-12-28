@@ -1,9 +1,15 @@
 use crate::{Addresses, address, page, rules, sources::Profiles};
-use reqwest::{StatusCode, blocking::Client, header::LOCATION, redirect::Policy};
+use reqwest::{
+    StatusCode,
+    blocking::Client,
+    header::{ACCEPT, LOCATION},
+    redirect::Policy,
+};
 use serde::{Deserialize, Serialize};
+use serde_json::Value;
 use std::{
     collections::{BTreeMap, BTreeSet},
-    net::{IpAddr, ToSocketAddrs},
+    net::{IpAddr, Ipv4Addr, SocketAddr, ToSocketAddrs},
     thread,
     time::Duration,
 };
@@ -164,6 +170,67 @@ fn markers_for(profiles: &Profiles, source: &Url) -> Vec<String> {
         })
 }
 
+fn doh_public_ipv4(body: &str) -> Vec<Ipv4Addr> {
+    let Ok(reply) = serde_json::from_str::<Value>(body) else {
+        return Vec::new();
+    };
+    if reply
+        .get("Status")
+        .is_some_and(|status| status.as_u64() != Some(0))
+    {
+        return Vec::new();
+    }
+    let Some(answers) = reply["Answer"].as_array() else {
+        return Vec::new();
+    };
+    answers
+        .iter()
+        .filter(|answer| {
+            answer
+                .get("type")
+                .is_none_or(|kind| kind.as_u64() == Some(1))
+        })
+        .filter_map(|answer| answer["data"].as_str()?.parse::<Ipv4Addr>().ok())
+        .filter(|ip| public_ip(IpAddr::V4(*ip)))
+        .collect()
+}
+
+fn doh_addrs(host: &str, port: u16) -> Vec<SocketAddr> {
+    let Ok(client) = Client::builder()
+        .no_proxy()
+        .redirect(Policy::none())
+        .timeout(Duration::from_secs(5))
+        .build()
+    else {
+        return Vec::new();
+    };
+    for endpoint in [
+        "https://cloudflare-dns.com/dns-query",
+        "https://dns.google/resolve",
+    ] {
+        let Ok(response) = client
+            .get(endpoint)
+            .query(&[("name", host), ("type", "A")])
+            .header(ACCEPT, "application/dns-json")
+            .send()
+        else {
+            continue;
+        };
+        if response.status().is_success()
+            && let Ok(body) = response.text()
+        {
+            let ips = doh_public_ipv4(&body);
+            if !ips.is_empty() {
+                return ips
+                    .into_iter()
+                    .map(|ip| SocketAddr::from((ip, port)))
+                    .collect();
+            }
+        }
+    }
+    Vec::new()
+}
+
 fn sample(url: &Url) -> Fetch {
     let Some(host) = url.domain() else {
         return Fetch::Definitive("rete_privata");
@@ -171,22 +238,24 @@ fn sample(url: &Url) -> Fetch {
     let Some(port) = url.port_or_known_default() else {
         return Fetch::Definitive("rete_privata");
     };
-    let resolved = match (host, port).to_socket_addrs() {
-        Ok(addresses) => addresses.collect::<Vec<_>>(),
-        Err(error) => {
-            return if dns_class(&error) == "temporaneo" {
-                Fetch::Temporary
-            } else {
-                Fetch::Definitive(dns_class(&error))
-            };
-        }
+    let (mut addrs, dns_error) = match (host, port).to_socket_addrs() {
+        Ok(addresses) => (
+            addresses
+                .filter(|addr| public_ip(addr.ip()))
+                .collect::<Vec<_>>(),
+            None,
+        ),
+        Err(error) => (Vec::new(), Some(error)),
     };
-    let addrs: Vec<_> = resolved
-        .into_iter()
-        .filter(|addr| public_ip(addr.ip()))
-        .collect();
     if addrs.is_empty() {
-        return Fetch::Definitive("rete_privata");
+        addrs = doh_addrs(host, port);
+    }
+    if addrs.is_empty() {
+        return match dns_error.as_ref().map(dns_class) {
+            Some("temporaneo") => Fetch::Temporary,
+            Some(decision) => Fetch::Definitive(decision),
+            None => Fetch::Definitive("rete_privata"),
+        };
     }
     let Ok(client) = Client::builder()
         .user_agent("recupero-provider-txt/0.1")
@@ -541,6 +610,41 @@ mod tests {
             Addresses::from(["https://guardaseriex.net/".into()])
         );
         assert_eq!(history["https://guardaserietv.org/"].decision, "sostituito");
+    }
+
+    #[test]
+    fn doh_keeps_only_public_ipv4_answers() {
+        let body = r#"{
+            "Status": 0,
+            "Answer": [
+                {"type": 5, "data": "alias.example."},
+                {"type": 1, "data": "8.8.8.8"},
+                {"type": 1, "data": "10.1.2.3"},
+                {"type": 1, "data": "127.0.0.1"},
+                {"type": 1, "data": "169.254.1.1"},
+                {"type": 28, "data": "2606:4700:4700::1111"},
+                {"type": 16, "data": "9.9.9.9"},
+                {"type": 1, "data": "not-an-address"},
+                {"type": 1},
+                {"type": 1, "data": "1.1.1.1"}
+            ]
+        }"#;
+        assert_eq!(
+            doh_public_ipv4(body),
+            [Ipv4Addr::new(8, 8, 8, 8), Ipv4Addr::new(1, 1, 1, 1)]
+        );
+    }
+
+    #[test]
+    fn doh_ignores_failed_or_unusable_answers() {
+        for body in [
+            "not JSON",
+            r#"{"Status":0}"#,
+            r#"{"Status":0,"Answer":[{"type":1,"data":"192.168.1.1"}]}"#,
+            r#"{"Status":3,"Answer":[{"type":1,"data":"8.8.8.8"}]}"#,
+        ] {
+            assert!(doh_public_ipv4(body).is_empty(), "{body}");
+        }
     }
 
     #[test]
