@@ -13,7 +13,6 @@
     "animeunity.cx": "animeunity",
     "animeworld.ac": "animeworld",
     "animeworld.so": "animeworld",
-    "aniplay.co": "aniplay",
     "apibay.org": "thepiratebay",
     "archive.org": "archive",
     "arte.tv": "arte",
@@ -53,7 +52,6 @@
     "guardaserietv.sale": "guardaserie",
     "guardaseriex.bid": "eurostreaming_actor",
     "guardaseriex.fun": "guardaserie",
-    "guardoserie.rent": "guardoserie",
     "guardoseries.autos": "guardoserie",
     "hd.altadefinizionex.bid": "altadefinizioneclick",
     "hd4me.net": "hd4me",
@@ -188,9 +186,6 @@
     "animeworld.so": [
       "animeworld"
     ],
-    "aniplay.co": [
-      "aniplay"
-    ],
     "apibay.org": [
       "thepiratebay"
     ],
@@ -312,9 +307,6 @@
     ],
     "guardaseriex.fun": [
       "guardaserie"
-    ],
-    "guardoserie.rent": [
-      "guardoserie"
     ],
     "guardoseries.autos": [
       "guardoserie"

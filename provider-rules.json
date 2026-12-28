@@ -214,10 +214,6 @@
       "host": "animeworld.so"
     },
     {
-      "profile": "aniplay",
-      "host": "aniplay.co"
-    },
-    {
       "profile": "thepiratebay",
       "host": "apibay.org"
     },
@@ -372,10 +368,6 @@
     {
       "profile": "guardaserie",
       "host": "guardaseriex.fun"
-    },
-    {
-      "profile": "guardoserie",
-      "host": "guardoserie.rent"
     },
     {
       "profile": "guardoserie",
