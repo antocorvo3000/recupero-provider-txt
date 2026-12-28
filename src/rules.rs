@@ -3,6 +3,7 @@
 use crate::sources::Profiles;
 use anyhow::{Result, ensure};
 use serde::{Deserialize, Serialize};
+use serde_json::Value;
 use std::collections::BTreeMap;
 
 const FAMILIES: &[(&str, &str)] = &[
@@ -44,6 +45,17 @@ pub struct Rules {
     pub priorities: Vec<Priority>,
     pub resolvers: Vec<Resolver>,
     pub origins: Vec<Origin>,
+    #[serde(default)]
+    pub drivers: Vec<DriverRule>,
+}
+
+/// Un profilo a cui la fonte sorgente associa esplicitamente un adattatore.
+/// Il documento dell'adattatore è validato dall'applicazione, non qui.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct DriverRule {
+    pub profile: String,
+    pub driver: Value,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -159,6 +171,16 @@ pub fn from_profiles(profiles: &Profiles) -> Rules {
     catalog.sort_by(|left, right| left.profile.cmp(&right.profile));
     catalog.retain(|row| token_ok(&row.profile));
     catalog.truncate(200);
+    let mut drivers: Vec<DriverRule> = profiles
+        .drivers
+        .iter()
+        .filter(|(profile, _)| token_ok(profile))
+        .map(|(profile, driver)| DriverRule {
+            profile: profile.clone(),
+            driver: driver.clone(),
+        })
+        .collect();
+    drivers.truncate(200);
     Rules {
         schema: 1,
         aliases,
@@ -167,6 +189,7 @@ pub fn from_profiles(profiles: &Profiles) -> Rules {
         priorities: Vec::new(),
         resolvers,
         origins,
+        drivers,
     }
 }
 
@@ -242,6 +265,10 @@ pub fn vet(bytes: &[u8]) -> Result<Rules> {
         for host in &resolver.hosts {
             ensure!(host_allowed(host), "Resolver non valido");
         }
+    }
+    ensure!(rules.drivers.len() <= 200, "Troppi driver");
+    for driver in &rules.drivers {
+        ensure!(token_ok(&driver.profile), "Profilo del driver non valido");
     }
     Ok(rules)
 }
@@ -329,6 +356,26 @@ mod tests {
             .unwrap();
         assert!(known.files.iter().any(|file| file == "channels.json"));
         assert!(vet(br#"{"schema":1,"aliases":[],"catalog":[],"routes":[],"priorities":[],"resolvers":[],"origins":[{"profile":"x","host":"https://github.com/a"}]}"#).is_err());
+    }
+
+    #[test]
+    fn i_driver_dichiarati_dalle_fonti_raggiungono_le_regole() {
+        let mut profiles = Profiles::default();
+        profiles
+            .providers
+            .insert("esempio.org".into(), "esempio".into());
+        profiles
+            .drivers
+            .insert("esempio".into(), serde_json::json!({"mode": "web", "site": "esempio"}));
+        profiles
+            .drivers
+            .insert("spazio non valido".into(), serde_json::json!({"mode": "web"}));
+        let rules = from_profiles(&profiles);
+        assert_eq!(rules.drivers.len(), 1);
+        assert_eq!(rules.drivers[0].profile, "esempio");
+        let checked = vet(&serde_json::to_vec(&rules).unwrap()).unwrap();
+        assert_eq!(checked.drivers.len(), 1);
+        assert!(vet(br#"{"schema":1,"aliases":[],"catalog":[],"routes":[],"priorities":[],"resolvers":[],"origins":[],"drivers":[{"profile":"spazio non valido","driver":{"mode":"web"}}]}"#).is_err());
     }
 
     #[test]

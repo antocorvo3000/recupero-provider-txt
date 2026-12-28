@@ -51,6 +51,10 @@ pub struct Profiles {
     pub catalog: BTreeMap<String, Vec<String>>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub revisions: BTreeMap<String, String>,
+    /// Regole profilo→adattatore dichiarate dai repository sorgente. Non fa parte del
+    /// sidecar dei profili: viaggia solo nel documento delle regole.
+    #[serde(skip)]
+    pub drivers: BTreeMap<String, serde_json::Value>,
 }
 
 impl Profiles {
@@ -87,6 +91,9 @@ impl Profiles {
                     known.push(marker);
                 }
             }
+        }
+        for (profile, driver) in other.drivers {
+            self.drivers.entry(profile).or_insert(driver);
         }
     }
 
@@ -196,6 +203,18 @@ struct RulePack {
     candidates: BTreeMap<String, Vec<String>>,
     #[serde(default)]
     video_mirrors: BTreeMap<String, Vec<String>>,
+    /// Profilo→adattatore dichiarati esplicitamente dal repository sorgente.
+    #[serde(default)]
+    drivers: Vec<DriverRule>,
+}
+
+/// Una regola profilo→adattatore: il profilo è un nome noto, il driver è il JSON
+/// dell'adattatore che il motore dell'applicazione consumerà.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct DriverRule {
+    profile: String,
+    driver: serde_json::Value,
 }
 
 impl RulePack {
@@ -203,7 +222,8 @@ impl RulePack {
         ensure!(self.version == 1, "Versione delle regole non supportata");
         ensure!(
             self.providers.len() + self.video.len() + self.candidates.len() <= crate::MAX_URLS
-                && self.video_mirrors.len() <= 40,
+                && self.video_mirrors.len() <= 40
+                && self.drivers.len() <= 200,
             "Troppe regole nella fonte"
         );
         let known_hosts = crate::hosts(
@@ -238,6 +258,8 @@ impl RulePack {
                     domain(host) && mapped == Some(resolver)
                 })
         }), "Il file contiene destinazioni video incompatibili");
+        ensure!(self.drivers.iter().all(|rule| known_profiles.contains(&rule.profile)),
+            "Il file contiene un profilo sconosciuto");
         for (host, mut candidates) in self.candidates {
             let mut seen = BTreeSet::new();
             candidates.retain(|candidate| seen.insert(candidate.clone()));
@@ -254,6 +276,9 @@ impl RulePack {
             let mut seen = BTreeSet::new();
             hosts.retain(|host| seen.insert(host.clone()));
             profiles.video_mirrors.insert(resolver, hosts);
+        }
+        for rule in self.drivers {
+            profiles.drivers.insert(rule.profile, rule.driver);
         }
         Ok(())
     }
@@ -1043,6 +1068,42 @@ mod tests {
             assert!(rule.apply(&addresses, &mut profiles).is_err(), "{invalid}");
         }
         assert!(serde_json::from_str::<RulePack>(r#"{"version":1,"command":"anything"}"#).is_err());
+    }
+
+    #[test]
+    fn carries_driver_rules_into_the_profiles_without_touching_the_sidecar() {
+        let addresses = vec!["https://media.example.org/".to_owned()];
+        let mut profiles = Profiles::default();
+        profiles.provider(&addresses[0], "primary");
+        profiles.provider("https://other.example.org", "alternative");
+
+        let pack: RulePack = serde_json::from_str(
+            r#"{"version":1,"drivers":[{"profile":"primary","driver":{"mode":"web","site":"esempio"}}]}"#,
+        ).unwrap();
+        pack.apply(&addresses, &mut profiles).unwrap();
+        assert_eq!(
+            profiles.drivers["primary"],
+            serde_json::json!({"mode": "web", "site": "esempio"})
+        );
+        // Il campo è #[serde(skip)]: il sidecar dei profili non cambia.
+        let text = serde_json::to_string(&profiles).unwrap();
+        assert!(!text.contains("drivers") && !text.contains("esempio"));
+
+        // Un profilo ignoto invalida il documento senza applicare nulla.
+        let bad: RulePack = serde_json::from_str(
+            r#"{"version":1,"providers":{"other.example.org":"alternative"},"drivers":[{"profile":"fantasma","driver":{"mode":"web"}}]}"#,
+        ).unwrap();
+        assert!(bad.apply(&addresses, &mut profiles).is_err());
+        assert_eq!(profiles.drivers.len(), 1);
+
+        // Nella fusione vince la prima regola dichiarata.
+        let mut other = Profiles::default();
+        other.drivers.insert("primary".into(), serde_json::json!({"mode": "auto"}));
+        profiles.merge(other);
+        assert_eq!(
+            profiles.drivers["primary"],
+            serde_json::json!({"mode": "web", "site": "esempio"})
+        );
     }
 
     #[test]
