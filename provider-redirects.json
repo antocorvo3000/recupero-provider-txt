@@ -71,6 +71,10 @@
     "target": "https://bt4gprx.com/",
     "decision": "verifica_browser"
   },
+  "https://calciostreaming.me/": {
+    "target": "http://ww547.calciostreaming.me",
+    "decision": "origine_estranea"
+  },
   "https://casa-cinema.best/": {
     "target": "https://casa-cinema.surf/",
     "decision": "sostituito"
@@ -301,6 +305,10 @@
   },
   "https://tom.altadefinizionex.bid/": {
     "target": "https://hd.altadefinizionex.bid",
+    "decision": "origine_estranea"
+  },
+  "https://toonitalia.green/": {
+    "target": "http://ww547.toonitalia.green",
     "decision": "origine_estranea"
   },
   "https://toonitalia.xyz/": {
