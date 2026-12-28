@@ -1,6 +1,6 @@
 {
   "providers": {
-    "1337x.to": "1337x",
+    "1337x.pro": "1337x",
     "action.direttecommunity.online": "calcio_html",
     "altadefinizionegratis.center": "altadefinizione_kotlin",
     "altadefinizionestreaming.tv": "altadefinizione",
@@ -23,10 +23,11 @@
     "cb01net.lol": "cb01",
     "cb01official.uno": "cb01",
     "cb01one.life": "cb01",
+    "cb01one.world": "cb01",
     "cb01uno.today": "cb01",
     "cb01uno.uno": "cb01",
     "cine-blog01.info": "cineblog001",
-    "cine-blog01.one": "cineblog001",
+    "cine-blog01.ink": "cineblog001",
     "cinemacity.cc": "cinemacity",
     "cinemalibero.cafe": "cinemalibero",
     "cinestore.cinetecadibologna.it": "cinetecadibologna",
@@ -38,8 +39,6 @@
     "dramadizilerim.com": "drama_episode_query",
     "dubbindo.site": "drama_episode_index",
     "eurostream.buzz": "eurostreaming",
-    "eurostreaming.money": "eurostreaming",
-    "eurostreamings.digital": "eurostreaming",
     "evrstrmng.autos": "eurostreaming",
     "film-pertutti.info": "filmpertutti",
     "filmpertuttiiii.nuovo.live": "filmpertutti",
@@ -87,19 +86,7 @@
     "v.vidxgo.co": "vidxgo",
     "vixsrc.to": "vixsrc",
     "vsmov.com": "drama_embed_api",
-    "watch.plex.tv": "plexwatch",
-    "1337x.pro": "1337x",
-    "cb01one.world": "cb01",
-    "cine-blog01.ink": "cineblog001",
-    "cb.cine-blog01.ink": "cineblog001",
-    "cb01.cine-blog01.ink": "cineblog001",
-    "evrstrmng.boats": "eurostreaming",
-    "ad.altadefinizionex.bid": "altadefinizioneclick",
-    "adi.altadefinizionex.bid": "altadefinizioneclick",
-    "alta.altadefinizionex.bid": "altadefinizioneclick",
-    "tom.altadefinizionex.bid": "altadefinizioneclick",
-    "vero.altadefinizionex.loan": "altadefinizioneclick",
-    "vedi.altadefinizionex.loan": "altadefinizioneclick"
+    "watch.plex.tv": "plexwatch"
   },
   "video": {
     "ahvsh.com": "streamhide",
@@ -156,7 +143,7 @@
     ]
   },
   "candidates": {
-    "1337x.to": [
+    "1337x.pro": [
       "1337x"
     ],
     "action.direttecommunity.online": [
@@ -229,6 +216,9 @@
     "cb01one.life": [
       "cb01"
     ],
+    "cb01one.world": [
+      "cb01"
+    ],
     "cb01uno.today": [
       "cb01"
     ],
@@ -238,7 +228,7 @@
     "cine-blog01.info": [
       "cineblog001"
     ],
-    "cine-blog01.one": [
+    "cine-blog01.ink": [
       "cineblog001"
     ],
     "cinemacity.cc": [
@@ -272,12 +262,6 @@
       "drama_episode_index"
     ],
     "eurostream.buzz": [
-      "eurostreaming"
-    ],
-    "eurostreaming.money": [
-      "eurostreaming"
-    ],
-    "eurostreamings.digital": [
       "eurostreaming"
     ],
     "evrstrmng.autos": [
@@ -429,42 +413,6 @@
     ],
     "watch.plex.tv": [
       "plexwatch"
-    ],
-    "1337x.pro": [
-      "1337x"
-    ],
-    "cb01one.world": [
-      "cb01"
-    ],
-    "cine-blog01.ink": [
-      "cineblog001"
-    ],
-    "cb.cine-blog01.ink": [
-      "cineblog001"
-    ],
-    "cb01.cine-blog01.ink": [
-      "cineblog001"
-    ],
-    "evrstrmng.boats": [
-      "eurostreaming"
-    ],
-    "ad.altadefinizionex.bid": [
-      "altadefinizioneclick"
-    ],
-    "adi.altadefinizionex.bid": [
-      "altadefinizioneclick"
-    ],
-    "alta.altadefinizionex.bid": [
-      "altadefinizioneclick"
-    ],
-    "tom.altadefinizionex.bid": [
-      "altadefinizioneclick"
-    ],
-    "vero.altadefinizionex.loan": [
-      "altadefinizioneclick"
-    ],
-    "vedi.altadefinizionex.loan": [
-      "altadefinizioneclick"
     ]
   }
 }

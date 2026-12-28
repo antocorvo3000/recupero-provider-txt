@@ -71,6 +71,10 @@
     "target": "https://bt4gprx.com/",
     "decision": "verifica_browser"
   },
+  "https://calciostreaming.me/": {
+    "target": "http://ww547.calciostreaming.me",
+    "decision": "origine_estranea"
+  },
   "https://casa-cinema.best/": {
     "target": "https://casa-cinema.surf/",
     "decision": "sostituito"
@@ -96,11 +100,15 @@
     "decision": "dns"
   },
   "https://cb01official.uno/": {
-    "target": "https://cb01one.world/",
-    "decision": "http_generico"
+    "target": "https://cb01official.uno/",
+    "decision": "verifica_browser"
   },
   "https://cb01one.life/": {
     "target": "https://cb01one.life/",
+    "decision": "verifica_browser"
+  },
+  "https://cb01one.world/": {
+    "target": "https://cb01one.world/",
     "decision": "verifica_browser"
   },
   "https://cb01uno.today/": {
@@ -115,9 +123,13 @@
     "target": "https://cine-blog01.info/",
     "decision": "verifica_browser"
   },
-  "https://cine-blog01.one/": {
-    "target": "https://cb01.cine-blog01.ink",
+  "https://cine-blog01.ink/": {
+    "target": "https://cb.cine-blog01.ink",
     "decision": "origine_estranea"
+  },
+  "https://cine-blog01.one/": {
+    "target": "https://cine-blog01.ink/",
+    "decision": "sostituito"
   },
   "https://cinemacity.cc/": {
     "target": "https://cinemacity.cc/",
@@ -135,13 +147,13 @@
     "target": "https://dramadizilerim.com/",
     "decision": "verifica_browser"
   },
-  "https://eurostream.buzz/": {
-    "target": "https://eurostream.buzz/",
-    "decision": "verifica_browser"
-  },
   "https://eurostreaming.design/": {
     "target": "https://eurostreaming.design",
     "decision": "ciclo"
+  },
+  "https://eurostreaming.money/": {
+    "target": "https://eurostream.buzz/",
+    "decision": "sostituito"
   },
   "https://eurostreamings.digital/": {
     "target": "https://eurostream.buzz/",
@@ -292,7 +304,7 @@
     "decision": "http_generico"
   },
   "https://streamingcommunityz.llc/": {
-    "target": "https://streamingcommunityz.lighting/",
+    "target": "https://streamingcommunityz.charity/",
     "decision": "http_generico"
   },
   "https://streamingcommunityz.phd/": {
@@ -321,6 +333,10 @@
   },
   "https://tom.altadefinizionex.bid/": {
     "target": "https://hd.altadefinizionex.bid",
+    "decision": "origine_estranea"
+  },
+  "https://toonitalia.green/": {
+    "target": "http://ww547.toonitalia.green",
     "decision": "origine_estranea"
   },
   "https://toonitalia.xyz/": {
@@ -366,9 +382,5 @@
   "https://www.arte.tv/": {
     "target": "https://www.arte.tv/en/",
     "decision": "http_generico"
-  },
-  "https://eurostreaming.money/": {
-    "target": "https://eurostream.buzz/",
-    "decision": "sostituito"
   }
 }

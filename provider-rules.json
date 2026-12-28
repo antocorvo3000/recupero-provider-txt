@@ -163,7 +163,7 @@
   "origins": [
     {
       "profile": "1337x",
-      "host": "1337x.to"
+      "host": "1337x.pro"
     },
     {
       "profile": "calcio_html",
@@ -255,6 +255,10 @@
     },
     {
       "profile": "cb01",
+      "host": "cb01one.world"
+    },
+    {
+      "profile": "cb01",
       "host": "cb01uno.today"
     },
     {
@@ -267,7 +271,7 @@
     },
     {
       "profile": "cineblog001",
-      "host": "cine-blog01.one"
+      "host": "cine-blog01.ink"
     },
     {
       "profile": "cinemacity",
@@ -312,14 +316,6 @@
     {
       "profile": "eurostreaming",
       "host": "eurostream.buzz"
-    },
-    {
-      "profile": "eurostreaming",
-      "host": "eurostreaming.money"
-    },
-    {
-      "profile": "eurostreaming",
-      "host": "eurostreamings.digital"
     },
     {
       "profile": "eurostreaming",
