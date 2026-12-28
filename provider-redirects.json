@@ -28,7 +28,7 @@
     "decision": "verifica_browser"
   },
   "https://altadefinizione.autos/": {
-    "target": "https://tom.altadefinizionex.bid",
+    "target": "https://hd.altadefinizionex.bid",
     "decision": "origine_estranea"
   },
   "https://altadefinizionestreaming.tv/": {
@@ -47,9 +47,13 @@
     "target": "https://www.animesaturn.net/",
     "decision": "http_generico"
   },
-  "https://animeunity.cx/": {
+  "https://animeunity.cv/": {
     "target": "https://animeunity.cv/",
-    "decision": "http_generico"
+    "decision": "http_403"
+  },
+  "https://animeunity.cx/": {
+    "target": "https://animeunity.cx/",
+    "decision": "http_403"
   },
   "https://animeunity.so/": {
     "target": "https://ww38.animeunity.so",
@@ -127,13 +131,17 @@
     "target": "https://dramadizilerim.com/",
     "decision": "verifica_browser"
   },
+  "https://eurostream.buzz/": {
+    "target": "https://eurostream.buzz/",
+    "decision": "http_403"
+  },
   "https://eurostreaming.design/": {
     "target": "https://eurostreaming.design",
     "decision": "ciclo"
   },
   "https://evrostreamings.lol/": {
-    "target": "https://evrstrmng.autos",
-    "decision": "origine_estranea"
+    "target": "https://evrostreamings.lol/",
+    "decision": "http_403"
   },
   "https://film-pertutti.info/": {
     "target": "https://film-pertutti.info/",
@@ -203,17 +211,21 @@
     "target": "https://inv.nadeko.net/feed/popular",
     "decision": "http_generico"
   },
+  "https://kissasian.com.gr/": {
+    "target": "https://kissasian.com.ci",
+    "decision": "origine_estranea"
+  },
   "https://mostraguarda.stream/": {
     "target": "https://mostraguarda.stream/",
     "decision": "dns_senza_indirizzi"
   },
   "https://onlineserietv.com/": {
     "target": "https://onlineserietv.com/",
-    "decision": "verifica_browser"
+    "decision": "http_403"
   },
   "https://onlineserietv.lol/": {
-    "target": "http://onlineserietv.mom",
-    "decision": "origine_estranea"
+    "target": "https://onlineserietv.lol/",
+    "decision": "http_403"
   },
   "https://piratestreaming.design/": {
     "target": "https://piratestreaming.design/",
@@ -240,20 +252,24 @@
     "decision": "origine_estranea"
   },
   "https://streamingcommunityz.giving/": {
-    "target": "https://streamingcommunityz.lighting",
-    "decision": "origine_estranea"
+    "target": "https://streamingcommunityz.giving/",
+    "decision": "verifica_browser"
   },
   "https://streamingcommunityz.gratis/": {
-    "target": "https://streamingcommunityz.lighting",
-    "decision": "origine_estranea"
+    "target": "https://streamingcommunityz.gratis/",
+    "decision": "verifica_browser"
   },
   "https://streamingcommunityz.irish/": {
     "target": "https://streamingcommunityz.prof",
     "decision": "origine_estranea"
   },
+  "https://streamingcommunityz.lighting/": {
+    "target": "https://streamingcommunityz.lighting/",
+    "decision": "verifica_browser"
+  },
   "https://streamingcommunityz.llc/": {
-    "target": "https://streamingcommunityz.phd",
-    "decision": "origine_estranea"
+    "target": "https://streamingcommunityz.llc/",
+    "decision": "verifica_browser"
   },
   "https://streamingcommunityz.phd/": {
     "target": "https://streamingcommunityz.lighting/",
@@ -264,16 +280,16 @@
     "decision": "http_generico"
   },
   "https://streamingunity.fun/": {
-    "target": "https://streamingunity.day/",
-    "decision": "http_generico"
+    "target": "https://streamingunity.fun/",
+    "decision": "verifica_browser"
   },
   "https://tanti-film.blog/": {
     "target": "https://tantifilmz.bond/",
     "decision": "verifica_browser"
   },
   "https://tom.altadefinizionex.bid/": {
-    "target": "https://tom.altadefinizionex.bid/",
-    "decision": "verifica_browser"
+    "target": "https://hd.altadefinizionex.bid",
+    "decision": "origine_estranea"
   },
   "https://toonitalia.green/": {
     "target": "http://ww547.toonitalia.green",
@@ -295,9 +311,13 @@
     "target": "https://geil.to",
     "decision": "origine_estranea"
   },
+  "https://vixsrc.to/": {
+    "target": "https://vixsrc.to/",
+    "decision": "verifica_browser"
+  },
   "https://www.animesaturn.cx/": {
-    "target": "https://www.animesaturn.cx/",
-    "decision": "http_403"
+    "target": "https://www.animesaturn.net/",
+    "decision": "http_generico"
   },
   "https://www.animeunity.so/": {
     "target": "https://ww38.animeunity.so",

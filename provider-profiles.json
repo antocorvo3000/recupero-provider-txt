@@ -45,8 +45,8 @@
     "dramadizilerim.com": "drama_episode_query",
     "dubbindo.site": "drama_episode_index",
     "eurostream.buzz": "eurostreaming",
-    "eurostreaming.design": "eurostreaming",
     "eurostreaming.money": "eurostreaming",
+    "evrostreamings.lol": "eurostreaming",
     "film-streaming-ita.cam": "filmstreaming",
     "filmpertutti.app": "filmpertutti",
     "finale.direttecommunity.online": "calciostreaming",
@@ -81,7 +81,7 @@
     "simkl.com": "simkl",
     "streamingcommunity.prof": "streamingcommunity",
     "streamingcommunity.report": "streamingcommunity",
-    "streamingcommunityz.phd": "streamingcommunity",
+    "streamingcommunityz.lighting": "streamingcommunity",
     "streamingita.homes": "streamingita",
     "streamingunity.fun": "streamingcommunity",
     "tanti-film.blog": "tantifilm",
@@ -287,10 +287,10 @@
     "eurostream.buzz": [
       "eurostreaming"
     ],
-    "eurostreaming.design": [
+    "eurostreaming.money": [
       "eurostreaming"
     ],
-    "eurostreaming.money": [
+    "evrostreamings.lol": [
       "eurostreaming"
     ],
     "film-streaming-ita.cam": [
@@ -400,7 +400,7 @@
     "streamingcommunity.report": [
       "streamingcommunity"
     ],
-    "streamingcommunityz.phd": [
+    "streamingcommunityz.lighting": [
       "streamingcommunity"
     ],
     "streamingita.homes": [
