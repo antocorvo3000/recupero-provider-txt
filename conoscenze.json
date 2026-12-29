@@ -5,6 +5,7 @@
     "archive.org": "archive",
     "calciostreaming.me": "calcio_html",
     "casa-cinema.surf": "casacinema",
+    "cb.cine-blog01.ink": "cineblog001",
     "cb01.exchange": "cb01",
     "cb01official.uno": "cb01",
     "cb01one.life": "cb01",
@@ -36,6 +37,7 @@
     "altadefinizione.autos": "hd.altadefinizionex.bid",
     "altadefinizionex.ink": "hd.altadefinizionex.bid",
     "cb01.exchange": "cb01one.world",
+    "cine-blog01.ink": "cb.cine-blog01.ink",
     "casa-cinema.best": "casa-cinema.surf",
     "evrostreamings.lol": "evrstrmng.boats",
     "filmpertutti.app": "film-pertutti.info",
@@ -59,7 +61,7 @@
   "drivers": {
     "hd4me": {
       "mode": "hd4me",
-      "cache_path": "wp-content/themes/mytheme/cache/"
+      "cache_path": "/wp-content/themes/mytheme/cache/"
     }
   },
   "esclusi": [
