@@ -98,7 +98,7 @@
   },
   {
     "source": "qwertyuiop8899/streamvix",
-    "revision": "78936a34b44d76c044692a923d9bb9b90e6dc3b4",
+    "revision": "be6d0240b85af06d16b0bc0a29d8d7794712035a",
     "files": [
       "config/domains.json",
       "config/provider_urls.json",

@@ -142,11 +142,11 @@
       "https://guardaplay.autos/",
       "https://guardaseriex.fun/",
       "https://guardoserie.rent/",
+      "https://hd.altadefinizionex.loan/",
       "https://il-geniodellostreaming.guru/",
       "https://strada101.club/",
       "https://streamingcommunityz.charity/",
       "https://streamingcommunityz.llc/",
-      "https://vedi.altadefinizionex.loan/",
       "https://www.animesaturn.net/",
       "https://www.animeworld.ac/",
       "https://www.tantifilm.be/"
@@ -940,7 +940,7 @@
       "https://cb01net.lol/",
       "https://cinemacity.cc/",
       "https://dlstreams.pk/",
-      "https://evrostreamings.lol/",
+      "https://eurostreaming.design/",
       "https://guarda-serie.ovh/",
       "https://guardahd.stream/",
       "https://guardaplay.autos/",
@@ -967,7 +967,7 @@
         "cb01net.lol": "cb01",
         "cinemacity.cc": "cinemacity",
         "dlstreams.pk": "dlhd",
-        "evrostreamings.lol": "eurostreaming",
+        "eurostreaming.design": "eurostreaming",
         "guarda-serie.ovh": "guardaserie",
         "guardahd.stream": "guardahd",
         "guardaplay.autos": "guardaflix",
@@ -1022,7 +1022,7 @@
         "dlstreams.pk": [
           "dlhd"
         ],
-        "evrostreamings.lol": [
+        "eurostreaming.design": [
           "eurostreaming"
         ],
         "guarda-serie.ovh": [
@@ -1064,7 +1064,7 @@
         ]
       },
       "revisions": {
-        "qwertyuiop8899/streamvix": "78936a34b44d76c044692a923d9bb9b90e6dc3b4"
+        "qwertyuiop8899/streamvix": "be6d0240b85af06d16b0bc0a29d8d7794712035a"
       }
     },
     "logos": {}
