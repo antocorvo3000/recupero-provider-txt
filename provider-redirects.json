@@ -207,6 +207,10 @@
     "target": "https://guardahd.stream/",
     "decision": "dns"
   },
+  "https://guardaplay.autos/": {
+    "target": "https://guardaplay.autos/",
+    "decision": "verifica_browser"
+  },
   "https://guardaserietv.autos/": {
     "target": "https://guardaseriex.fun/",
     "decision": "sostituito"
@@ -228,7 +232,7 @@
     "decision": "verifica_browser"
   },
   "https://hd.altadefinizionex.bid/": {
-    "target": "https://vero.altadefinizionex.loan",
+    "target": "https://altadefinizionex.date",
     "decision": "origine_estranea"
   },
   "https://hd.altadefinizionex.loan/": {
@@ -284,7 +288,7 @@
     "decision": "dns"
   },
   "https://pluto.tv/us/watch/live-tv": {
-    "target": "https://pluto.tv/us/watch/live-tv/",
+    "target": "https://pluto.tv/ca/watch/live-tv/",
     "decision": "http_generico"
   },
   "https://simkl.com/": {
@@ -299,12 +303,20 @@
     "target": "https://streaming-community.day/",
     "decision": "sostituito"
   },
+  "https://streamingcommunity.report/": {
+    "target": "http://ww547.streamingcommunity.report",
+    "decision": "origine_estranea"
+  },
+  "https://streamingcommunityz.charity/": {
+    "target": "https://streamingcommunityz.services/",
+    "decision": "http_generico"
+  },
   "https://streamingcommunityz.giving/": {
     "target": "https://streamingcommunityz.giving/",
     "decision": "verifica_browser"
   },
   "https://streamingcommunityz.gratis/": {
-    "target": "https://streamingcommunityz.charity/",
+    "target": "https://streamingcommunityz.services/",
     "decision": "http_generico"
   },
   "https://streamingcommunityz.irish/": {
@@ -345,10 +357,6 @@
   },
   "https://tom.altadefinizionex.bid/": {
     "target": "https://hd.altadefinizionex.bid",
-    "decision": "origine_estranea"
-  },
-  "https://toonitalia.green/": {
-    "target": "http://ww547.toonitalia.green",
     "decision": "origine_estranea"
   },
   "https://toonitalia.xyz/": {

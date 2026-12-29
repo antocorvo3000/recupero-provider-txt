@@ -36,7 +36,7 @@
   },
   {
     "source": "Kraptor123/Cs-Karma",
-    "revision": "db9ac15d03dc645742e0dbba872d42f7a31b8a43",
+    "revision": "b65dea664cf08ffefef0f0dc387405070a9843ae",
     "files": [
       "Dubbindo/src/main/kotlin/com/byayzen/Dubbindo.kt"
     ]
@@ -98,7 +98,7 @@
   },
   {
     "source": "qwertyuiop8899/streamvix",
-    "revision": "be6d0240b85af06d16b0bc0a29d8d7794712035a",
+    "revision": "ef01ae0f9b68c1f9a5f9692c35720746e3f0eae1",
     "files": [
       "config/domains.json",
       "config/provider_urls.json",
