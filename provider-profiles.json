@@ -20,13 +20,13 @@
     "calciostreaming.me": "calcio_html",
     "casa-cinema.surf": "casacinema",
     "casacinema.media": "casacinema_kotlin",
+    "cb.cine-blog01.ink": "cineblog001",
     "cb01net.lol": "cb01",
     "cb01one.life": "cb01",
     "cb01one.world": "cb01",
     "cb01uno.today": "cb01",
     "cb01uno.uno": "cb01",
     "cine-blog01.info": "cineblog001",
-    "cine-blog01.ink": "cineblog001",
     "cinemacity.cc": "cinemacity",
     "cinemalibero.cafe": "cinemalibero",
     "cinestore.cinetecadibologna.it": "cinetecadibologna",
@@ -206,6 +206,9 @@
     "casacinema.media": [
       "casacinema_kotlin"
     ],
+    "cb.cine-blog01.ink": [
+      "cineblog001"
+    ],
     "cb01net.lol": [
       "cb01"
     ],
@@ -222,9 +225,6 @@
       "cb01"
     ],
     "cine-blog01.info": [
-      "cineblog001"
-    ],
-    "cine-blog01.ink": [
       "cineblog001"
     ],
     "cinemacity.cc": [

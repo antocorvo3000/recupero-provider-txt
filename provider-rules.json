@@ -242,6 +242,10 @@
       "host": "casacinema.media"
     },
     {
+      "profile": "cineblog001",
+      "host": "cb.cine-blog01.ink"
+    },
+    {
       "profile": "cb01",
       "host": "cb01net.lol"
     },
@@ -264,10 +268,6 @@
     {
       "profile": "cineblog001",
       "host": "cine-blog01.info"
-    },
-    {
-      "profile": "cineblog001",
-      "host": "cine-blog01.ink"
     },
     {
       "profile": "cinemacity",
@@ -506,7 +506,7 @@
     {
       "profile": "hd4me",
       "driver": {
-        "cache_path": "wp-content/themes/mytheme/cache/",
+        "cache_path": "/wp-content/themes/mytheme/cache/",
         "mode": "hd4me"
       }
     }
