@@ -35,7 +35,7 @@
     "discoveryplus.com": "discoveryplus",
     "dlhd.dad": "daddylive",
     "dlstreams.pk": "dlhd",
-    "dramadizilerim.com": "drama_episode_query",
+    "dramadizilerim.org": "drama_episode_query",
     "dubbindo.site": "drama_episode_index",
     "eurostream.buzz": "eurostreaming",
     "evrstrmng.boats": "eurostreaming",
@@ -251,7 +251,7 @@
     "dlstreams.pk": [
       "dlhd"
     ],
-    "dramadizilerim.com": [
+    "dramadizilerim.org": [
       "drama_episode_query"
     ],
     "dubbindo.site": [
