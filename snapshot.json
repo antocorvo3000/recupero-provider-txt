@@ -399,7 +399,7 @@
       "https://lordchannel.net/",
       "https://piratestreaming.design/",
       "https://pluto.tv/us/watch/live-tv",
-      "https://streamingcommunityz.lighting/",
+      "https://streamingcommunityz.charity/",
       "https://streamingita.homes/",
       "https://tanti-film.blog/",
       "https://toonitalia.xyz/",
@@ -445,7 +445,7 @@
         "piratestreaming.design": "piratestreaming",
         "pluto.tv": "plutotv",
         "raiplay.it": "raiplay",
-        "streamingcommunityz.lighting": "streamingcommunity",
+        "streamingcommunityz.charity": "streamingcommunity",
         "streamingita.homes": "streamingita",
         "tanti-film.blog": "tantifilm",
         "toonitalia.xyz": "toonitalia",
@@ -593,7 +593,7 @@
         "raiplay.it": [
           "raiplay"
         ],
-        "streamingcommunityz.lighting": [
+        "streamingcommunityz.charity": [
           "streamingcommunity"
         ],
         "streamingita.homes": [
@@ -616,7 +616,7 @@
         ]
       },
       "revisions": {
-        "Stream4me/addon": "839c0bd7b70fb3558370f625e22c590586063a5c"
+        "Stream4me/addon": "fa692b79989687e4c185ef4a6fda059a4f3973c9"
       }
     },
     "logos": {
@@ -696,7 +696,7 @@
       "resolver:playtube": "https://raw.githubusercontent.com/Stream4me/media/master/resources/thumb/playtube.png",
       "resolver:voe": "https://i.postimg.cc/4xzBfwBd/voe.png",
       "resolver:youdbox": "https://raw.githubusercontent.com/Stream4me/media/master/resources/thumb/youdbox.png",
-      "streamingcommunityz.lighting": "https://raw.githubusercontent.com/Stream4me/media/master/resources/thumb/streamingcommunity.png",
+      "streamingcommunityz.charity": "https://raw.githubusercontent.com/Stream4me/media/master/resources/thumb/streamingcommunity.png",
       "streamingita.homes": "https://raw.githubusercontent.com/Stream4me/media/master/resources/thumb/streamingita.png",
       "tanti-film.blog": "https://raw.githubusercontent.com/Stream4me/media/master/resources/thumb/tantifilm.png",
       "toonitalia.xyz": "https://raw.githubusercontent.com/Stream4me/media/master/resources/thumb/toonitalia.png",

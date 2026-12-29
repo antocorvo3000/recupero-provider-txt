@@ -43,7 +43,7 @@
   },
   {
     "source": "Stream4me/addon",
-    "revision": "839c0bd7b70fb3558370f625e22c590586063a5c",
+    "revision": "fa692b79989687e4c185ef4a6fda059a4f3973c9",
     "files": [
       "channels.json",
       "channels/1337x.py",

@@ -70,8 +70,8 @@
     "simkl.com": "simkl",
     "streaming-community.day": "streamingcommunity",
     "streamingcommunity.report": "streamingcommunity",
+    "streamingcommunityz.charity": "streamingcommunity",
     "streamingcommunityz.gratis": "streamingcommunity",
-    "streamingcommunityz.lighting": "streamingcommunity",
     "streamingcommunityz.llc": "streamingcommunity",
     "streamingita.homes": "streamingita",
     "streamingunity.fun": "streamingcommunity",
@@ -360,10 +360,10 @@
     "streamingcommunity.report": [
       "streamingcommunity"
     ],
-    "streamingcommunityz.gratis": [
+    "streamingcommunityz.charity": [
       "streamingcommunity"
     ],
-    "streamingcommunityz.lighting": [
+    "streamingcommunityz.gratis": [
       "streamingcommunity"
     ],
     "streamingcommunityz.llc": [
