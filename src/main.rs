@@ -330,6 +330,19 @@ fn apply_conoscenze(
         }
         filtrate.insert(format!("https://{target}/"));
     }
+    // Adattatori dichiarati a mano: collegano un profilo già noto al driver del
+    // motore (permettono, ad esempio, di usare il catalogo JSON di un sito
+    // il cui HTML è solo un guscio). Un profilo ignoto viene ignorato.
+    for (profile, driver) in &conoscenze.drivers {
+        let noto = profiles
+            .providers
+            .values()
+            .chain(profiles.candidates.values().flatten())
+            .any(|known| known == profile);
+        if noto {
+            profiles.drivers.insert(profile.clone(), driver.clone());
+        }
+    }
     profiles.providers.retain(|host, _| !esclusi.contains(host));
     profiles.candidates.retain(|host, _| !esclusi.contains(host));
     logos.retain(|host, _| !esclusi.contains(host));
@@ -581,6 +594,36 @@ mod tests {
             "https://finale.example/pagina"
         );
         assert_eq!(profiles.providers["finale.example"], "cb01");
+    }
+
+    #[test]
+    fn apply_conoscenze_dichiara_i_driver_dei_profili_noti() {
+        let value: conoscenze::Conoscenze = serde_json::from_str(
+            r#"{"schema":1,
+                 "providers":{"hd4me.net":"hd4me"},
+                 "drivers":{"hd4me":{"mode":"hd4me","cache_path":"cartella/"},
+                            "fantasma":{"mode":"web"}}}"#,
+        )
+        .unwrap();
+        let mut profiles = sources::Profiles::default();
+        let mut logos = sources::Logos::new();
+        let mut redirects = catalogue::History::new();
+        let urls = Addresses::from(["https://hd4me.net/".to_string()]);
+        let out = apply_conoscenze(urls, &mut profiles, &mut logos, &mut redirects, &value);
+        assert!(out.contains("https://hd4me.net/"));
+        // Il profilo dichiarato dalla fonte entra nei driver; uno ignoto resta fuori.
+        assert_eq!(
+            profiles.drivers["hd4me"],
+            serde_json::json!({"mode": "hd4me", "cache_path": "cartella/"})
+        );
+        assert!(!profiles.drivers.contains_key("fantasma"));
+        // Il driver viaggia nel documento delle regole, non nel sidecar dei profili.
+        let rules = crate::rules::from_profiles(&profiles);
+        assert_eq!(rules.drivers.len(), 1);
+        assert_eq!(rules.drivers[0].profile, "hd4me");
+        // Il driver non finisce nel sidecar dei profili (campo #[serde(skip)]).
+        let text = serde_json::to_string(&profiles).unwrap();
+        assert!(!text.contains("cartella/"));
     }
 
     #[test]

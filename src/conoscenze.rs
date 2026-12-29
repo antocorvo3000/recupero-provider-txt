@@ -18,6 +18,10 @@ pub struct Conoscenze {
     pub sostituzioni: BTreeMap<String, String>,
     #[serde(default)]
     pub esclusi: Vec<String>,
+    /// Adattatori profilo→driver dichiarati a mano: ancorati a un profilo già
+    /// noto, il generatore li inoltra al documento delle regole del motore.
+    #[serde(default)]
+    pub drivers: BTreeMap<String, serde_json::Value>,
 }
 
 impl Conoscenze {
@@ -46,6 +50,9 @@ impl Conoscenze {
         }
         for host in &self.esclusi {
             ensure!(host_allowed(host), "Host non valido: {host}");
+        }
+        for profile in self.drivers.keys() {
+            ensure!(token_ok(profile), "Profilo del driver non valido: {profile}");
         }
         Ok(())
     }
@@ -101,6 +108,24 @@ mod tests {
             serde_json::from_str(r#"{"schema":1,"sostituzioni":{"a.example.org":"a.example.org"}}"#)
                 .unwrap();
         assert!(same.validate().is_err());
+    }
+
+    #[test]
+    fn accetta_e_valida_i_driver_dichiarati() {
+        let value: Conoscenze = serde_json::from_str(
+            r#"{"schema":1,
+                 "drivers":{"hd4me":{"mode":"hd4me","cache_path":"cartella/"}}}"#,
+        )
+        .unwrap();
+        value.validate().unwrap();
+        assert_eq!(value.drivers["hd4me"]["cache_path"], "cartella/");
+        // Un profilo di driver scritto male viene rifiutato alla lettura.
+        let bad: Conoscenze =
+            serde_json::from_str(r#"{"schema":1,"drivers":{"spazio non valido":{}}}"#).unwrap();
+        assert!(bad.validate().is_err());
+        // Senza il campo la struct resta minima come prima.
+        let minimo: Conoscenze = serde_json::from_str(r#"{"schema":1}"#).unwrap();
+        assert!(minimo.drivers.is_empty());
     }
 
     #[test]

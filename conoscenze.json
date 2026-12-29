@@ -56,6 +56,12 @@
     "eurostreaming.money": "eurostream.buzz",
     "eurostreamings.digital": "eurostream.buzz"
   },
+  "drivers": {
+    "hd4me": {
+      "mode": "hd4me",
+      "cache_path": "wp-content/themes/mytheme/cache/"
+    }
+  },
   "esclusi": [
     "altaregistrazione.net",
     "aniplay.co",
