@@ -175,11 +175,19 @@
     "target": "https://film-pertutti.info/",
     "decision": "verifica_browser"
   },
+  "https://film-pertutti.info/film": {
+    "target": "https://film-pertutti.info/film",
+    "decision": "verifica_browser"
+  },
   "https://film-streaming-ita.cam/": {
     "target": "https://film-streaming-ita.cam/",
     "decision": "dns"
   },
   "https://filmpertutti.app/": {
+    "target": "https://film-pertutti.info/",
+    "decision": "sostituito"
+  },
+  "https://filmpertuttiiii.nuovo.live/": {
     "target": "https://film-pertutti.info/",
     "decision": "sostituito"
   },
