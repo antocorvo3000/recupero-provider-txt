@@ -502,5 +502,13 @@
       "host": "watch.plex.tv"
     }
   ],
-  "drivers": []
+  "drivers": [
+    {
+      "profile": "hd4me",
+      "driver": {
+        "cache_path": "wp-content/themes/mytheme/cache/",
+        "mode": "hd4me"
+      }
+    }
+  ]
 }
