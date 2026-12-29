@@ -43,6 +43,7 @@
     "casa-cinema.best": "casa-cinema.surf",
     "evrostreamings.lol": "evrstrmng.boats",
     "filmpertutti.app": "film-pertutti.info",
+    "filmpertuttiiii.nuovo.live": "film-pertutti.info",
     "guardaserietv.autos": "guardaseriex.fun",
     "guardoserie.space": "guardoseries.autos",
     "il-geniodellostreaming.one": "il-geniodellostreaming.guru",
@@ -65,6 +66,9 @@
       "mode": "hd4me",
       "cache_path": "/wp-content/themes/mytheme/cache/"
     }
+  },
+  "cammini": {
+    "film-pertutti.info": "/film"
   },
   "esclusi": [
     "altaregistrazione.net",

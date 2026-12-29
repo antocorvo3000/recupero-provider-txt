@@ -22,6 +22,11 @@ pub struct Conoscenze {
     /// noto, il generatore li inoltra al documento delle regole del motore.
     #[serde(default)]
     pub drivers: BTreeMap<String, serde_json::Value>,
+    /// Percorsi di catalogo dichiarati a mano: l'indirizzo del provider nel feed
+    /// viene scritto con il percorso indicato al posto della radice, per i siti
+    /// la cui home è solo un guscio riempito dal browser.
+    #[serde(default)]
+    pub cammini: BTreeMap<String, String>,
 }
 
 impl Conoscenze {
@@ -53,6 +58,13 @@ impl Conoscenze {
         }
         for profile in self.drivers.keys() {
             ensure!(token_ok(profile), "Profilo del driver non valido: {profile}");
+        }
+        for (host, path) in &self.cammini {
+            ensure!(host_allowed(host), "Host non valido: {host}");
+            ensure!(
+                path.starts_with('/') && !path.starts_with("//") && !path.contains('\\'),
+                "Percorso del catalogo non valido: {path}"
+            );
         }
         Ok(())
     }
@@ -126,6 +138,23 @@ mod tests {
         // Senza il campo la struct resta minima come prima.
         let minimo: Conoscenze = serde_json::from_str(r#"{"schema":1}"#).unwrap();
         assert!(minimo.drivers.is_empty());
+    }
+
+    #[test]
+    fn accetta_i_cammini_dei_siti_a_guscio() {
+        let value: Conoscenze =
+            serde_json::from_str(r#"{"schema":1,"cammini":{"esempio.info":"/film"}}"#).unwrap();
+        value.validate().unwrap();
+        assert_eq!(value.cammini["esempio.info"], "/film");
+        // Un percorso senza barra iniziale o con doppio slash viene rifiutato.
+        let nudo: Conoscenze =
+            serde_json::from_str(r#"{"schema":1,"cammini":{"esempio.info":"film"}}"#).unwrap();
+        assert!(nudo.validate().is_err());
+        let doppio: Conoscenze =
+            serde_json::from_str(r#"{"schema":1,"cammini":{"esempio.info":"//film"}}"#).unwrap();
+        assert!(doppio.validate().is_err());
+        let minimo: Conoscenze = serde_json::from_str(r#"{"schema":1}"#).unwrap();
+        assert!(minimo.cammini.is_empty());
     }
 
     #[test]

@@ -173,6 +173,26 @@ fn main() -> Result<()> {
     // sostituzioni come redirect verificati per il motore.
     if let Some(conoscenze) = conoscenze::Conoscenze::read(Path::new("conoscenze.json"))? {
         urls = apply_conoscenze(urls, &mut profiles, &mut logos, &mut redirects, &conoscenze);
+        // Cammini dichiarati a mano: la home di alcuni siti è solo un guscio che
+        // il browser riempie a valle; l'indirizzo del provider nel feed passa al
+        // percorso del catalogo, dove il catalogo è renderizzato dal server.
+        urls = urls
+            .into_iter()
+            .map(|value| {
+                let Ok(mut parsed) = Url::parse(&value) else {
+                    return value;
+                };
+                let host = parsed.host_str().map(str::to_owned);
+                let Some(path) = host
+                    .as_deref()
+                    .and_then(|host| conoscenze.cammini.get(host).map(String::as_str))
+                else {
+                    return value;
+                };
+                parsed.set_path(path);
+                parsed.to_string()
+            })
+            .collect();
     }
     let (urls, mut redirects) = catalogue::refresh(urls, &mut profiles, redirects);
     redirects.retain(|source, row| {
@@ -642,5 +662,17 @@ mod tests {
             .map(|i| format!("https://archive.org/{i}"))
             .collect();
         assert!(render(&oversized).is_err());
+    }
+
+    #[test]
+    fn render_lascia_passare_il_percorso_del_catalogo() {
+        let urls = Addresses::from([
+            "https://esempio.info/film".into(),
+            "https://altro.info/".into(),
+        ]);
+        assert_eq!(
+            render(&urls).unwrap(),
+            "https://altro.info\r\nhttps://esempio.info/film"
+        );
     }
 }
