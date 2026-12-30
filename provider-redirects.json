@@ -207,10 +207,6 @@
     "target": "https://guardahd.stream/",
     "decision": "dns"
   },
-  "https://guardaplay.autos/": {
-    "target": "https://guardaplay.autos/",
-    "decision": "verifica_browser"
-  },
   "https://guardaserietv.autos/": {
     "target": "https://guardaseriex.fun/",
     "decision": "sostituito"
@@ -288,7 +284,7 @@
     "decision": "dns"
   },
   "https://pluto.tv/us/watch/live-tv": {
-    "target": "https://pluto.tv/ca/watch/live-tv/",
+    "target": "https://pluto.tv/us/watch/live-tv/",
     "decision": "http_generico"
   },
   "https://simkl.com/": {
@@ -357,6 +353,10 @@
   },
   "https://tom.altadefinizionex.bid/": {
     "target": "https://hd.altadefinizionex.bid",
+    "decision": "origine_estranea"
+  },
+  "https://toonitalia.green/": {
+    "target": "http://ww547.toonitalia.green",
     "decision": "origine_estranea"
   },
   "https://toonitalia.xyz/": {

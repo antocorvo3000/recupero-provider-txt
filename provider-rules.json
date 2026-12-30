@@ -315,7 +315,7 @@
     },
     {
       "profile": "eurostreaming",
-      "host": "evrstrmng.boats"
+      "host": "eurostreaming.design"
     },
     {
       "profile": "filmpertutti",
@@ -439,15 +439,15 @@
     },
     {
       "profile": "streamingcommunity",
-      "host": "streamingcommunityz.charity"
-    },
-    {
-      "profile": "streamingcommunity",
       "host": "streamingcommunityz.gratis"
     },
     {
       "profile": "streamingcommunity",
       "host": "streamingcommunityz.llc"
+    },
+    {
+      "profile": "streamingcommunity",
+      "host": "streamingcommunityz.services"
     },
     {
       "profile": "streamingita",

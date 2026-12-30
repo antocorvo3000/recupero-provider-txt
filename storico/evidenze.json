@@ -36,14 +36,14 @@
   },
   {
     "source": "Kraptor123/Cs-Karma",
-    "revision": "b65dea664cf08ffefef0f0dc387405070a9843ae",
+    "revision": "bfdaac0ec76fc8b68ad3fe5a4e9d84e092bd4b39",
     "files": [
       "Dubbindo/src/main/kotlin/com/byayzen/Dubbindo.kt"
     ]
   },
   {
     "source": "Stream4me/addon",
-    "revision": "fa692b79989687e4c185ef4a6fda059a4f3973c9",
+    "revision": "a0770ebd7aadfae6f22a8c1d0ccadc52667023e5",
     "files": [
       "channels.json",
       "channels/1337x.py",
@@ -98,7 +98,7 @@
   },
   {
     "source": "qwertyuiop8899/streamvix",
-    "revision": "ef01ae0f9b68c1f9a5f9692c35720746e3f0eae1",
+    "revision": "48863e64e6a4479102f00ddd1732abfbf2480218",
     "files": [
       "config/domains.json",
       "config/provider_urls.json",
