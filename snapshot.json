@@ -139,14 +139,14 @@
       "https://casa-cinema.fun/",
       "https://film-pertutti.info/",
       "https://filmsenzalimit.uno/",
-      "https://guardaplay.autos/",
+      "https://guardaplay.beauty/",
       "https://guardaseriex.fun/",
       "https://guardoserie.rent/",
-      "https://hd.altadefinizionex.loan/",
       "https://il-geniodellostreaming.guru/",
+      "https://ita.altadefinizionex.boats/",
       "https://strada101.club/",
       "https://streamingcommunityz.llc/",
-      "https://streamingcommunityz.services/",
+      "https://streamingcommunityz.tours/",
       "https://www.animesaturn.net/",
       "https://www.animeworld.ac/",
       "https://www.tantifilm.be/"
@@ -399,7 +399,7 @@
       "https://lordchannel.net/",
       "https://piratestreaming.design/",
       "https://pluto.tv/us/watch/live-tv",
-      "https://streamingcommunityz.services/",
+      "https://streamingcommunityz.tours/",
       "https://streamingita.homes/",
       "https://tanti-film.blog/",
       "https://toonitalia.xyz/",
@@ -445,7 +445,7 @@
         "piratestreaming.design": "piratestreaming",
         "pluto.tv": "plutotv",
         "raiplay.it": "raiplay",
-        "streamingcommunityz.services": "streamingcommunity",
+        "streamingcommunityz.tours": "streamingcommunity",
         "streamingita.homes": "streamingita",
         "tanti-film.blog": "tantifilm",
         "toonitalia.xyz": "toonitalia",
@@ -593,7 +593,7 @@
         "raiplay.it": [
           "raiplay"
         ],
-        "streamingcommunityz.services": [
+        "streamingcommunityz.tours": [
           "streamingcommunity"
         ],
         "streamingita.homes": [
@@ -616,7 +616,7 @@
         ]
       },
       "revisions": {
-        "Stream4me/addon": "a0770ebd7aadfae6f22a8c1d0ccadc52667023e5"
+        "Stream4me/addon": "c9f3c6847dba96189747632a1f3696836c33b712"
       }
     },
     "logos": {
@@ -696,7 +696,7 @@
       "resolver:playtube": "https://raw.githubusercontent.com/Stream4me/media/master/resources/thumb/playtube.png",
       "resolver:voe": "https://i.postimg.cc/4xzBfwBd/voe.png",
       "resolver:youdbox": "https://raw.githubusercontent.com/Stream4me/media/master/resources/thumb/youdbox.png",
-      "streamingcommunityz.services": "https://raw.githubusercontent.com/Stream4me/media/master/resources/thumb/streamingcommunity.png",
+      "streamingcommunityz.tours": "https://raw.githubusercontent.com/Stream4me/media/master/resources/thumb/streamingcommunity.png",
       "streamingita.homes": "https://raw.githubusercontent.com/Stream4me/media/master/resources/thumb/streamingita.png",
       "tanti-film.blog": "https://raw.githubusercontent.com/Stream4me/media/master/resources/thumb/tantifilm.png",
       "toonitalia.xyz": "https://raw.githubusercontent.com/Stream4me/media/master/resources/thumb/toonitalia.png",
@@ -772,7 +772,7 @@
         ]
       },
       "revisions": {
-        "WizardOfXerox/VyseTV-Extensions": "75d1cd58342add232bc384a5e9221f9371425f87"
+        "WizardOfXerox/VyseTV-Extensions": "f23f6adc0b77a98a731264b36e08eeb9d73c704b"
       }
     },
     "logos": {}
@@ -926,7 +926,7 @@
         ]
       },
       "revisions": {
-        "hoangtamthai/yastream": "4935de6aecb88dfdd9061111b39d1f6298348915"
+        "hoangtamthai/yastream": "e184d304c6c3aa1bac755e4a300c34045e3c7436"
       }
     },
     "logos": {}
@@ -940,7 +940,7 @@
       "https://cb01net.lol/",
       "https://cinemacity.cc/",
       "https://dlstreams.pk/",
-      "https://evrostreamings.lol/",
+      "https://eurostreaming.design/",
       "https://guarda-serie.ovh/",
       "https://guardahd.stream/",
       "https://guardaplay.autos/",
@@ -967,7 +967,7 @@
         "cb01net.lol": "cb01",
         "cinemacity.cc": "cinemacity",
         "dlstreams.pk": "dlhd",
-        "evrostreamings.lol": "eurostreaming",
+        "eurostreaming.design": "eurostreaming",
         "guarda-serie.ovh": "guardaserie",
         "guardahd.stream": "guardahd",
         "guardaplay.autos": "guardaflix",
@@ -1022,7 +1022,7 @@
         "dlstreams.pk": [
           "dlhd"
         ],
-        "evrostreamings.lol": [
+        "eurostreaming.design": [
           "eurostreaming"
         ],
         "guarda-serie.ovh": [
@@ -1064,7 +1064,7 @@
         ]
       },
       "revisions": {
-        "qwertyuiop8899/streamvix": "8adb30c08162e137458b6513d799e7590877f65e"
+        "qwertyuiop8899/streamvix": "97760bedf7b3e10cbeb30026cef5da30aa7ee4fd"
       }
     },
     "logos": {}

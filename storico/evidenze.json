@@ -43,7 +43,7 @@
   },
   {
     "source": "Stream4me/addon",
-    "revision": "a0770ebd7aadfae6f22a8c1d0ccadc52667023e5",
+    "revision": "c9f3c6847dba96189747632a1f3696836c33b712",
     "files": [
       "channels.json",
       "channels/1337x.py",
@@ -67,7 +67,7 @@
   },
   {
     "source": "WizardOfXerox/VyseTV-Extensions",
-    "revision": "75d1cd58342add232bc384a5e9221f9371425f87",
+    "revision": "f23f6adc0b77a98a731264b36e08eeb9d73c704b",
     "files": [
       "kissasian/kissasian.js"
     ]
@@ -89,7 +89,7 @@
   },
   {
     "source": "hoangtamthai/yastream",
-    "revision": "4935de6aecb88dfdd9061111b39d1f6298348915",
+    "revision": "e184d304c6c3aa1bac755e4a300c34045e3c7436",
     "files": [
       "src/source/kkphim.ts",
       "src/source/asiantv.ts",
@@ -98,7 +98,7 @@
   },
   {
     "source": "qwertyuiop8899/streamvix",
-    "revision": "8adb30c08162e137458b6513d799e7590877f65e",
+    "revision": "97760bedf7b3e10cbeb30026cef5da30aa7ee4fd",
     "files": [
       "config/domains.json",
       "config/provider_urls.json",

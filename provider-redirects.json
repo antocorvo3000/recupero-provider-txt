@@ -172,8 +172,8 @@
     "decision": "http_generico"
   },
   "https://evrstrmng.boats/": {
-    "target": "https://evrstrmng.homes/",
-    "decision": "http_generico"
+    "target": "https://evrstrmng.homes",
+    "decision": "origine_estranea"
   },
   "https://film-pertutti.info/": {
     "target": "https://film-pertutti.info/",
@@ -271,6 +271,10 @@
     "target": "https://inv.nadeko.net/feed/popular",
     "decision": "http_generico"
   },
+  "https://ita.altadefinizionex.boats/": {
+    "target": "https://ita.altadefinizionex.boats/",
+    "decision": "verifica_browser"
+  },
   "https://kissasian.com.gr/": {
     "target": "https://kissasian.com.ci/",
     "decision": "sostituito"
@@ -307,6 +311,10 @@
     "target": "https://streaming-community.day/",
     "decision": "sostituito"
   },
+  "https://streamingcommunity.report/": {
+    "target": "http://ww547.streamingcommunity.report",
+    "decision": "origine_estranea"
+  },
   "https://streamingcommunityz.charity/": {
     "target": "https://streamingcommunityz.services/",
     "decision": "http_generico"
@@ -328,8 +336,8 @@
     "decision": "http_generico"
   },
   "https://streamingcommunityz.llc/": {
-    "target": "https://streamingcommunityz.llc/",
-    "decision": "verifica_browser"
+    "target": "https://streamingcommunityz.tours/",
+    "decision": "http_generico"
   },
   "https://streamingcommunityz.phd/": {
     "target": "https://streamingcommunityz.lighting/",
@@ -344,8 +352,8 @@
     "decision": "origine_estranea"
   },
   "https://streamingcommunityz.services/": {
-    "target": "https://streamingcommunityz.tours/",
-    "decision": "http_generico"
+    "target": "https://streamingcommunityz.tours",
+    "decision": "origine_estranea"
   },
   "https://streamingunity.fun/": {
     "target": "https://streamingunity.day/",
