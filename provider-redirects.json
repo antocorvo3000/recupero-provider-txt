@@ -232,8 +232,8 @@
     "decision": "origine_estranea"
   },
   "https://hd.altadefinizionex.loan/": {
-    "target": "https://hd.altadefinizionex.loan/",
-    "decision": "verifica_browser"
+    "target": "https://play.altadefinizionex.date",
+    "decision": "origine_estranea"
   },
   "https://hd4me.net/": {
     "target": "https://hd4me.net/",
