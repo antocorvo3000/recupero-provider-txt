@@ -171,6 +171,10 @@
     "target": "https://evrstrmng.boats/",
     "decision": "http_generico"
   },
+  "https://evrstrmng.boats/": {
+    "target": "https://evrstrmng.homes/",
+    "decision": "http_generico"
+  },
   "https://film-pertutti.info/": {
     "target": "https://film-pertutti.info/",
     "decision": "verifica_browser"
@@ -206,6 +210,10 @@
   "https://guardahd.stream/": {
     "target": "https://guardahd.stream/",
     "decision": "dns"
+  },
+  "https://guardaplay.autos/": {
+    "target": "https://guardaplay.beauty/",
+    "decision": "http_generico"
   },
   "https://guardaserietv.autos/": {
     "target": "https://guardaseriex.fun/",
@@ -299,10 +307,6 @@
     "target": "https://streaming-community.day/",
     "decision": "sostituito"
   },
-  "https://streamingcommunity.report/": {
-    "target": "http://ww547.streamingcommunity.report",
-    "decision": "origine_estranea"
-  },
   "https://streamingcommunityz.charity/": {
     "target": "https://streamingcommunityz.services/",
     "decision": "http_generico"
@@ -312,7 +316,7 @@
     "decision": "verifica_browser"
   },
   "https://streamingcommunityz.gratis/": {
-    "target": "https://streamingcommunityz.services/",
+    "target": "https://streamingcommunityz.tours/",
     "decision": "http_generico"
   },
   "https://streamingcommunityz.irish/": {
@@ -338,6 +342,10 @@
   "https://streamingcommunityz.rodeo/": {
     "target": "https://expireddomains.com",
     "decision": "origine_estranea"
+  },
+  "https://streamingcommunityz.services/": {
+    "target": "https://streamingcommunityz.tours/",
+    "decision": "http_generico"
   },
   "https://streamingunity.fun/": {
     "target": "https://streamingunity.day/",

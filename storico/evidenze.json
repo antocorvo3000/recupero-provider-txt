@@ -67,7 +67,7 @@
   },
   {
     "source": "WizardOfXerox/VyseTV-Extensions",
-    "revision": "e9647a7c6134a3340b943e22fd6b312e536546b0",
+    "revision": "75d1cd58342add232bc384a5e9221f9371425f87",
     "files": [
       "kissasian/kissasian.js"
     ]
@@ -98,7 +98,7 @@
   },
   {
     "source": "qwertyuiop8899/streamvix",
-    "revision": "48863e64e6a4479102f00ddd1732abfbf2480218",
+    "revision": "8adb30c08162e137458b6513d799e7590877f65e",
     "files": [
       "config/domains.json",
       "config/provider_urls.json",
