@@ -19,6 +19,10 @@
     "target": "https://alta.altadefinizionex.bid/",
     "decision": "verifica_browser"
   },
+  "https://alta.altadefinizionex.boats/": {
+    "target": "https://alta.altadefinizionex.boats/",
+    "decision": "verifica_browser"
+  },
   "https://altadefinizione-01.stream/": {
     "target": "https://hd.altadefinizionex.bid/",
     "decision": "sostituito"

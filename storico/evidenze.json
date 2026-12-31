@@ -60,7 +60,7 @@
   },
   {
     "source": "Viren070/AIOStreams",
-    "revision": "b175392801ec377ccb700cb2c397e39575f8c048",
+    "revision": "0ded788fee8410bf6fb27cd34330594ae45ff428",
     "files": [
       "packages/core/src/config/schema/presets.ts"
     ]
@@ -98,7 +98,7 @@
   },
   {
     "source": "qwertyuiop8899/streamvix",
-    "revision": "97760bedf7b3e10cbeb30026cef5da30aa7ee4fd",
+    "revision": "148045cf7757c77ec41892064be9132db0b4b867",
     "files": [
       "config/domains.json",
       "config/provider_urls.json",
