@@ -283,10 +283,6 @@
     "target": "https://mostraguarda.stream/",
     "decision": "dns_senza_indirizzi"
   },
-  "https://onlineserietv.com/": {
-    "target": "https://onlineserietv.com/",
-    "decision": "verifica_browser"
-  },
   "https://onlineserietv.lol/": {
     "target": "https://onlineserietv.mom/",
     "decision": "sostituito"
