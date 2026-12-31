@@ -324,7 +324,7 @@
     "decision": "verifica_browser"
   },
   "https://streamingcommunityz.gratis/": {
-    "target": "https://streamingcommunityz.tours/",
+    "target": "https://streamingcommunityz.technology/",
     "decision": "http_generico"
   },
   "https://streamingcommunityz.irish/": {
@@ -352,7 +352,7 @@
     "decision": "origine_estranea"
   },
   "https://streamingcommunityz.services/": {
-    "target": "https://streamingcommunityz.tours",
+    "target": "https://streamingcommunityz.technology",
     "decision": "origine_estranea"
   },
   "https://streamingunity.fun/": {

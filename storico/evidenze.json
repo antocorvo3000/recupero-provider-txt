@@ -43,7 +43,7 @@
   },
   {
     "source": "Stream4me/addon",
-    "revision": "c9f3c6847dba96189747632a1f3696836c33b712",
+    "revision": "6426e26e16e7d776d2c7c93a62800fb734881e4f",
     "files": [
       "channels.json",
       "channels/1337x.py",
@@ -60,14 +60,14 @@
   },
   {
     "source": "Viren070/AIOStreams",
-    "revision": "0ded788fee8410bf6fb27cd34330594ae45ff428",
+    "revision": "0ef729ffe78ce30a8e585c9310e4b873e52cbb83",
     "files": [
       "packages/core/src/config/schema/presets.ts"
     ]
   },
   {
     "source": "WizardOfXerox/VyseTV-Extensions",
-    "revision": "500ae92e7723a810e9eb6b3c34e623b3d5a05c3a",
+    "revision": "74fbe43aefe6f81a39d59a757860fc65b42ecfdd",
     "files": [
       "kissasian/kissasian.js"
     ]
@@ -98,7 +98,7 @@
   },
   {
     "source": "qwertyuiop8899/streamvix",
-    "revision": "148045cf7757c77ec41892064be9132db0b4b867",
+    "revision": "6aa9126e40c0dca5d5207a07ab645026ca99acf7",
     "files": [
       "config/domains.json",
       "config/provider_urls.json",
