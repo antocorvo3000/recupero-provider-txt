@@ -48,6 +48,7 @@
   },
   "sostituzioni": {
     "1337x.to": "1337x.pro",
+    "alta.altadefinizionex.boats": "gratis.altadefinizionex.garden",
     "altadefinizione-01.stream": "hd.altadefinizionex.bid",
     "altadefinizione-01.ws": "hd.altadefinizionex.bid",
     "altadefinizione.autos": "hd.altadefinizionex.bid",
@@ -126,6 +127,10 @@
     "eurostreaming": {
       "mode": "html",
       "cards": ".post-thumb a[title]"
+    },
+    "altadefinizioneclick": {
+      "mode": "html",
+      "cards": "a[href$=\".html\"]"
     }
   },
   "cammini": {

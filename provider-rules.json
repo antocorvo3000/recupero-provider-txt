@@ -170,10 +170,6 @@
       "host": "action.direttecommunity.online"
     },
     {
-      "profile": "altadefinizioneclick",
-      "host": "alta.altadefinizionex.boats"
-    },
-    {
       "profile": "animesaturn",
       "host": "animesaturn.cx"
     },
@@ -326,6 +322,10 @@
       "host": "geil.to"
     },
     {
+      "profile": "altadefinizioneclick",
+      "host": "gratis.altadefinizionex.garden"
+    },
+    {
       "profile": "guardaflix",
       "host": "guardaplay.beauty"
     },
@@ -431,6 +431,13 @@
       "profile": "1337x",
       "driver": {
         "cards": "a[href*='/torrent/']",
+        "mode": "html"
+      }
+    },
+    {
+      "profile": "altadefinizioneclick",
+      "driver": {
+        "cards": "a[href$=\".html\"]",
         "mode": "html"
       }
     },

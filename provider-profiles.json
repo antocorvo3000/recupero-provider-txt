@@ -2,7 +2,6 @@
   "providers": {
     "1337x.pro": "1337x",
     "action.direttecommunity.online": "calcio_html",
-    "alta.altadefinizionex.boats": "altadefinizioneclick",
     "animesaturn.cx": "animesaturn",
     "animesaturn.net": "animesaturn",
     "animeunion.tv": "animeunion",
@@ -41,6 +40,7 @@
     "filmsenzalimit.uno": "filmsenzalimiti",
     "finale.direttecommunity.online": "calcio_html",
     "geil.to": "vavoo",
+    "gratis.altadefinizionex.garden": "altadefinizioneclick",
     "guardaplay.beauty": "guardaflix",
     "hd4me.net": "hd4me",
     "icv.stremio-italia.eu": "ilcorsaroviola",
@@ -129,9 +129,6 @@
     "action.direttecommunity.online": [
       "calciostreaming",
       "calcio_html"
-    ],
-    "alta.altadefinizionex.boats": [
-      "altadefinizioneclick"
     ],
     "animesaturn.cx": [
       "animesaturn"
@@ -250,6 +247,9 @@
     ],
     "geil.to": [
       "vavoo"
+    ],
+    "gratis.altadefinizionex.garden": [
+      "altadefinizioneclick"
     ],
     "guardaplay.beauty": [
       "guardaflix"
