@@ -227,6 +227,10 @@
     },
     {
       "profile": "casacinema",
+      "host": "casa-cinema.fun"
+    },
+    {
+      "profile": "casacinema",
       "host": "casa-cinema.quest"
     },
     {
@@ -291,11 +295,19 @@
     },
     {
       "profile": "eurostreaming",
+      "host": "evrstrmng.homes"
+    },
+    {
+      "profile": "eurostreaming",
       "host": "evrstrmng.sbs"
     },
     {
       "profile": "filmpertutti",
       "host": "film-pertutti.info"
+    },
+    {
+      "profile": "filmpertutti",
+      "host": "film-pertutti.tattoo"
     },
     {
       "profile": "filmsenzalimiti",
@@ -375,6 +387,14 @@
     },
     {
       "profile": "streamingcommunity",
+      "host": "streamingcommunityz.rentals"
+    },
+    {
+      "profile": "streamingcommunity",
+      "host": "streamingcommunityz.services"
+    },
+    {
+      "profile": "streamingcommunity",
       "host": "streamingcommunityz.technology"
     },
     {
@@ -425,6 +445,13 @@
       "profile": "cineblog001",
       "driver": {
         "cards": "a[href^=\"/cb01-streaming/\"]",
+        "mode": "html"
+      }
+    },
+    {
+      "profile": "eurostreaming",
+      "driver": {
+        "cards": ".post-thumb a[title]",
         "mode": "html"
       }
     },

@@ -16,6 +16,7 @@
     "asiantv1.lol": "drama_catalog_api",
     "bt4gprx.com": "bt4g",
     "calciostreaming.me": "calcio_html",
+    "casa-cinema.fun": "casacinema",
     "casa-cinema.quest": "casacinema",
     "casa-cinema.surf": "casacinema",
     "cb01one.world": "cb01",
@@ -32,8 +33,10 @@
     "dramadizilerim.org": "drama_episode_query",
     "dubbindo.site": "drama_episode_index",
     "eurostream.buzz": "eurostreaming",
+    "evrstrmng.homes": "eurostreaming",
     "evrstrmng.sbs": "eurostreaming",
     "film-pertutti.info": "filmpertutti",
+    "film-pertutti.tattoo": "filmpertutti",
     "filmsenzalimit.online": "filmsenzalimiti",
     "filmsenzalimit.uno": "filmsenzalimiti",
     "finale.direttecommunity.online": "calcio_html",
@@ -54,6 +57,8 @@
     "simkl.com": "simkl",
     "streaming-community.day": "streamingcommunity",
     "streamingcommunityz.gratis": "streamingcommunity",
+    "streamingcommunityz.rentals": "streamingcommunity",
+    "streamingcommunityz.services": "streamingcommunity",
     "streamingcommunityz.technology": "streamingcommunity",
     "streamingunity.fun": "streamingcommunity",
     "tantifilm.store": "tantifilm",
@@ -170,6 +175,9 @@
       "calciostreaming",
       "calcio_html"
     ],
+    "casa-cinema.fun": [
+      "casacinema"
+    ],
     "casa-cinema.quest": [
       "casacinema"
     ],
@@ -218,10 +226,16 @@
     "eurostream.buzz": [
       "eurostreaming"
     ],
+    "evrstrmng.homes": [
+      "eurostreaming"
+    ],
     "evrstrmng.sbs": [
       "eurostreaming"
     ],
     "film-pertutti.info": [
+      "filmpertutti"
+    ],
+    "film-pertutti.tattoo": [
       "filmpertutti"
     ],
     "filmsenzalimit.online": [
@@ -284,6 +298,12 @@
       "streamingcommunity"
     ],
     "streamingcommunityz.gratis": [
+      "streamingcommunity"
+    ],
+    "streamingcommunityz.rentals": [
+      "streamingcommunity"
+    ],
+    "streamingcommunityz.services": [
       "streamingcommunity"
     ],
     "streamingcommunityz.technology": [

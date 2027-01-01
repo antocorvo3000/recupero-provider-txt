@@ -5,6 +5,7 @@
     "alta.altadefinizionex.boats": "altadefinizioneclick",
     "archive.org": "archive",
     "calciostreaming.me": "calcio_html",
+    "casa-cinema.fun": "casacinema",
     "casa-cinema.quest": "casacinema",
     "casa-cinema.surf": "casacinema",
     "cb.cine-blog01.ink": "cineblog001",
@@ -16,7 +17,10 @@
     "dramadizilerim.org": "drama_episode_query",
     "eurostreamings.digital": "eurostreaming",
     "evrstrmng.autos": "eurostreaming",
+    "evrstrmng.boats": "eurostreaming",
+    "evrstrmng.homes": "eurostreaming",
     "film-pertutti.info": "filmpertutti",
+    "film-pertutti.tattoo": "filmpertutti",
     "filmpertuttiiii.nuovo.live": "filmpertutti",
     "filmsenzalimit.online": "filmsenzalimiti",
     "filmsenzalimit.uno": "filmsenzalimiti",
@@ -35,6 +39,8 @@
     "streaming-community.day": "streamingcommunity",
     "streamingcommunityz.gratis": "streamingcommunity",
     "streamingcommunityz.llc": "streamingcommunity",
+    "streamingcommunityz.rentals": "streamingcommunity",
+    "streamingcommunityz.services": "streamingcommunity",
     "tanti-film.tech": "tantifilm",
     "tantifilm.store": "tantifilm",
     "vero.altadefinizionex.loan": "altadefinizioneclick",
@@ -57,6 +63,7 @@
     "eurostreamings.digital": "eurostream.buzz",
     "evrostreamings.lol": "evrstrmng.boats",
     "evrstrmng.autos": "evrstrmng.boats",
+    "evrstrmng.boats": "evrstrmng.homes",
     "filmpertutti.app": "film-pertutti.info",
     "filmpertuttiiii.nuovo.live": "film-pertutti.info",
     "guardaplay.autos": "guardaplay.beauty",
@@ -115,6 +122,10 @@
     "1337x": {
       "mode": "html",
       "cards": "a[href*='/torrent/']"
+    },
+    "eurostreaming": {
+      "mode": "html",
+      "cards": ".post-thumb a[title]"
     }
   },
   "cammini": {

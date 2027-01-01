@@ -31,13 +31,9 @@
     "target": "https://www.animesaturn.net/",
     "decision": "http_generico"
   },
-  "https://animeunity.cv/": {
-    "target": "https://animeunity.cv/",
-    "decision": "http_403"
-  },
   "https://animeunity.cx/": {
-    "target": "https://animeunity.cx/",
-    "decision": "http_403"
+    "target": "https://animeunity.cv/",
+    "decision": "http_generico"
   },
   "https://animeworld.ac/": {
     "target": "https://www.animeworld.ac/",
@@ -65,10 +61,6 @@
   },
   "https://casa-cinema.fun/": {
     "target": "https://casa-cinema.fun/",
-    "decision": "verifica_browser"
-  },
-  "https://casa-cinema.quest/film": {
-    "target": "https://casa-cinema.quest/film",
     "decision": "verifica_browser"
   },
   "https://casa-cinema.surf/film": {
@@ -235,10 +227,6 @@
     "target": "https://serietv.guardaseriex.online/",
     "decision": "verifica_browser"
   },
-  "https://simkl.com/": {
-    "target": "https://simkl.com/",
-    "decision": "login"
-  },
   "https://strada101.club/": {
     "target": "https://strada101.club/",
     "decision": "verifica_browser"
@@ -303,10 +291,6 @@
     "target": "https://play.altadefinizionex.date/",
     "decision": "sostituito"
   },
-  "https://vixsrc.to/": {
-    "target": "https://vixsrc.to/",
-    "decision": "verifica_browser"
-  },
   "https://www.animesaturn.cx/": {
     "target": "https://www.animesaturn.net/",
     "decision": "http_generico"
@@ -320,8 +304,8 @@
     "decision": "http_generico"
   },
   "https://www.arte.tv/": {
-    "target": "https://www.arte.tv/en/",
-    "decision": "http_generico"
+    "target": "https://www.arte.tv/",
+    "decision": "dns"
   },
   "https://www.tantifilm.be/": {
     "target": "https://tantifilm.store/",
