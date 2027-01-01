@@ -76,7 +76,7 @@
     "decision": "verifica_browser"
   },
   "https://calciostreaming.me/": {
-    "target": "https://etumaw.com",
+    "target": "http://ww547.calciostreaming.me",
     "decision": "origine_estranea"
   },
   "https://casa-cinema.best/": {
@@ -89,6 +89,10 @@
   },
   "https://casa-cinema.quest/": {
     "target": "https://casa-cinema.quest/",
+    "decision": "verifica_browser"
+  },
+  "https://casa-cinema.quest/film": {
+    "target": "https://casa-cinema.quest/film",
     "decision": "verifica_browser"
   },
   "https://casa-cinema.surf/": {
@@ -336,8 +340,12 @@
     "decision": "sostituito"
   },
   "https://pluto.tv/us/watch/live-tv": {
-    "target": "https://pluto.tv/it/watch/live-tv/",
+    "target": "https://pluto.tv/us/watch/live-tv/",
     "decision": "http_generico"
+  },
+  "https://serietv.guardaseriex.online/": {
+    "target": "https://serietv.guardaseriex.online/",
+    "decision": "verifica_browser"
   },
   "https://simkl.com/": {
     "target": "https://simkl.com/",
@@ -456,8 +464,8 @@
     "decision": "rete_privata"
   },
   "https://www.animesaturn.cx/": {
-    "target": "https://www.animesaturn.net/",
-    "decision": "http_generico"
+    "target": "https://www.animesaturn.cx/",
+    "decision": "http_403"
   },
   "https://www.animesaturn.tv/": {
     "target": "https://animesaturn.net/",
