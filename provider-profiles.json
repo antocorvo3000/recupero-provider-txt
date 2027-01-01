@@ -2,7 +2,6 @@
   "providers": {
     "1337x.pro": "1337x",
     "action.direttecommunity.online": "calcio_html",
-    "altadefinizionegratis.center": "altadefinizione_kotlin",
     "altadefinizionestreaming.tv": "altadefinizione",
     "animesaturn.cx": "animesaturn",
     "animesaturn.net": "animesaturn",
@@ -18,6 +17,7 @@
     "asiantv1.lol": "drama_catalog_api",
     "bt4gprx.com": "bt4g",
     "calciostreaming.me": "calcio_html",
+    "casa-cinema.quest": "casacinema",
     "casa-cinema.surf": "casacinema",
     "casacinema.media": "casacinema_kotlin",
     "cb01one.world": "cb01",
@@ -36,11 +36,11 @@
     "eurostream.buzz": "eurostreaming",
     "evrstrmng.sbs": "eurostreaming",
     "film-pertutti.info": "filmpertutti",
+    "filmsenzalimit.online": "filmsenzalimiti",
     "filmsenzalimit.uno": "filmsenzalimiti",
     "finale.direttecommunity.online": "calcio_html",
     "geil.to": "vavoo",
     "guardaplay.autos": "guardaflix",
-    "guardaserietv.sale": "guardaserie",
     "hd4me.net": "hd4me",
     "icv.stremio-italia.eu": "ilcorsaroviola",
     "il-geniodellostreaming.guru": "ilgeniodellostreaming",
@@ -49,14 +49,13 @@
     "italia-film.lifestyle": "italiafilm",
     "justwatch.com": "justwatch",
     "kissasian.com.ci": "drama_public_player",
-    "l2kimi.com": "streamingcommunity",
     "mihon.app": "streamcenter",
     "nebula.tv": "nebula",
     "onlineserietv.mom": "toonitalia",
     "play.altadefinizionex.date": "altadefinizioneclick",
     "pluto.tv": "plutotv",
     "raw.githubusercontent.com": "freetv",
-    "serietv.guardaseriex.online": "guardaserie",
+    "serietv.guardaseriex.online": "guardaseriexonline",
     "simkl.com": "simkl",
     "streaming-community.day": "streamingcommunity",
     "streamingcommunityz.gratis": "streamingcommunity",
@@ -133,9 +132,6 @@
       "calciostreaming",
       "calcio_html"
     ],
-    "altadefinizionegratis.center": [
-      "altadefinizione_kotlin"
-    ],
     "altadefinizionestreaming.tv": [
       "altadefinizione"
     ],
@@ -183,6 +179,9 @@
     "calciostreaming.me": [
       "calciostreaming",
       "calcio_html"
+    ],
+    "casa-cinema.quest": [
+      "casacinema"
     ],
     "casa-cinema.surf": [
       "casacinema"
@@ -238,6 +237,9 @@
     "film-pertutti.info": [
       "filmpertutti"
     ],
+    "filmsenzalimit.online": [
+      "filmsenzalimiti"
+    ],
     "filmsenzalimit.uno": [
       "filmsenzalimiti"
     ],
@@ -251,9 +253,6 @@
     "guardaplay.autos": [
       "guardaflix",
       "guardaplay"
-    ],
-    "guardaserietv.sale": [
-      "guardaserie"
     ],
     "hd4me.net": [
       "hd4me"
@@ -280,9 +279,6 @@
     "kissasian.com.ci": [
       "drama_public_player"
     ],
-    "l2kimi.com": [
-      "streamingcommunity"
-    ],
     "mihon.app": [
       "streamcenter"
     ],
@@ -303,8 +299,7 @@
       "iptvorg"
     ],
     "serietv.guardaseriex.online": [
-      "guardaserie",
-      "eurostreaming_actor"
+      "guardaseriexonline"
     ],
     "simkl.com": [
       "simkl"

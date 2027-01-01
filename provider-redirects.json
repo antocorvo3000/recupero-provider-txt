@@ -91,8 +91,16 @@
     "target": "https://casa-cinema.quest/",
     "decision": "verifica_browser"
   },
+  "https://casa-cinema.quest/film": {
+    "target": "https://casa-cinema.quest/film",
+    "decision": "verifica_browser"
+  },
   "https://casa-cinema.surf/": {
     "target": "https://casa-cinema.yachts/",
+    "decision": "verifica_browser"
+  },
+  "https://casa-cinema.surf/film": {
+    "target": "https://casa-cinema.yachts/film",
     "decision": "verifica_browser"
   },
   "https://cb.cine-blog01.ink/": {

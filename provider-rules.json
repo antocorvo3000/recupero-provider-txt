@@ -170,10 +170,6 @@
       "host": "action.direttecommunity.online"
     },
     {
-      "profile": "altadefinizione_kotlin",
-      "host": "altadefinizionegratis.center"
-    },
-    {
       "profile": "altadefinizione",
       "host": "altadefinizionestreaming.tv"
     },
@@ -232,6 +228,10 @@
     {
       "profile": "calcio_html",
       "host": "calciostreaming.me"
+    },
+    {
+      "profile": "casacinema",
+      "host": "casa-cinema.quest"
     },
     {
       "profile": "casacinema",
@@ -307,6 +307,10 @@
     },
     {
       "profile": "filmsenzalimiti",
+      "host": "filmsenzalimit.online"
+    },
+    {
+      "profile": "filmsenzalimiti",
       "host": "filmsenzalimit.uno"
     },
     {
@@ -320,10 +324,6 @@
     {
       "profile": "guardaflix",
       "host": "guardaplay.autos"
-    },
-    {
-      "profile": "guardaserie",
-      "host": "guardaserietv.sale"
     },
     {
       "profile": "hd4me",
@@ -358,10 +358,6 @@
       "host": "kissasian.com.ci"
     },
     {
-      "profile": "streamingcommunity",
-      "host": "l2kimi.com"
-    },
-    {
       "profile": "streamcenter",
       "host": "mihon.app"
     },
@@ -382,7 +378,7 @@
       "host": "pluto.tv"
     },
     {
-      "profile": "guardaserie",
+      "profile": "guardaseriexonline",
       "host": "serietv.guardaseriex.online"
     },
     {
@@ -440,10 +436,38 @@
   ],
   "drivers": [
     {
+      "profile": "casacinema",
+      "driver": {
+        "cards": "a[href^=\"/gratis/\"]",
+        "mode": "html"
+      }
+    },
+    {
+      "profile": "filmsenzalimiti",
+      "driver": {
+        "cards": "a[href^=\"/guarda/\"]",
+        "mode": "html"
+      }
+    },
+    {
+      "profile": "guardaseriexonline",
+      "driver": {
+        "cards": "a[href^=\"/serie-tv/\"]",
+        "mode": "html"
+      }
+    },
+    {
       "profile": "hd4me",
       "driver": {
         "cache_path": "/wp-content/themes/mytheme/cache/",
         "mode": "hd4me"
+      }
+    },
+    {
+      "profile": "tantifilm",
+      "driver": {
+        "cards": "a[href*=\"/film-in-italiano/\"]",
+        "mode": "html"
       }
     }
   ]
