@@ -55,6 +55,10 @@ pub struct Profiles {
     /// sidecar dei profili: viaggia solo nel documento delle regole.
     #[serde(skip)]
     pub drivers: BTreeMap<String, serde_json::Value>,
+    /// Relè esterni dichiarati a mano: come gli adattatori, viaggiano solo
+    /// nel documento delle regole del motore.
+    #[serde(skip)]
+    pub relays: Vec<String>,
 }
 
 impl Profiles {

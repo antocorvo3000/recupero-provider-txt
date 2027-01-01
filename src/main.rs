@@ -363,6 +363,7 @@ fn apply_conoscenze(
             profiles.drivers.insert(profile.clone(), driver.clone());
         }
     }
+    profiles.relays = conoscenze.relays.clone();
     profiles.providers.retain(|host, _| !esclusi.contains(host));
     profiles.candidates.retain(|host, _| !esclusi.contains(host));
     logos.retain(|host, _| !esclusi.contains(host));

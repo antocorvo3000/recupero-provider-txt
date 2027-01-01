@@ -47,6 +47,10 @@ pub struct Rules {
     pub origins: Vec<Origin>,
     #[serde(default)]
     pub drivers: Vec<DriverRule>,
+    /// Relè esterni tentati in ordine quando il sito risponde con un muro
+    /// (sidecar): `{url}` percent-codificato, `{url_raw}` grezzo.
+    #[serde(default)]
+    pub relays: Vec<String>,
 }
 
 /// Un profilo a cui la fonte sorgente associa esplicitamente un adattatore.
@@ -190,6 +194,7 @@ pub fn from_profiles(profiles: &Profiles) -> Rules {
         resolvers,
         origins,
         drivers,
+        relays: profiles.relays.clone(),
     }
 }
 

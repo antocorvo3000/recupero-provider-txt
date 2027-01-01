@@ -108,6 +108,10 @@
     "cineblog001": {
       "mode": "html",
       "cards": "a[href^=\"/cb01-streaming/\"]"
+    },
+    "1337x": {
+      "mode": "html",
+      "cards": "a[href*='/torrent/']"
     }
   },
   "cammini": {
@@ -145,5 +149,9 @@
     "l2kimi.com",
     "casacinema.media",
     "altadefinizionestreaming.tv"
+  ],
+  "relays": [
+    "api.allorigins.win/raw?url={url}",
+    "r.jina.ai/{url_raw}"
   ]
 }

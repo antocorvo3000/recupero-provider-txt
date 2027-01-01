@@ -27,6 +27,11 @@ pub struct Conoscenze {
     /// la cui home è solo un guscio riempito dal browser.
     #[serde(default)]
     pub cammini: BTreeMap<String, String>,
+    /// Relè esterni per i muri di rete: template con `{url}` (percent-codificato)
+    /// o `{url_raw}` (grezzo), tentati in ordine dal motore quando il sito
+    /// risponde con un 403.
+    #[serde(default)]
+    pub relays: Vec<String>,
 }
 
 impl Conoscenze {
@@ -58,6 +63,14 @@ impl Conoscenze {
         }
         for profile in self.drivers.keys() {
             ensure!(token_ok(profile), "Profilo del driver non valido: {profile}");
+        }
+        for relay in &self.relays {
+            // Il documento delle regole non puo' contenere "://": i template
+            // viaggiano senza schema (il motore aggiunge "https://").
+            ensure!(
+                !relay.contains("://") && relay.contains('.') && !relay.chars().any(char::is_whitespace),
+                "Relè non valido: {relay}"
+            );
         }
         for (host, path) in &self.cammini {
             ensure!(host_allowed(host), "Host non valido: {host}");

@@ -428,6 +428,13 @@
   ],
   "drivers": [
     {
+      "profile": "1337x",
+      "driver": {
+        "cards": "a[href*='/torrent/']",
+        "mode": "html"
+      }
+    },
+    {
       "profile": "casacinema",
       "driver": {
         "cards": "a[href^=\"/gratis/\"]",
@@ -469,5 +476,9 @@
         "mode": "html"
       }
     }
+  ],
+  "relays": [
+    "api.allorigins.win/raw?url={url}",
+    "r.jina.ai/{url_raw}"
   ]
 }
