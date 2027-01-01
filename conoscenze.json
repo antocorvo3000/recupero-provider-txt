@@ -4,18 +4,20 @@
     "action.direttecommunity.online": "calcio_html",
     "archive.org": "archive",
     "calciostreaming.me": "calcio_html",
+    "casa-cinema.quest": "casacinema",
     "casa-cinema.surf": "casacinema",
     "cb.cine-blog01.ink": "cineblog001",
     "cb01.exchange": "cb01",
     "cb01official.uno": "cb01",
     "cb01one.life": "cb01",
-    "dramadizilerim.org": "drama_episode_query",
     "cine-blog01.info": "cineblog001",
     "cineblog001.cloud": "cineblog001",
+    "dramadizilerim.org": "drama_episode_query",
     "eurostreamings.digital": "eurostreaming",
     "evrstrmng.autos": "eurostreaming",
     "film-pertutti.info": "filmpertutti",
     "filmpertuttiiii.nuovo.live": "filmpertutti",
+    "filmsenzalimit.online": "filmsenzalimiti",
     "filmsenzalimit.uno": "filmsenzalimiti",
     "finale.direttecommunity.online": "calcio_html",
     "geil.to": "vavoo",
@@ -24,15 +26,16 @@
     "hd.altadefinizionex.bid": "altadefinizioneclick",
     "il-geniodellostreaming.guru": "ilgeniodellostreaming",
     "kissasian.com.ci": "drama_public_player",
+    "l2kimi.com": "streamingcommunity",
     "onlineserietv.mom": "toonitalia",
     "partite-diretta.cc": "calcio_html",
+    "serietv.guardaseriex.online": "guardaseriexonline",
     "streaming-community.day": "streamingcommunity",
     "streamingcommunityz.gratis": "streamingcommunity",
     "streamingcommunityz.llc": "streamingcommunity",
     "tanti-film.tech": "tantifilm",
     "tantifilm.store": "tantifilm",
-    "vero.altadefinizionex.loan": "altadefinizioneclick",
-    "l2kimi.com": "streamingcommunity"
+    "vero.altadefinizionex.loan": "altadefinizioneclick"
   },
   "sostituzioni": {
     "altadefinizione-01.stream": "hd.altadefinizionex.bid",
@@ -81,12 +84,30 @@
     "hd4me": {
       "mode": "hd4me",
       "cache_path": "/wp-content/themes/mytheme/cache/"
+    },
+    "tantifilm": {
+      "mode": "html",
+      "cards": "a[href*=\"/film-in-italiano/\"]"
+    },
+    "guardaseriexonline": {
+      "mode": "html",
+      "cards": "a[href^=\"/serie-tv/\"]"
+    },
+    "casacinema": {
+      "mode": "html",
+      "cards": "a[href^=\"/gratis/\"]"
+    },
+    "filmsenzalimiti": {
+      "mode": "html",
+      "cards": "a[href^=\"/guarda/\"]"
     }
   },
   "cammini": {
     "film-pertutti.info": "/film",
     "il-geniodellostreaming.guru": "/film",
-    "tantifilm.store": "/film"
+    "tantifilm.store": "/film",
+    "casa-cinema.quest": "/film",
+    "casa-cinema.surf": "/film"
   },
   "esclusi": [
     "altadefinizione.nuovo.live",
@@ -110,6 +131,9 @@
     "piratestreaming.design",
     "streamingcommunityz.rodeo",
     "ww38.animeunity.so",
-    "guardoseries.autos"
+    "guardoseries.autos",
+    "altadefinizionegratis.center",
+    "guardaserietv.sale",
+    "l2kimi.com"
   ]
 }
