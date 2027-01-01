@@ -87,6 +87,10 @@
     "target": "https://casa-cinema.fun/",
     "decision": "verifica_browser"
   },
+  "https://casa-cinema.quest/": {
+    "target": "https://casa-cinema.quest/",
+    "decision": "verifica_browser"
+  },
   "https://casa-cinema.surf/": {
     "target": "https://casa-cinema.yachts/",
     "decision": "verifica_browser"
@@ -187,6 +191,10 @@
     "target": "https://film-pertutti.info/film",
     "decision": "verifica_browser"
   },
+  "https://film-pertutti.tattoo/": {
+    "target": "https://film-pertutti.tattoo/",
+    "decision": "verifica_browser"
+  },
   "https://film-streaming-ita.cam/": {
     "target": "https://film-streaming-ita.cam/",
     "decision": "dns"
@@ -198,6 +206,10 @@
   "https://filmpertuttiiii.nuovo.live/": {
     "target": "https://film-pertutti.info/",
     "decision": "sostituito"
+  },
+  "https://filmsenzalimit.online/": {
+    "target": "https://filmsenzalimit.online/",
+    "decision": "verifica_browser"
   },
   "https://filmsenzalimit.uno/": {
     "target": "https://filmsenzalimit.uno/",
@@ -224,11 +236,15 @@
     "decision": "sostituito"
   },
   "https://guardaseriex.bid/": {
-    "target": "https://guardaseriex.fun",
-    "decision": "origine_estranea"
+    "target": "https://guardaseriex.online/",
+    "decision": "verifica_browser"
   },
   "https://guardaseriex.fun/": {
     "target": "https://guardaseriex.fun/",
+    "decision": "verifica_browser"
+  },
+  "https://guardaseriex.online/": {
+    "target": "https://guardaseriex.online/",
     "decision": "verifica_browser"
   },
   "https://guardoserie.space/": {
@@ -253,6 +269,10 @@
   },
   "https://il-geniodellostreaming.guru/": {
     "target": "https://il-geniodellostreaming.guru/",
+    "decision": "verifica_browser"
+  },
+  "https://il-geniodellostreaming.host/": {
+    "target": "https://il-geniodellostreaming.host/",
     "decision": "verifica_browser"
   },
   "https://il-geniodellostreaming.one/": {
