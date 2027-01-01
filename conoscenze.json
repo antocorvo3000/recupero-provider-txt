@@ -30,7 +30,9 @@
     "streamingcommunityz.gratis": "streamingcommunity",
     "streamingcommunityz.llc": "streamingcommunity",
     "tanti-film.tech": "tantifilm",
-    "tantifilm.store": "tantifilm"
+    "tantifilm.store": "tantifilm",
+    "vero.altadefinizionex.loan": "altadefinizioneclick",
+    "l2kimi.com": "streamingcommunity"
   },
   "sostituzioni": {
     "altadefinizione-01.stream": "hd.altadefinizionex.bid",
@@ -44,6 +46,15 @@
     "evrostreamings.lol": "evrstrmng.boats",
     "filmpertutti.app": "film-pertutti.info",
     "filmpertuttiiii.nuovo.live": "film-pertutti.info",
+    "hd.altadefinizionex.bid": "vero.altadefinizionex.loan",
+    "il-geniodellostreaming.pics": "il-geniodellostreaming.guru",
+    "ilcorsaronero.link": "ilcorsaronero.pw",
+    "onlineserietv.com": "onlineserietv.mom",
+    "streamingcommunity.report": "l2kimi.com",
+    "streamingcommunityz.llc": "streamingcommunityz.gratis",
+    "toonitalia.green": "onlineserietv.mom",
+    "toonitalia.xyz": "onlineserietv.mom",
+    "www.tantifilm.be": "tantifilm.store",
     "guardaserietv.autos": "guardaseriex.fun",
     "guardoserie.space": "guardoseries.autos",
     "il-geniodellostreaming.one": "il-geniodellostreaming.guru",
@@ -68,10 +79,19 @@
     }
   },
   "cammini": {
-    "film-pertutti.info": "/film"
+    "film-pertutti.info": "/film",
+    "il-geniodellostreaming.guru": "/film",
+    "tantifilm.store": "/film"
   },
   "esclusi": [
+    "altadefinizione.nuovo.live",
     "altaregistrazione.net",
+    "cb01net.lol",
+    "cinemalibero.cafe",
+    "guardahd.stream",
+    "lordchannel.net",
+    "phimapi.com",
+    "v.vidxgo.co",
     "aniplay.co",
     "animealtadefinizione.it",
     "animeforce.it",
