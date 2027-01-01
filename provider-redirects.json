@@ -8,8 +8,8 @@
     "decision": "http_generico"
   },
   "https://alta.altadefinizionex.boats/": {
-    "target": "https://alta.altadefinizionex.boats/",
-    "decision": "verifica_browser"
+    "target": "https://gratis.altadefinizionex.garden",
+    "decision": "origine_estranea"
   },
   "https://altadefinizione-01.stream/": {
     "target": "https://hd.altadefinizionex.bid/",
@@ -61,6 +61,10 @@
   },
   "https://casa-cinema.fun/": {
     "target": "https://casa-cinema.fun/",
+    "decision": "verifica_browser"
+  },
+  "https://casa-cinema.quest/film": {
+    "target": "https://casa-cinema.quest/film",
     "decision": "verifica_browser"
   },
   "https://casa-cinema.surf/film": {
@@ -123,6 +127,10 @@
     "target": "https://evrstrmng.homes",
     "decision": "origine_estranea"
   },
+  "https://evrstrmng.sbs/": {
+    "target": "https://evrstrmng.site/",
+    "decision": "http_generico"
+  },
   "https://film-pertutti.info/film": {
     "target": "https://film-pertutti.info/film",
     "decision": "verifica_browser"
@@ -150,6 +158,10 @@
   "https://finale.direttecommunity.online/": {
     "target": "https://palo.direttecommunity.online/",
     "decision": "http_generico"
+  },
+  "https://gratis.altadefinizionex.garden/": {
+    "target": "https://gratis.altadefinizionex.garden/",
+    "decision": "verifica_browser"
   },
   "https://guardaplay.autos/": {
     "target": "https://guardaplay.beauty/",
@@ -211,10 +223,6 @@
     "target": "https://onlineserietv.mom/",
     "decision": "sostituito"
   },
-  "https://onlineserietv.mom/": {
-    "target": "https://onlineserietv.mom/",
-    "decision": "http_403"
-  },
   "https://play.altadefinizionex.date/": {
     "target": "https://alta.altadefinizionex.boats/",
     "decision": "sostituito"
@@ -226,6 +234,10 @@
   "https://serietv.guardaseriex.online/": {
     "target": "https://serietv.guardaseriex.online/",
     "decision": "verifica_browser"
+  },
+  "https://simkl.com/": {
+    "target": "https://simkl.com/",
+    "decision": "login"
   },
   "https://strada101.club/": {
     "target": "https://strada101.club/",
@@ -240,28 +252,24 @@
     "decision": "sostituito"
   },
   "https://streamingcommunityz.gratis/": {
-    "target": "https://streamingcommunityz.gratis/",
-    "decision": "verifica_browser"
+    "target": "https://streamingcommunityz.rentals/",
+    "decision": "http_generico"
   },
   "https://streamingcommunityz.llc/": {
     "target": "https://streamingcommunityz.gratis/",
     "decision": "sostituito"
   },
-  "https://streamingcommunityz.rentals/": {
-    "target": "https://streamingcommunityz.rentals/",
-    "decision": "verifica_browser"
-  },
   "https://streamingcommunityz.services/": {
-    "target": "https://streamingcommunityz.services/",
-    "decision": "verifica_browser"
+    "target": "https://streamingcommunityz.rentals/",
+    "decision": "http_generico"
   },
   "https://streamingcommunityz.technology/": {
-    "target": "https://streamingcommunityz.technology/",
-    "decision": "verifica_browser"
+    "target": "https://streamingcommunityz.rentals/",
+    "decision": "http_generico"
   },
   "https://streamingunity.fun/": {
-    "target": "https://streamingunity.fun/",
-    "decision": "verifica_browser"
+    "target": "https://streamingunity.day/",
+    "decision": "http_generico"
   },
   "https://tanti-film.blog/": {
     "target": "https://tantifilm.store/",
@@ -292,8 +300,8 @@
     "decision": "sostituito"
   },
   "https://www.animesaturn.cx/": {
-    "target": "https://www.animesaturn.net/",
-    "decision": "http_generico"
+    "target": "https://www.animesaturn.cx/",
+    "decision": "http_403"
   },
   "https://www.animesaturn.tv/": {
     "target": "https://animesaturn.net/",
@@ -304,8 +312,8 @@
     "decision": "http_generico"
   },
   "https://www.arte.tv/": {
-    "target": "https://www.arte.tv/",
-    "decision": "dns"
+    "target": "https://www.arte.tv/en/",
+    "decision": "http_generico"
   },
   "https://www.tantifilm.be/": {
     "target": "https://tantifilm.store/",
