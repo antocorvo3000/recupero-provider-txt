@@ -1,5 +1,6 @@
 http://cinestore.cinetecadibologna.it
 https://1337x.pro
+https://2e89550f1b1c-dubbedanimefeed.baby-beamup.club/manifest.json
 https://animesaturn.net
 https://animeunion.tv
 https://animeunity.cv
@@ -50,7 +51,7 @@ https://streamingcommunityz.services
 https://streamingcommunityz.technology
 https://streamingunity.fun
 https://tantifilm.store/film
-https://torrentio.strem.fun/manifest.json
+https://torrentio.strem.fun/providers=ilcorsaronero,1337x,apibay|language=italian/manifest.json
 https://twitch.tv
 https://vixsrc.to
 https://vsmov.com

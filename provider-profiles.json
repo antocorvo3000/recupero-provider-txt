@@ -1,6 +1,7 @@
 {
   "providers": {
     "1337x.pro": "1337x",
+    "2e89550f1b1c-dubbedanimefeed.baby-beamup.club": "dubbedanimefeed",
     "action.direttecommunity.online": "calcio_html",
     "animesaturn.cx": "animesaturn",
     "animesaturn.net": "animesaturn",
@@ -125,6 +126,9 @@
   "candidates": {
     "1337x.pro": [
       "1337x"
+    ],
+    "2e89550f1b1c-dubbedanimefeed.baby-beamup.club": [
+      "dubbedanimefeed"
     ],
     "action.direttecommunity.online": [
       "calciostreaming",

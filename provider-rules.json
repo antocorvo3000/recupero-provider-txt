@@ -166,6 +166,10 @@
       "host": "1337x.pro"
     },
     {
+      "profile": "dubbedanimefeed",
+      "host": "2e89550f1b1c-dubbedanimefeed.baby-beamup.club"
+    },
+    {
       "profile": "calcio_html",
       "host": "action.direttecommunity.online"
     },
@@ -453,6 +457,12 @@
       "driver": {
         "cards": "a[href^=\"/cb01-streaming/\"]",
         "mode": "html"
+      }
+    },
+    {
+      "profile": "dubbedanimefeed",
+      "driver": {
+        "mode": "stremio"
       }
     },
     {

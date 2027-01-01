@@ -44,7 +44,8 @@
     "tanti-film.tech": "tantifilm",
     "tantifilm.store": "tantifilm",
     "vero.altadefinizionex.loan": "altadefinizioneclick",
-    "cinemacitytv.cfd": "cinemacity"
+    "cinemacitytv.cfd": "cinemacity",
+    "2e89550f1b1c-dubbedanimefeed.baby-beamup.club": "dubbedanimefeed"
   },
   "sostituzioni": {
     "1337x.to": "1337x.pro",
@@ -94,7 +95,8 @@
     "www.tantifilm.be": "tantifilm.store",
     "tantifilm.casa": "tantifilm.store",
     "animesaturn.tv": "animesaturn.net",
-    "cinemacity.cc": "cinemacitytv.cfd"
+    "cinemacity.cc": "cinemacitytv.cfd",
+    "anime-doppiati-ita.example.org": "2e89550f1b1c-dubbedanimefeed.baby-beamup.club"
   },
   "drivers": {
     "hd4me": {
@@ -132,9 +134,14 @@
     "altadefinizioneclick": {
       "mode": "html",
       "cards": "a[href$=\".html\"]"
+    },
+    "dubbedanimefeed": {
+      "mode": "stremio"
     }
   },
   "cammini": {
+    "torrentio.strem.fun": "/providers=ilcorsaronero,1337x,apibay|language=italian/manifest.json",
+    "2e89550f1b1c-dubbedanimefeed.baby-beamup.club": "/manifest.json",
     "film-pertutti.info": "/film",
     "il-geniodellostreaming.guru": "/film",
     "tantifilm.store": "/film",
