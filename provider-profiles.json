@@ -5,7 +5,6 @@
     "alta.altadefinizionex.boats": "altadefinizioneclick",
     "animesaturn.cx": "animesaturn",
     "animesaturn.net": "animesaturn",
-    "animesaturn.tv": "animesaturn",
     "animeunion.tv": "animeunion",
     "animeunity.cv": "animeunity",
     "animeunity.cx": "animeunity",
@@ -45,7 +44,6 @@
     "il-geniodellostreaming.guru": "ilgeniodellostreaming",
     "ilcorsaronero.link": "ilcorsaronero",
     "inv.nadeko.net": "invidious",
-    "italia-film.lifestyle": "italiafilm",
     "justwatch.com": "justwatch",
     "kissasian.com.ci": "drama_public_player",
     "mihon.app": "streamcenter",
@@ -58,9 +56,7 @@
     "streaming-community.day": "streamingcommunity",
     "streamingcommunityz.gratis": "streamingcommunity",
     "streamingcommunityz.technology": "streamingcommunity",
-    "streamingita.homes": "streamingita",
     "streamingunity.fun": "streamingcommunity",
-    "tantifilm.casa": "tantifilm",
     "tantifilm.store": "tantifilm",
     "torrentio.strem.fun": "torrentio",
     "twitch.tv": "twitch",
@@ -137,9 +133,6 @@
       "animesaturn"
     ],
     "animesaturn.net": [
-      "animesaturn"
-    ],
-    "animesaturn.tv": [
       "animesaturn"
     ],
     "animeunion.tv": [
@@ -264,9 +257,6 @@
     "inv.nadeko.net": [
       "invidious"
     ],
-    "italia-film.lifestyle": [
-      "italiafilm"
-    ],
     "justwatch.com": [
       "justwatch"
     ],
@@ -304,14 +294,8 @@
     "streamingcommunityz.technology": [
       "streamingcommunity"
     ],
-    "streamingita.homes": [
-      "streamingita"
-    ],
     "streamingunity.fun": [
       "streamingcommunity"
-    ],
-    "tantifilm.casa": [
-      "tantifilm"
     ],
     "tantifilm.store": [
       "tantifilm"

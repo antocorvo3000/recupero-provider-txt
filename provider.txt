@@ -34,7 +34,6 @@ https://icv.stremio-italia.eu/manifest.json
 https://il-geniodellostreaming.guru/film
 https://ilcorsaronero.link
 https://inv.nadeko.net
-https://italia-film.lifestyle
 https://kissasian.com.ci
 https://mihon.app
 https://nebula.tv
@@ -50,7 +49,6 @@ https://streamingcommunityz.gratis
 https://streamingcommunityz.rentals
 https://streamingcommunityz.services
 https://streamingcommunityz.technology
-https://streamingita.homes
 https://streamingunity.fun
 https://tantifilm.store/film
 https://torrentio.strem.fun/manifest.json
@@ -60,11 +58,9 @@ https://vsmov.com
 https://watch.plex.tv
 https://www.animesaturn.cx
 https://www.animesaturn.net
-https://www.animesaturn.tv
 https://www.animeworld.ac
 https://www.animeworld.so
 https://www.arte.tv
 https://www.discoveryplus.com
 https://www.dubbindo.site
 https://www.justwatch.com
-https://www.tantifilm.casa

@@ -76,7 +76,7 @@
     "decision": "verifica_browser"
   },
   "https://calciostreaming.me/": {
-    "target": "http://ww547.calciostreaming.me",
+    "target": "https://etumaw.com",
     "decision": "origine_estranea"
   },
   "https://casa-cinema.best/": {
@@ -459,6 +459,10 @@
     "target": "https://www.animesaturn.net/",
     "decision": "http_generico"
   },
+  "https://www.animesaturn.tv/": {
+    "target": "https://animesaturn.net/",
+    "decision": "sostituito"
+  },
   "https://www.animeunity.so/": {
     "target": "https://ww38.animeunity.so",
     "decision": "origine_estranea"
@@ -472,6 +476,10 @@
     "decision": "http_generico"
   },
   "https://www.tantifilm.be/": {
+    "target": "https://tantifilm.store/",
+    "decision": "sostituito"
+  },
+  "https://www.tantifilm.casa/": {
     "target": "https://tantifilm.store/",
     "decision": "sostituito"
   }
