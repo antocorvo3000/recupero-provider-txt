@@ -21,12 +21,10 @@
     "casa-cinema.surf": "casacinema",
     "casacinema.media": "casacinema_kotlin",
     "cb.cine-blog01.ink": "cineblog001",
-    "cb01net.lol": "cb01",
     "cb01one.world": "cb01",
     "cb01uno.today": "cb01",
     "cb01uno.uno": "cb01",
     "cinemacity.cc": "cinemacity",
-    "cinemalibero.cafe": "cinemalibero",
     "cinestore.cinetecadibologna.it": "cinetecadibologna",
     "daddylive.dad": "daddylive",
     "dinostreaming.it": "dinostreaming",
@@ -41,45 +39,36 @@
     "filmsenzalimit.uno": "filmsenzalimiti",
     "finale.direttecommunity.online": "calcio_html",
     "geil.to": "vavoo",
-    "guardahd.stream": "guardahd",
     "guardaplay.autos": "guardaflix",
     "guardaserietv.sale": "guardaserie",
     "guardaseriex.bid": "eurostreaming_actor",
     "guardaseriex.fun": "guardaserie",
     "guardoseries.autos": "guardoserie",
-    "hd.altadefinizionex.bid": "altadefinizioneclick",
     "hd4me.net": "hd4me",
     "icv.stremio-italia.eu": "ilcorsaroviola",
     "il-geniodellostreaming.guru": "ilgeniodellostreaming",
-    "il-geniodellostreaming.pics": "ilgeniodellostreaming",
-    "ilcorsaronero.link": "ilcorsaronero",
+    "ilcorsaronero.pw": "ilcorsaronero",
     "inv.nadeko.net": "invidious",
     "italia-film.lifestyle": "italiafilm",
     "justwatch.com": "justwatch",
     "kissasian.com.ci": "drama_public_player",
-    "lordchannel.net": "lordchannel",
+    "l2kimi.com": "streamingcommunity",
     "mihon.app": "streamcenter",
     "nebula.tv": "nebula",
-    "onlineserietv.com": "onlineserietv",
     "onlineserietv.mom": "toonitalia",
-    "phimapi.com": "drama_tmdb_json",
     "pluto.tv": "plutotv",
     "raw.githubusercontent.com": "freetv",
     "simkl.com": "simkl",
     "streaming-community.day": "streamingcommunity",
-    "streamingcommunity.report": "streamingcommunity",
     "streamingcommunityz.gratis": "streamingcommunity",
-    "streamingcommunityz.llc": "streamingcommunity",
     "streamingcommunityz.technology": "streamingcommunity",
     "streamingita.homes": "streamingita",
     "streamingunity.fun": "streamingcommunity",
     "tantifilm.casa": "tantifilm",
     "tantifilm.store": "tantifilm",
-    "toonitalia.green": "toonitalia",
-    "toonitalia.xyz": "toonitalia",
     "torrentio.strem.fun": "torrentio",
     "twitch.tv": "twitch",
-    "v.vidxgo.co": "vidxgo",
+    "vero.altadefinizionex.loan": "altadefinizioneclick",
     "vixsrc.to": "vixsrc",
     "vsmov.com": "drama_embed_api",
     "watch.plex.tv": "plexwatch"
@@ -206,9 +195,6 @@
     "cb.cine-blog01.ink": [
       "cineblog001"
     ],
-    "cb01net.lol": [
-      "cb01"
-    ],
     "cb01one.world": [
       "cb01"
     ],
@@ -220,9 +206,6 @@
     ],
     "cinemacity.cc": [
       "cinemacity"
-    ],
-    "cinemalibero.cafe": [
-      "cinemalibero"
     ],
     "cinestore.cinetecadibologna.it": [
       "cinetecadibologna"
@@ -267,9 +250,6 @@
     "geil.to": [
       "vavoo"
     ],
-    "guardahd.stream": [
-      "guardahd"
-    ],
     "guardaplay.autos": [
       "guardaflix",
       "guardaplay"
@@ -287,9 +267,6 @@
     "guardoseries.autos": [
       "guardoserie"
     ],
-    "hd.altadefinizionex.bid": [
-      "altadefinizioneclick"
-    ],
     "hd4me.net": [
       "hd4me"
     ],
@@ -299,12 +276,8 @@
     "il-geniodellostreaming.guru": [
       "ilgeniodellostreaming"
     ],
-    "il-geniodellostreaming.pics": [
-      "ilgeniodellostreaming"
-    ],
-    "ilcorsaronero.link": [
-      "ilcorsaronero",
-      "corsaronero_kotlin"
+    "ilcorsaronero.pw": [
+      "ilcorsaronero"
     ],
     "inv.nadeko.net": [
       "invidious"
@@ -318,8 +291,8 @@
     "kissasian.com.ci": [
       "drama_public_player"
     ],
-    "lordchannel.net": [
-      "lordchannel"
+    "l2kimi.com": [
+      "streamingcommunity"
     ],
     "mihon.app": [
       "streamcenter"
@@ -327,14 +300,8 @@
     "nebula.tv": [
       "nebula"
     ],
-    "onlineserietv.com": [
-      "onlineserietv"
-    ],
     "onlineserietv.mom": [
       "toonitalia"
-    ],
-    "phimapi.com": [
-      "drama_tmdb_json"
     ],
     "pluto.tv": [
       "plutotv"
@@ -349,13 +316,7 @@
     "streaming-community.day": [
       "streamingcommunity"
     ],
-    "streamingcommunity.report": [
-      "streamingcommunity"
-    ],
     "streamingcommunityz.gratis": [
-      "streamingcommunity"
-    ],
-    "streamingcommunityz.llc": [
       "streamingcommunity"
     ],
     "streamingcommunityz.technology": [
@@ -373,20 +334,14 @@
     "tantifilm.store": [
       "tantifilm"
     ],
-    "toonitalia.green": [
-      "toonitalia"
-    ],
-    "toonitalia.xyz": [
-      "toonitalia"
-    ],
     "torrentio.strem.fun": [
       "torrentio"
     ],
     "twitch.tv": [
       "twitch"
     ],
-    "v.vidxgo.co": [
-      "vidxgo"
+    "vero.altadefinizionex.loan": [
+      "altadefinizioneclick"
     ],
     "vixsrc.to": [
       "vixsrc",

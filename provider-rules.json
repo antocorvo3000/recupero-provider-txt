@@ -247,10 +247,6 @@
     },
     {
       "profile": "cb01",
-      "host": "cb01net.lol"
-    },
-    {
-      "profile": "cb01",
       "host": "cb01one.world"
     },
     {
@@ -264,10 +260,6 @@
     {
       "profile": "cinemacity",
       "host": "cinemacity.cc"
-    },
-    {
-      "profile": "cinemalibero",
-      "host": "cinemalibero.cafe"
     },
     {
       "profile": "cinetecadibologna",
@@ -326,10 +318,6 @@
       "host": "geil.to"
     },
     {
-      "profile": "guardahd",
-      "host": "guardahd.stream"
-    },
-    {
       "profile": "guardaflix",
       "host": "guardaplay.autos"
     },
@@ -350,10 +338,6 @@
       "host": "guardoseries.autos"
     },
     {
-      "profile": "altadefinizioneclick",
-      "host": "hd.altadefinizionex.bid"
-    },
-    {
       "profile": "hd4me",
       "host": "hd4me.net"
     },
@@ -366,12 +350,8 @@
       "host": "il-geniodellostreaming.guru"
     },
     {
-      "profile": "ilgeniodellostreaming",
-      "host": "il-geniodellostreaming.pics"
-    },
-    {
       "profile": "ilcorsaronero",
-      "host": "ilcorsaronero.link"
+      "host": "ilcorsaronero.pw"
     },
     {
       "profile": "invidious",
@@ -390,8 +370,8 @@
       "host": "kissasian.com.ci"
     },
     {
-      "profile": "lordchannel",
-      "host": "lordchannel.net"
+      "profile": "streamingcommunity",
+      "host": "l2kimi.com"
     },
     {
       "profile": "streamcenter",
@@ -402,16 +382,8 @@
       "host": "nebula.tv"
     },
     {
-      "profile": "onlineserietv",
-      "host": "onlineserietv.com"
-    },
-    {
       "profile": "toonitalia",
       "host": "onlineserietv.mom"
-    },
-    {
-      "profile": "drama_tmdb_json",
-      "host": "phimapi.com"
     },
     {
       "profile": "plutotv",
@@ -427,15 +399,7 @@
     },
     {
       "profile": "streamingcommunity",
-      "host": "streamingcommunity.report"
-    },
-    {
-      "profile": "streamingcommunity",
       "host": "streamingcommunityz.gratis"
-    },
-    {
-      "profile": "streamingcommunity",
-      "host": "streamingcommunityz.llc"
     },
     {
       "profile": "streamingcommunity",
@@ -458,14 +422,6 @@
       "host": "tantifilm.store"
     },
     {
-      "profile": "toonitalia",
-      "host": "toonitalia.green"
-    },
-    {
-      "profile": "toonitalia",
-      "host": "toonitalia.xyz"
-    },
-    {
       "profile": "torrentio",
       "host": "torrentio.strem.fun"
     },
@@ -474,8 +430,8 @@
       "host": "twitch.tv"
     },
     {
-      "profile": "vidxgo",
-      "host": "v.vidxgo.co"
+      "profile": "altadefinizioneclick",
+      "host": "vero.altadefinizionex.loan"
     },
     {
       "profile": "vixsrc",

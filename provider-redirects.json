@@ -236,8 +236,8 @@
     "decision": "sostituito"
   },
   "https://guardaseriex.bid/": {
-    "target": "https://guardaseriex.online/",
-    "decision": "verifica_browser"
+    "target": "https://serietv.guardaseriex.online",
+    "decision": "origine_estranea"
   },
   "https://guardaseriex.fun/": {
     "target": "https://guardaseriex.fun/",
@@ -256,8 +256,8 @@
     "decision": "verifica_browser"
   },
   "https://hd.altadefinizionex.bid/": {
-    "target": "https://altadefinizionex.date",
-    "decision": "origine_estranea"
+    "target": "https://vero.altadefinizionex.loan/",
+    "decision": "sostituito"
   },
   "https://hd.altadefinizionex.loan/": {
     "target": "https://play.altadefinizionex.date",
@@ -271,6 +271,10 @@
     "target": "https://il-geniodellostreaming.guru/",
     "decision": "verifica_browser"
   },
+  "https://il-geniodellostreaming.guru/film": {
+    "target": "https://il-geniodellostreaming.guru/film",
+    "decision": "verifica_browser"
+  },
   "https://il-geniodellostreaming.host/": {
     "target": "https://il-geniodellostreaming.host/",
     "decision": "verifica_browser"
@@ -281,11 +285,15 @@
   },
   "https://il-geniodellostreaming.pics/": {
     "target": "https://il-geniodellostreaming.guru/",
-    "decision": "verifica_browser"
+    "decision": "sostituito"
   },
   "https://ilcorsaronero.link/": {
-    "target": "https://ilcorsaronero.link/",
-    "decision": "dns_senza_indirizzi"
+    "target": "https://ilcorsaronero.pw/",
+    "decision": "sostituito"
+  },
+  "https://ilcorsaronero.pw/": {
+    "target": "https://expireddomains.com",
+    "decision": "origine_estranea"
   },
   "https://ilgeniodellostreaming.diy/": {
     "target": "https://il-geniodellostreaming.guru/",
@@ -307,6 +315,10 @@
     "target": "https://mostraguarda.stream/",
     "decision": "dns_senza_indirizzi"
   },
+  "https://onlineserietv.com/": {
+    "target": "https://onlineserietv.mom/",
+    "decision": "sostituito"
+  },
   "https://onlineserietv.lol/": {
     "target": "https://onlineserietv.mom/",
     "decision": "sostituito"
@@ -318,6 +330,10 @@
   "https://pluto.tv/us/watch/live-tv": {
     "target": "https://pluto.tv/us/watch/live-tv/",
     "decision": "http_generico"
+  },
+  "https://serietv.guardaseriex.online/": {
+    "target": "https://serietv.guardaseriex.online/",
+    "decision": "verifica_browser"
   },
   "https://simkl.com/": {
     "target": "https://simkl.com/",
@@ -332,8 +348,8 @@
     "decision": "sostituito"
   },
   "https://streamingcommunity.report/": {
-    "target": "http://ww547.streamingcommunity.report",
-    "decision": "origine_estranea"
+    "target": "https://l2kimi.com/",
+    "decision": "sostituito"
   },
   "https://streamingcommunityz.charity/": {
     "target": "https://streamingcommunityz.services/",
@@ -344,7 +360,7 @@
     "decision": "verifica_browser"
   },
   "https://streamingcommunityz.gratis/": {
-    "target": "https://streamingcommunityz.technology/",
+    "target": "https://streamingcommunityz.rentals/",
     "decision": "http_generico"
   },
   "https://streamingcommunityz.irish/": {
@@ -356,8 +372,8 @@
     "decision": "http_generico"
   },
   "https://streamingcommunityz.llc/": {
-    "target": "https://streamingcommunityz.tours/",
-    "decision": "http_generico"
+    "target": "https://streamingcommunityz.gratis/",
+    "decision": "sostituito"
   },
   "https://streamingcommunityz.phd/": {
     "target": "https://streamingcommunityz.lighting/",
@@ -372,8 +388,12 @@
     "decision": "origine_estranea"
   },
   "https://streamingcommunityz.services/": {
-    "target": "https://streamingcommunityz.technology",
+    "target": "https://streamingcommunityz.rentals",
     "decision": "origine_estranea"
+  },
+  "https://streamingcommunityz.technology/": {
+    "target": "https://streamingcommunityz.rentals/",
+    "decision": "http_generico"
   },
   "https://streamingunity.fun/": {
     "target": "https://streamingunity.day/",
@@ -387,17 +407,21 @@
     "target": "https://www.tantifilm.store/",
     "decision": "http_generico"
   },
+  "https://tantifilm.store/film": {
+    "target": "https://www.tantifilm.store/",
+    "decision": "http_generico"
+  },
   "https://tom.altadefinizionex.bid/": {
     "target": "https://hd.altadefinizionex.bid",
     "decision": "origine_estranea"
   },
   "https://toonitalia.green/": {
-    "target": "http://ww547.toonitalia.green",
-    "decision": "origine_estranea"
+    "target": "https://onlineserietv.mom/",
+    "decision": "sostituito"
   },
   "https://toonitalia.xyz/": {
-    "target": "https://toonitalia.xyz/",
-    "decision": "verifica_browser"
+    "target": "https://onlineserietv.mom/",
+    "decision": "sostituito"
   },
   "https://twitch.tv/": {
     "target": "https://www.twitch.tv/",
@@ -414,6 +438,10 @@
   "https://vedi.altadefinizionex.loan/": {
     "target": "https://vedi.altadefinizionex.loan/",
     "decision": "verifica_browser"
+  },
+  "https://vero.altadefinizionex.loan/": {
+    "target": "https://play.altadefinizionex.date",
+    "decision": "origine_estranea"
   },
   "https://www.animealtadefinizione.it/": {
     "target": "https://www.animealtadefinizione.it/",
@@ -438,5 +466,9 @@
   "https://www.arte.tv/": {
     "target": "https://www.arte.tv/en/",
     "decision": "http_generico"
+  },
+  "https://www.tantifilm.be/": {
+    "target": "https://tantifilm.store/",
+    "decision": "sostituito"
   }
 }
