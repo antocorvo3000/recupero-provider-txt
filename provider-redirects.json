@@ -299,10 +299,6 @@
     "target": "https://il-geniodellostreaming.guru/",
     "decision": "sostituito"
   },
-  "https://ilcorsaronero.link/": {
-    "target": "https://ilcorsaronero.pw/",
-    "decision": "sostituito"
-  },
   "https://ilcorsaronero.pw/": {
     "target": "https://expireddomains.com",
     "decision": "origine_estranea"
