@@ -20,10 +20,10 @@
     "calciostreaming.me": "calcio_html",
     "casa-cinema.surf": "casacinema",
     "casacinema.media": "casacinema_kotlin",
-    "cb.cine-blog01.ink": "cineblog001",
     "cb01one.world": "cb01",
     "cb01uno.today": "cb01",
     "cb01uno.uno": "cb01",
+    "cine-blog01.pics": "cineblog001",
     "cinemacity.cc": "cinemacity",
     "cinestore.cinetecadibologna.it": "cinetecadibologna",
     "daddylive.dad": "daddylive",
@@ -41,9 +41,6 @@
     "geil.to": "vavoo",
     "guardaplay.autos": "guardaflix",
     "guardaserietv.sale": "guardaserie",
-    "guardaseriex.bid": "eurostreaming_actor",
-    "guardaseriex.fun": "guardaserie",
-    "guardoseries.autos": "guardoserie",
     "hd4me.net": "hd4me",
     "icv.stremio-italia.eu": "ilcorsaroviola",
     "il-geniodellostreaming.guru": "ilgeniodellostreaming",
@@ -56,8 +53,10 @@
     "mihon.app": "streamcenter",
     "nebula.tv": "nebula",
     "onlineserietv.mom": "toonitalia",
+    "play.altadefinizionex.date": "altadefinizioneclick",
     "pluto.tv": "plutotv",
     "raw.githubusercontent.com": "freetv",
+    "serietv.guardaseriex.online": "guardaserie",
     "simkl.com": "simkl",
     "streaming-community.day": "streamingcommunity",
     "streamingcommunityz.gratis": "streamingcommunity",
@@ -68,7 +67,6 @@
     "tantifilm.store": "tantifilm",
     "torrentio.strem.fun": "torrentio",
     "twitch.tv": "twitch",
-    "vero.altadefinizionex.loan": "altadefinizioneclick",
     "vixsrc.to": "vixsrc",
     "vsmov.com": "drama_embed_api",
     "watch.plex.tv": "plexwatch"
@@ -192,9 +190,6 @@
     "casacinema.media": [
       "casacinema_kotlin"
     ],
-    "cb.cine-blog01.ink": [
-      "cineblog001"
-    ],
     "cb01one.world": [
       "cb01"
     ],
@@ -203,6 +198,9 @@
     ],
     "cb01uno.uno": [
       "cb01"
+    ],
+    "cine-blog01.pics": [
+      "cineblog001"
     ],
     "cinemacity.cc": [
       "cinemacity"
@@ -257,16 +255,6 @@
     "guardaserietv.sale": [
       "guardaserie"
     ],
-    "guardaseriex.bid": [
-      "eurostreaming_actor",
-      "guardaseriecam"
-    ],
-    "guardaseriex.fun": [
-      "guardaserie"
-    ],
-    "guardoseries.autos": [
-      "guardoserie"
-    ],
     "hd4me.net": [
       "hd4me"
     ],
@@ -277,7 +265,8 @@
       "ilgeniodellostreaming"
     ],
     "ilcorsaronero.pw": [
-      "ilcorsaronero"
+      "ilcorsaronero",
+      "corsaronero_kotlin"
     ],
     "inv.nadeko.net": [
       "invidious"
@@ -303,12 +292,19 @@
     "onlineserietv.mom": [
       "toonitalia"
     ],
+    "play.altadefinizionex.date": [
+      "altadefinizioneclick"
+    ],
     "pluto.tv": [
       "plutotv"
     ],
     "raw.githubusercontent.com": [
       "freetv",
       "iptvorg"
+    ],
+    "serietv.guardaseriex.online": [
+      "guardaserie",
+      "eurostreaming_actor"
     ],
     "simkl.com": [
       "simkl"
@@ -339,9 +335,6 @@
     ],
     "twitch.tv": [
       "twitch"
-    ],
-    "vero.altadefinizionex.loan": [
-      "altadefinizioneclick"
     ],
     "vixsrc.to": [
       "vixsrc",

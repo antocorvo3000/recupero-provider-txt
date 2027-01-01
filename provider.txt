@@ -16,10 +16,10 @@ https://casa-cinema.fun
 https://casa-cinema.quest
 https://casa-cinema.surf
 https://casacinema.media
-https://cb.cine-blog01.ink
 https://cb01one.world
 https://cb01uno.today
 https://cb01uno.uno
+https://cine-blog01.pics
 https://cinemacity.cc
 https://dinostreaming.it
 https://dramadizilerim.org
@@ -34,13 +34,9 @@ https://geil.to
 https://guardaplay.autos
 https://guardaplay.beauty
 https://guardaserietv.sale
-https://guardaseriex.bid
-https://guardaseriex.fun
-https://guardoseries.autos
 https://hd4me.net
 https://icv.stremio-italia.eu/manifest.json
 https://il-geniodellostreaming.guru/film
-https://il-geniodellostreaming.host
 https://ilcorsaronero.pw
 https://inv.nadeko.net
 https://italia-film.lifestyle
@@ -49,6 +45,7 @@ https://l2kimi.com
 https://mihon.app
 https://nebula.tv
 https://onlineserietv.mom
+https://play.altadefinizionex.date
 https://pluto.tv/us/watch/live-tv
 https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8
 https://raw.githubusercontent.com/Tundrak/IPTV-Italia/main/iptvitaplus.m3u
@@ -65,7 +62,6 @@ https://streamingunity.fun
 https://tantifilm.store/film
 https://torrentio.strem.fun/manifest.json
 https://twitch.tv
-https://vero.altadefinizionex.loan
 https://vixsrc.to
 https://vsmov.com
 https://watch.plex.tv

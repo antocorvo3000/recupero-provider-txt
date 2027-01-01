@@ -96,8 +96,8 @@
     "decision": "verifica_browser"
   },
   "https://cb.cine-blog01.ink/": {
-    "target": "https://cb.cine-blog01.ink/",
-    "decision": "verifica_browser"
+    "target": "https://cine-blog01.pics/",
+    "decision": "sostituito"
   },
   "https://cb01.exchange/": {
     "target": "https://cb01one.world/",
@@ -142,6 +142,10 @@
   "https://cine-blog01.one/": {
     "target": "https://cine-blog01.ink/",
     "decision": "sostituito"
+  },
+  "https://cine-blog01.pics/": {
+    "target": "https://cine-blog01.pics/",
+    "decision": "verifica_browser"
   },
   "https://cinemacity.cc/": {
     "target": "https://cinemacity.cc/",
@@ -236,12 +240,12 @@
     "decision": "sostituito"
   },
   "https://guardaseriex.bid/": {
-    "target": "https://serietv.guardaseriex.online",
-    "decision": "origine_estranea"
+    "target": "https://serietv.guardaseriex.online/",
+    "decision": "sostituito"
   },
   "https://guardaseriex.fun/": {
-    "target": "https://guardaseriex.fun/",
-    "decision": "verifica_browser"
+    "target": "https://serietv.guardaseriex.online/",
+    "decision": "sostituito"
   },
   "https://guardaseriex.online/": {
     "target": "https://guardaseriex.online/",
@@ -276,8 +280,8 @@
     "decision": "verifica_browser"
   },
   "https://il-geniodellostreaming.host/": {
-    "target": "https://il-geniodellostreaming.host/",
-    "decision": "verifica_browser"
+    "target": "https://il-geniodellostreaming.guru/",
+    "decision": "sostituito"
   },
   "https://il-geniodellostreaming.one/": {
     "target": "https://il-geniodellostreaming.guru/",
@@ -326,6 +330,10 @@
   "https://piratestreaming.design/": {
     "target": "https://piratestreaming.design/",
     "decision": "dns"
+  },
+  "https://play.altadefinizionex.date/": {
+    "target": "https://ita.altadefinizionex.boats",
+    "decision": "origine_estranea"
   },
   "https://pluto.tv/us/watch/live-tv": {
     "target": "https://pluto.tv/us/watch/live-tv/",
@@ -440,8 +448,8 @@
     "decision": "verifica_browser"
   },
   "https://vero.altadefinizionex.loan/": {
-    "target": "https://play.altadefinizionex.date",
-    "decision": "origine_estranea"
+    "target": "https://play.altadefinizionex.date/",
+    "decision": "sostituito"
   },
   "https://www.animealtadefinizione.it/": {
     "target": "https://www.animealtadefinizione.it/",

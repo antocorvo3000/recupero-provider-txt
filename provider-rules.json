@@ -242,10 +242,6 @@
       "host": "casacinema.media"
     },
     {
-      "profile": "cineblog001",
-      "host": "cb.cine-blog01.ink"
-    },
-    {
       "profile": "cb01",
       "host": "cb01one.world"
     },
@@ -256,6 +252,10 @@
     {
       "profile": "cb01",
       "host": "cb01uno.uno"
+    },
+    {
+      "profile": "cineblog001",
+      "host": "cine-blog01.pics"
     },
     {
       "profile": "cinemacity",
@@ -326,18 +326,6 @@
       "host": "guardaserietv.sale"
     },
     {
-      "profile": "eurostreaming_actor",
-      "host": "guardaseriex.bid"
-    },
-    {
-      "profile": "guardaserie",
-      "host": "guardaseriex.fun"
-    },
-    {
-      "profile": "guardoserie",
-      "host": "guardoseries.autos"
-    },
-    {
       "profile": "hd4me",
       "host": "hd4me.net"
     },
@@ -386,8 +374,16 @@
       "host": "onlineserietv.mom"
     },
     {
+      "profile": "altadefinizioneclick",
+      "host": "play.altadefinizionex.date"
+    },
+    {
       "profile": "plutotv",
       "host": "pluto.tv"
+    },
+    {
+      "profile": "guardaserie",
+      "host": "serietv.guardaseriex.online"
     },
     {
       "profile": "simkl",
@@ -428,10 +424,6 @@
     {
       "profile": "twitch",
       "host": "twitch.tv"
-    },
-    {
-      "profile": "altadefinizioneclick",
-      "host": "vero.altadefinizionex.loan"
     },
     {
       "profile": "vixsrc",
