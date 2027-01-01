@@ -1,7 +1,6 @@
 http://cinestore.cinetecadibologna.it
 https://1337x.pro
 https://alta.altadefinizionex.boats
-https://altadefinizionestreaming.tv
 https://animesaturn.net
 https://animeunion.tv
 https://animeunity.cv
@@ -14,7 +13,6 @@ https://bt4gprx.com
 https://casa-cinema.fun
 https://casa-cinema.quest/film
 https://casa-cinema.surf/film
-https://casacinema.media
 https://cb01one.world
 https://cb01uno.today
 https://cb01uno.uno
@@ -30,19 +28,17 @@ https://film-pertutti.tattoo
 https://filmsenzalimit.online
 https://filmsenzalimit.uno
 https://geil.to
-https://guardaplay.autos
 https://guardaplay.beauty
 https://hd4me.net
 https://icv.stremio-italia.eu/manifest.json
 https://il-geniodellostreaming.guru/film
-https://ilcorsaronero.pw
+https://ilcorsaronero.link
 https://inv.nadeko.net
 https://italia-film.lifestyle
 https://kissasian.com.ci
 https://mihon.app
 https://nebula.tv
 https://onlineserietv.mom
-https://play.altadefinizionex.date
 https://pluto.tv/us/watch/live-tv
 https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8
 https://raw.githubusercontent.com/Tundrak/IPTV-Italia/main/iptvitaplus.m3u

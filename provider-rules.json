@@ -170,8 +170,8 @@
       "host": "action.direttecommunity.online"
     },
     {
-      "profile": "altadefinizione",
-      "host": "altadefinizionestreaming.tv"
+      "profile": "altadefinizioneclick",
+      "host": "alta.altadefinizionex.boats"
     },
     {
       "profile": "animesaturn",
@@ -236,10 +236,6 @@
     {
       "profile": "casacinema",
       "host": "casa-cinema.surf"
-    },
-    {
-      "profile": "casacinema_kotlin",
-      "host": "casacinema.media"
     },
     {
       "profile": "cb01",
@@ -323,7 +319,7 @@
     },
     {
       "profile": "guardaflix",
-      "host": "guardaplay.autos"
+      "host": "guardaplay.beauty"
     },
     {
       "profile": "hd4me",
@@ -339,7 +335,7 @@
     },
     {
       "profile": "ilcorsaronero",
-      "host": "ilcorsaronero.pw"
+      "host": "ilcorsaronero.link"
     },
     {
       "profile": "invidious",
@@ -368,10 +364,6 @@
     {
       "profile": "toonitalia",
       "host": "onlineserietv.mom"
-    },
-    {
-      "profile": "altadefinizioneclick",
-      "host": "play.altadefinizionex.date"
     },
     {
       "profile": "plutotv",
@@ -439,6 +431,13 @@
       "profile": "casacinema",
       "driver": {
         "cards": "a[href^=\"/gratis/\"]",
+        "mode": "html"
+      }
+    },
+    {
+      "profile": "cineblog001",
+      "driver": {
+        "cards": "a[href^=\"/cb01-streaming/\"]",
         "mode": "html"
       }
     },

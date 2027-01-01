@@ -2,7 +2,7 @@
   "providers": {
     "1337x.pro": "1337x",
     "action.direttecommunity.online": "calcio_html",
-    "altadefinizionestreaming.tv": "altadefinizione",
+    "alta.altadefinizionex.boats": "altadefinizioneclick",
     "animesaturn.cx": "animesaturn",
     "animesaturn.net": "animesaturn",
     "animesaturn.tv": "animesaturn",
@@ -19,7 +19,6 @@
     "calciostreaming.me": "calcio_html",
     "casa-cinema.quest": "casacinema",
     "casa-cinema.surf": "casacinema",
-    "casacinema.media": "casacinema_kotlin",
     "cb01one.world": "cb01",
     "cb01uno.today": "cb01",
     "cb01uno.uno": "cb01",
@@ -40,11 +39,11 @@
     "filmsenzalimit.uno": "filmsenzalimiti",
     "finale.direttecommunity.online": "calcio_html",
     "geil.to": "vavoo",
-    "guardaplay.autos": "guardaflix",
+    "guardaplay.beauty": "guardaflix",
     "hd4me.net": "hd4me",
     "icv.stremio-italia.eu": "ilcorsaroviola",
     "il-geniodellostreaming.guru": "ilgeniodellostreaming",
-    "ilcorsaronero.pw": "ilcorsaronero",
+    "ilcorsaronero.link": "ilcorsaronero",
     "inv.nadeko.net": "invidious",
     "italia-film.lifestyle": "italiafilm",
     "justwatch.com": "justwatch",
@@ -52,7 +51,6 @@
     "mihon.app": "streamcenter",
     "nebula.tv": "nebula",
     "onlineserietv.mom": "toonitalia",
-    "play.altadefinizionex.date": "altadefinizioneclick",
     "pluto.tv": "plutotv",
     "raw.githubusercontent.com": "freetv",
     "serietv.guardaseriex.online": "guardaseriexonline",
@@ -132,8 +130,8 @@
       "calciostreaming",
       "calcio_html"
     ],
-    "altadefinizionestreaming.tv": [
-      "altadefinizione"
+    "alta.altadefinizionex.boats": [
+      "altadefinizioneclick"
     ],
     "animesaturn.cx": [
       "animesaturn"
@@ -185,9 +183,6 @@
     ],
     "casa-cinema.surf": [
       "casacinema"
-    ],
-    "casacinema.media": [
-      "casacinema_kotlin"
     ],
     "cb01one.world": [
       "cb01"
@@ -250,9 +245,8 @@
     "geil.to": [
       "vavoo"
     ],
-    "guardaplay.autos": [
-      "guardaflix",
-      "guardaplay"
+    "guardaplay.beauty": [
+      "guardaflix"
     ],
     "hd4me.net": [
       "hd4me"
@@ -263,7 +257,7 @@
     "il-geniodellostreaming.guru": [
       "ilgeniodellostreaming"
     ],
-    "ilcorsaronero.pw": [
+    "ilcorsaronero.link": [
       "ilcorsaronero",
       "corsaronero_kotlin"
     ],
@@ -287,9 +281,6 @@
     ],
     "onlineserietv.mom": [
       "toonitalia"
-    ],
-    "play.altadefinizionex.date": [
-      "altadefinizioneclick"
     ],
     "pluto.tv": [
       "plutotv"

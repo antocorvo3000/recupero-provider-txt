@@ -241,7 +241,7 @@
   },
   "https://guardaplay.autos/": {
     "target": "https://guardaplay.beauty/",
-    "decision": "http_generico"
+    "decision": "sostituito"
   },
   "https://guardaserietv.autos/": {
     "target": "https://guardaseriex.fun/",
@@ -336,8 +336,8 @@
     "decision": "dns"
   },
   "https://play.altadefinizionex.date/": {
-    "target": "https://ita.altadefinizionex.boats",
-    "decision": "origine_estranea"
+    "target": "https://alta.altadefinizionex.boats/",
+    "decision": "sostituito"
   },
   "https://pluto.tv/us/watch/live-tv": {
     "target": "https://pluto.tv/us/watch/live-tv/",
