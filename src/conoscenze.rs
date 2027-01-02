@@ -5,9 +5,19 @@
 
 use crate::rules::{host_allowed, token_ok};
 use anyhow::{Result, bail, ensure};
-use url::Url;
+use regex::Regex;
 use serde::Deserialize;
-use std::{collections::BTreeMap, fs, path::Path};
+use std::{collections::BTreeMap, fs, path::Path, sync::LazyLock};
+use url::Url;
+
+/// Configurazione di un canale Telegram pubblico usato per mantenere aggiornato
+/// il dominio di un provider.
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Canale {
+    pub prefisso: String,
+    pub profilo: String,
+}
 
 #[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -38,6 +48,15 @@ pub struct Conoscenze {
     /// lista e le conoscenze di profilo/cammino valgono anche per loro.
     #[serde(default)]
     pub aggiunte: Vec<String>,
+    /// Canali Telegram pubblici (chiave = username del canale) da cui leggere
+    /// l'ultimo dominio annunciato per mantenere aggiornati lista e profili.
+    #[serde(default)]
+    pub canali: BTreeMap<String, Canale>,
+    /// Host di player (embed) che il motore non riconosce da solo ma che il
+    /// driver del profilo sa usare: viaggiano nel documento delle regole come
+    /// `video_aliases` e il motore li tratta come player dichiarati.
+    #[serde(default)]
+    pub player: BTreeMap<String, String>,
 }
 
 impl Conoscenze {
@@ -72,11 +91,36 @@ impl Conoscenze {
         }
         for relay in &self.relays {
             // Il documento delle regole non puo' contenere "://": i template
-            // viaggiano senza schema (il motore aggiunge "https://").
+            // viaggiano senza schema (il motore aggiunge "https://"). Un template
+            // puo' portare in coda, dopo " # ", le intestazioni da inviare al
+            // relè: `"host/{url_raw} # X-Return-Format: html"`.
+            let (template, headers) = match relay.split_once(" # ") {
+                Some((template, headers)) => (template, Some(headers)),
+                None => (relay.as_str(), None),
+            };
             ensure!(
-                !relay.contains("://") && relay.contains('.') && !relay.chars().any(char::is_whitespace),
+                !template.contains("://") && template.contains('.') && !template.chars().any(char::is_whitespace),
                 "Relè non valido: {relay}"
             );
+            if let Some(headers) = headers {
+                ensure!(!headers.trim().is_empty(), "Relè senza intestazioni: {relay}");
+                for pair in headers.split(';') {
+                    let Some((key, value)) = pair.split_once(':') else {
+                        bail!("Intestazione del relè senza due punti: {pair}");
+                    };
+                    let key = key.trim();
+                    let value = value.trim();
+                    ensure!(
+                        !key.is_empty()
+                            && key
+                                .chars()
+                                .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
+                            && !value.is_empty()
+                            && !value.chars().any(|c| c == '\n' || c == '\r'),
+                        "Intestazione del relè non valida: {pair}"
+                    );
+                }
+            }
         }
         for (host, path) in &self.cammini {
             ensure!(host_allowed(host), "Host non valido: {host}");
@@ -97,6 +141,32 @@ impl Conoscenze {
                 matches!(url.scheme(), "http" | "https") && url.host_str().is_some(),
                 "Indirizzo aggiunto senza schema HTTP o senza host: {value}"
             );
+        }
+        static CANALE_KEY: LazyLock<Regex> =
+            LazyLock::new(|| Regex::new(r"^[A-Za-z0-9_]{1,64}$").unwrap());
+        static CANALE_PREFISSO: LazyLock<Regex> =
+            LazyLock::new(|| Regex::new(r"^[a-z0-9-]{1,64}$").unwrap());
+        static CANALE_PROFILO: LazyLock<Regex> =
+            LazyLock::new(|| Regex::new(r"^[a-z0-9_]{1,64}$").unwrap());
+        for (chiave, cfg) in &self.canali {
+            ensure!(
+                CANALE_KEY.is_match(chiave),
+                "Nome canale Telegram non valido: {chiave}"
+            );
+            ensure!(
+                CANALE_PREFISSO.is_match(&cfg.prefisso),
+                "Prefisso canale non valido: {}",
+                cfg.prefisso
+            );
+            ensure!(
+                CANALE_PROFILO.is_match(&cfg.profilo),
+                "Profilo canale non valido: {}",
+                cfg.profilo
+            );
+        }
+        for (host, player) in &self.player {
+            ensure!(host_allowed(host), "Host del player non valido: {host}");
+            ensure!(token_ok(player), "Profilo del player non valido: {player}");
         }
         Ok(())
     }
@@ -121,6 +191,11 @@ impl Conoscenze {
             .iter()
             .map(|host| host.trim_start_matches("www.").to_owned())
             .collect()
+    }
+
+    /// Player dichiarati a mano (host → profilo del player), normalizzati.
+    pub fn player(&self) -> BTreeMap<String, String> {
+        Self::normalized(&self.player)
     }
 }
 
@@ -229,5 +304,95 @@ mod tests {
     fn legge_il_file_assente_senza_errore() {
         let missing = Path::new("conoscenze-assente.json");
         assert!(Conoscenze::read(missing).unwrap().is_none());
+    }
+
+    #[test]
+    fn accetta_canali_telegram_validi_e_rifiuta_campi_non_validi() {
+        let ok: Conoscenze = serde_json::from_str(
+            r#"{"schema":1,"canali":{"Streaming_community_sito":{"prefisso":"streamingcommunityz","profilo":"streamingcommunity"}}}"#,
+        )
+        .unwrap();
+        ok.validate().unwrap();
+        assert_eq!(ok.canali["Streaming_community_sito"].prefisso, "streamingcommunityz");
+        assert_eq!(ok.canali["Streaming_community_sito"].profilo, "streamingcommunity");
+
+        let bad_prefisso: Conoscenze = serde_json::from_str(
+            r#"{"schema":1,"canali":{"Streaming_community_sito":{"prefisso":"streaming_community","profilo":"streamingcommunity"}}}"#,
+        )
+        .unwrap();
+        assert!(bad_prefisso.validate().is_err());
+
+        let bad_profilo: Conoscenze = serde_json::from_str(
+            r#"{"schema":1,"canali":{"Streaming_community_sito":{"prefisso":"streamingcommunityz","profilo":"streaming-community"}}}"#,
+        )
+        .unwrap();
+        assert!(bad_profilo.validate().is_err());
+
+        let bad_key: Conoscenze = serde_json::from_str(
+            r#"{"schema":1,"canali":{"Streaming.community":{"prefisso":"streamingcommunityz","profilo":"streamingcommunity"}}}"#,
+        )
+        .unwrap();
+        assert!(bad_key.validate().is_err());
+    }
+
+    #[test]
+    fn accetta_i_player_dichiarati_e_rifiuta_host_o_profili_non_validi() {
+        let ok: Conoscenze = serde_json::from_str(
+            r#"{"schema":1,"player":{"vixcloud.co":"vixcloud"}}"#,
+        )
+        .unwrap();
+        ok.validate().unwrap();
+        assert_eq!(ok.player()["vixcloud.co"], "vixcloud");
+
+        let bad_host: Conoscenze =
+            serde_json::from_str(r#"{"schema":1,"player":{"https://a.example":"vixcloud"}}"#)
+                .unwrap();
+        assert!(bad_host.validate().is_err());
+
+        let bad_player: Conoscenze =
+            serde_json::from_str(r#"{"schema":1,"player":{"a.example":"Player!"}}"#).unwrap();
+        assert!(bad_player.validate().is_err());
+
+        // Senza il campo la struct resta minima come prima.
+        let minimo: Conoscenze = serde_json::from_str(r#"{"schema":1}"#).unwrap();
+        assert!(minimo.player().is_empty());
+    }
+
+    #[test]
+    fn accetta_i_rele_con_intestazioni_e_rifiuta_quelli_sbagliati() {
+        // Un relè semplice (senza intestazioni) resta valido come prima.
+        let semplice: Conoscenze =
+            serde_json::from_str(r#"{"schema":1,"relays":["api.allorigins.win/raw?url={url}"]}"#)
+                .unwrap();
+        semplice.validate().unwrap();
+        // Un relè con il blocco intestazioni dopo " # " è valido.
+        let con_teste: Conoscenze = serde_json::from_str(
+            r#"{"schema":1,"relays":["r.jina.ai/{url_raw} # X-Return-Format: html"]}"#,
+        )
+        .unwrap();
+        con_teste.validate().unwrap();
+        // Più intestazioni separate da ";".
+        let multiple: Conoscenze = serde_json::from_str(
+            r#"{"schema":1,"relays":["r.jina.ai/{url_raw} # X-Return-Format: html; X-Other: 1"]}"#,
+        )
+        .unwrap();
+        multiple.validate().unwrap();
+        // Senza due punti, con valore vuoto o con uno schema nel template sono
+        // rifiutati.
+        let senza_due_punti: Conoscenze =
+            serde_json::from_str(r#"{"schema":1,"relays":["r.jina.ai/{url_raw} # X-Format"]}"#)
+                .unwrap();
+        assert!(senza_due_punti.validate().is_err());
+        let valore_vuoto: Conoscenze =
+            serde_json::from_str(r#"{"schema":1,"relays":["r.jina.ai/{url_raw} # X-Format: "]}"#)
+                .unwrap();
+        assert!(valore_vuoto.validate().is_err());
+        let con_scheme: Conoscenze =
+            serde_json::from_str(r#"{"schema":1,"relays":["https://r.jina.ai/{url_raw}"]}"#)
+                .unwrap();
+        assert!(con_scheme.validate().is_err());
+        // Senza il campo la struct resta minima come prima.
+        let minimo: Conoscenze = serde_json::from_str(r#"{"schema":1}"#).unwrap();
+        assert!(minimo.relays.is_empty());
     }
 }

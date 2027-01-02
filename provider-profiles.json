@@ -63,10 +63,7 @@
     "serietv.guardaseriex.online": "guardaseriexonline",
     "simkl.com": "simkl",
     "streaming-community.day": "streamingcommunity",
-    "streamingcommunityz.gratis": "streamingcommunity",
     "streamingcommunityz.rentals": "streamingcommunity",
-    "streamingcommunityz.services": "streamingcommunity",
-    "streamingcommunityz.technology": "streamingcommunity",
     "streamingunity.fun": "streamingcommunity",
     "stremverse1.alwaysdata.net": "stremverse",
     "tantifilm.store": "tantifilm",
@@ -115,6 +112,8 @@
     "vidhidepro": "streamhg",
     "vidhidevip": "streamhg",
     "vidmoly.net": "vidmoly",
+    "vixcloud.cc": "vixcloud",
+    "vixcloud.co": "vixcloud",
     "vixsrc.to": "vixsrc",
     "voe.sx": "voe",
     "wolfstream.tv": "wolfstream"
@@ -330,16 +329,7 @@
     "streaming-community.day": [
       "streamingcommunity"
     ],
-    "streamingcommunityz.gratis": [
-      "streamingcommunity"
-    ],
     "streamingcommunityz.rentals": [
-      "streamingcommunity"
-    ],
-    "streamingcommunityz.services": [
-      "streamingcommunity"
-    ],
-    "streamingcommunityz.technology": [
       "streamingcommunity"
     ],
     "streamingunity.fun": [

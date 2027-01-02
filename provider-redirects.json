@@ -328,8 +328,8 @@
     "decision": "http_generico"
   },
   "https://www.animesaturn.cx/": {
-    "target": "https://www.animesaturn.cx/",
-    "decision": "http_403"
+    "target": "https://www.animesaturn.net/",
+    "decision": "http_generico"
   },
   "https://www.animesaturn.tv/": {
     "target": "https://animesaturn.net/",

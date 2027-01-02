@@ -411,19 +411,7 @@
     },
     {
       "profile": "streamingcommunity",
-      "host": "streamingcommunityz.gratis"
-    },
-    {
-      "profile": "streamingcommunity",
       "host": "streamingcommunityz.rentals"
-    },
-    {
-      "profile": "streamingcommunity",
-      "host": "streamingcommunityz.services"
-    },
-    {
-      "profile": "streamingcommunity",
-      "host": "streamingcommunityz.technology"
     },
     {
       "profile": "streamingcommunity",
@@ -610,6 +598,6 @@
   ],
   "relays": [
     "api.allorigins.win/raw?url={url}",
-    "r.jina.ai/{url_raw}"
+    "r.jina.ai/{url_raw} # X-Return-Format: html"
   ]
 }

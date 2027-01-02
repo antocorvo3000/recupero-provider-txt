@@ -3,6 +3,7 @@ mod conoscenze;
 mod page;
 mod rules;
 mod sources;
+mod telegram;
 
 use anyhow::{Context, Result, ensure};
 use reqwest::blocking::Client;
@@ -171,8 +172,9 @@ fn main() -> Result<()> {
     // Conoscenze curate: nomi di profilo verificati, sostituzioni di dominio e
     // esclusioni. Correggono le fonti senza dipendere da esse e registrano le
     // sostituzioni come redirect verificati per il motore.
-    if let Some(conoscenze) = conoscenze::Conoscenze::read(Path::new("conoscenze.json"))? {
-        urls = apply_conoscenze(urls, &mut profiles, &mut logos, &mut redirects, &conoscenze);
+    let conoscenze = conoscenze::Conoscenze::read(Path::new("conoscenze.json"))?;
+    if let Some(conoscenze) = &conoscenze {
+        urls = apply_conoscenze(urls, &mut profiles, &mut logos, &mut redirects, conoscenze);
         // Indirizzi curati che nessuna fonte dichiara: entrano nella lista come
         // qualsiasi altro URL e passano dagli stessi cammini dichiarati a mano.
         urls.extend(conoscenze.aggiunte.iter().cloned());
@@ -197,10 +199,22 @@ fn main() -> Result<()> {
             })
             .collect();
     }
-    let (urls, mut redirects) = catalogue::refresh(urls, &mut profiles, redirects);
+    let (mut urls, mut redirects) = catalogue::refresh(urls, &mut profiles, redirects);
     redirects.retain(|source, row| {
         !excluded_address(source) && !excluded_address(&row.target)
     });
+    if let Some(conoscenze) = &conoscenze {
+        for (canale, cfg) in &conoscenze.canali {
+            match telegram::dominio(canale, &cfg.prefisso) {
+                Ok(host) => {
+                    urls = apply_canale(urls, &mut profiles, &cfg.prefisso, &cfg.profilo, &host);
+                }
+                Err(error) => {
+                    eprintln!("canale {canale}  {error:#}");
+                }
+            }
+        }
+    }
     let (vod, live) = catalogue::split_live(urls.clone(), &profiles);
     let list = render(&vod)?;
     let data = serde_json::to_string_pretty(&snapshot)? + "\n";
@@ -371,6 +385,12 @@ fn apply_conoscenze(
         }
     }
     profiles.relays = conoscenze.relays.clone();
+    // Player dichiarati a mano: host di embed che il motore non riconosce da
+    // solo ma che il profilo del driver sa usare. Arrivano nel motore come
+    // video_aliases nel sidecar dei profili.
+    for (host, resolver) in conoscenze.player() {
+        profiles.video.insert(host, resolver);
+    }
     profiles.providers.retain(|host, _| !esclusi.contains(host));
     profiles.candidates.retain(|host, _| !esclusi.contains(host));
     logos.retain(|host, _| !esclusi.contains(host));
@@ -382,6 +402,37 @@ fn apply_conoscenze(
                 decision: "sostituito".to_owned(),
             },
         );
+    }
+    filtrate
+}
+
+/// Sostituisce nella lista finale tutti gli URL il cui host inizia con `prefisso`
+/// con una sola copia di `https://{nuovo_host}/` e registra `profilo` nelle mappe.
+fn apply_canale(
+    urls: Addresses,
+    profiles: &mut sources::Profiles,
+    prefisso: &str,
+    profilo: &str,
+    nuovo_host: &str,
+) -> Addresses {
+    let mut filtrate = Addresses::new();
+    for value in urls {
+        let corrisponde = Url::parse(&value)
+            .ok()
+            .and_then(|url| url.domain().map(|host| host.trim_start_matches("www.").to_owned()))
+            .is_some_and(|host| host.starts_with(prefisso));
+        if !corrisponde {
+            filtrate.insert(value);
+        }
+    }
+    let host_finale = nuovo_host.trim_start_matches("www.").to_owned();
+    filtrate.insert(format!("https://{host_finale}/"));
+    profiles
+        .providers
+        .insert(host_finale.clone(), profilo.to_owned());
+    let alternatives = profiles.candidates.entry(host_finale).or_default();
+    if !alternatives.iter().any(|known| known == profilo) {
+        alternatives.push(profilo.to_owned());
     }
     filtrate
 }
@@ -701,6 +752,40 @@ mod tests {
         assert_eq!(
             render(&urls).unwrap(),
             "https://altro.info\r\nhttps://esempio.info/film"
+        );
+    }
+
+    #[test]
+    fn apply_canale_sostituisce_gli_host_del_prefisso_e_aggiorna_i_profili() {
+        let urls = Addresses::from([
+            "https://streamingcommunityz.gratis/".into(),
+            "https://streamingcommunityz.rentals/".into(),
+            "https://streamingcommunityz.services/".into(),
+            "https://streamingcommunityz.technology/".into(),
+            "https://streaming-community.day/".into(),
+        ]);
+        let mut profiles = sources::Profiles::default();
+        let updated = apply_canale(
+            urls,
+            &mut profiles,
+            "streamingcommunityz",
+            "streamingcommunity",
+            "streamingcommunityz.rentals",
+        );
+        assert_eq!(
+            updated,
+            Addresses::from([
+                "https://streaming-community.day/".into(),
+                "https://streamingcommunityz.rentals/".into(),
+            ])
+        );
+        assert_eq!(
+            profiles.providers["streamingcommunityz.rentals"],
+            "streamingcommunity"
+        );
+        assert_eq!(
+            profiles.candidates["streamingcommunityz.rentals"],
+            vec!["streamingcommunity"]
         );
     }
 }
