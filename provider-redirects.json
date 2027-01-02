@@ -164,8 +164,8 @@
     "decision": "http_generico"
   },
   "https://gratis.altadefinizionex.garden/": {
-    "target": "https://gratis.altadefinizionex.garden/",
-    "decision": "verifica_browser"
+    "target": "https://italia.altadefinizionex.garden",
+    "decision": "origine_estranea"
   },
   "https://guardaplay.autos/": {
     "target": "https://guardaplay.beauty/",
