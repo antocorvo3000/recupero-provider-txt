@@ -31,9 +31,13 @@
     "target": "https://www.animesaturn.net/",
     "decision": "http_generico"
   },
-  "https://animeunity.cx/": {
+  "https://animeunity.cv/": {
     "target": "https://animeunity.cv/",
-    "decision": "http_generico"
+    "decision": "http_403"
+  },
+  "https://animeunity.cx/": {
+    "target": "https://animeunity.cx/",
+    "decision": "http_403"
   },
   "https://animeworld.ac/": {
     "target": "https://www.animeworld.ac/",
@@ -63,6 +67,10 @@
     "target": "https://casa-cinema.fun/",
     "decision": "verifica_browser"
   },
+  "https://casa-cinema.quest/film": {
+    "target": "https://casa-cinema.quest/film",
+    "decision": "verifica_browser"
+  },
   "https://casa-cinema.surf/film": {
     "target": "https://casa-cinema.yachts/film",
     "decision": "verifica_browser"
@@ -78,6 +86,10 @@
   "https://cb01official.uno/": {
     "target": "https://cb01one.world/",
     "decision": "sostituito"
+  },
+  "https://cb01one.space/": {
+    "target": "https://cb01one.space/",
+    "decision": "verifica_browser"
   },
   "https://cb01one.world/": {
     "target": "https://cb01one.world/",
@@ -123,6 +135,10 @@
     "target": "https://evrstrmng.homes",
     "decision": "origine_estranea"
   },
+  "https://evrstrmng.sbs/": {
+    "target": "https://evrstrmng.site/",
+    "decision": "http_generico"
+  },
   "https://film-pertutti.info/film": {
     "target": "https://film-pertutti.info/film",
     "decision": "verifica_browser"
@@ -150,6 +166,10 @@
   "https://finale.direttecommunity.online/": {
     "target": "https://palo.direttecommunity.online/",
     "decision": "http_generico"
+  },
+  "https://gratis.altadefinizionex.garden/": {
+    "target": "https://gratis.altadefinizionex.garden/",
+    "decision": "verifica_browser"
   },
   "https://guardaplay.autos/": {
     "target": "https://guardaplay.beauty/",
@@ -211,6 +231,10 @@
     "target": "https://meufutebol.oneplayhd.com/",
     "decision": "verifica_browser"
   },
+  "https://mkvdrama.net/": {
+    "target": "https://mkvdrama.net/",
+    "decision": "verifica_browser"
+  },
   "https://onlineserietv.com/": {
     "target": "https://onlineserietv.mom/",
     "decision": "sostituito"
@@ -228,7 +252,7 @@
     "decision": "sostituito"
   },
   "https://pluto.tv/us/watch/live-tv": {
-    "target": "https://pluto.tv/it/watch/live-tv/",
+    "target": "https://pluto.tv/us/watch/live-tv/",
     "decision": "http_generico"
   },
   "https://serietv.guardaseriex.online/": {
@@ -306,6 +330,10 @@
   "https://vero.altadefinizionex.loan/": {
     "target": "https://play.altadefinizionex.date/",
     "decision": "sostituito"
+  },
+  "https://vixsrc.to/": {
+    "target": "https://vixsrc.to/",
+    "decision": "verifica_browser"
   },
   "https://watchio-addon.pages.dev/": {
     "target": "https://watchio-addon.pages.dev/configure/",
