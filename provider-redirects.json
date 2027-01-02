@@ -240,7 +240,7 @@
     "decision": "sostituito"
   },
   "https://pluto.tv/us/watch/live-tv": {
-    "target": "https://pluto.tv/us/watch/live-tv/",
+    "target": "https://pluto.tv/it/watch/live-tv/",
     "decision": "http_generico"
   },
   "https://serietv.guardaseriex.online/": {
@@ -315,13 +315,17 @@
     "target": "https://play.altadefinizionex.date/",
     "decision": "sostituito"
   },
+  "https://vsmov.com/": {
+    "target": "https://vsmov.me/",
+    "decision": "http_generico"
+  },
   "https://watchio-addon.pages.dev/": {
     "target": "https://watchio-addon.pages.dev/configure/",
     "decision": "http_generico"
   },
   "https://www.animesaturn.cx/": {
-    "target": "https://www.animesaturn.cx/",
-    "decision": "http_403"
+    "target": "https://www.animesaturn.net/",
+    "decision": "http_generico"
   },
   "https://www.animesaturn.tv/": {
     "target": "https://animesaturn.net/",

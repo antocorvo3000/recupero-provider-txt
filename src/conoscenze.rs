@@ -4,7 +4,8 @@
 //! un dominio morto viene sostituito dal suo successore verificato.
 
 use crate::rules::{host_allowed, token_ok};
-use anyhow::{Result, ensure};
+use anyhow::{Result, bail, ensure};
+use url::Url;
 use serde::Deserialize;
 use std::{collections::BTreeMap, fs, path::Path};
 
@@ -32,6 +33,11 @@ pub struct Conoscenze {
     /// risponde con un 403.
     #[serde(default)]
     pub relays: Vec<String>,
+    /// Indirizzi curati che nessuna fonte dichiara (driver dedicati nel motore,
+    /// per esempio i siti di drama asiatici): il generatore li aggiunge alla
+    /// lista e le conoscenze di profilo/cammino valgono anche per loro.
+    #[serde(default)]
+    pub aggiunte: Vec<String>,
 }
 
 impl Conoscenze {
@@ -77,6 +83,19 @@ impl Conoscenze {
             ensure!(
                 path.starts_with('/') && !path.starts_with("//") && !path.contains('\\'),
                 "Percorso del catalogo non valido: {path}"
+            );
+        }
+        for value in &self.aggiunte {
+            ensure!(
+                !value.chars().any(char::is_whitespace),
+                "Indirizzo aggiunto con spazi: {value}"
+            );
+            let Ok(url) = Url::parse(value) else {
+                bail!("Indirizzo aggiunto non valido: {value}");
+            };
+            ensure!(
+                matches!(url.scheme(), "http" | "https") && url.host_str().is_some(),
+                "Indirizzo aggiunto senza schema HTTP o senza host: {value}"
             );
         }
         Ok(())
@@ -181,6 +200,29 @@ mod tests {
         assert_eq!(value.providers()["a.example.org"], "cb01");
         assert_eq!(value.sostituzioni()["morto.example"], "vivo.example");
         assert_eq!(value.esclusi(), vec!["parcheggiato.example"]);
+    }
+
+    #[test]
+    fn accetta_le_indirizzi_aggiunti_e_rifiuta_quegli_sbagliati() {
+        let value: Conoscenze = serde_json::from_str(
+            r#"{"schema":1,"aggiunte":["https://kissneo.co","https://myasiantv.com.bz"]}"#,
+        )
+        .unwrap();
+        value.validate().unwrap();
+        assert_eq!(value.aggiunte.len(), 2);
+        // Senza schema, con spazi o con uno schema non HTTP vengono rifiutati.
+        let nudo: Conoscenze =
+            serde_json::from_str(r#"{"schema":1,"aggiunte":["kissneo.co"]}"#).unwrap();
+        assert!(nudo.validate().is_err());
+        let spazi: Conoscenze =
+            serde_json::from_str(r#"{"schema":1,"aggiunte":["https://a.example b"]}"#).unwrap();
+        assert!(spazi.validate().is_err());
+        let ftp: Conoscenze =
+            serde_json::from_str(r#"{"schema":1,"aggiunte":["ftp://a.example"]}"#).unwrap();
+        assert!(ftp.validate().is_err());
+        // Senza il campo la struct resta minima come prima.
+        let minimo: Conoscenze = serde_json::from_str(r#"{"schema":1}"#).unwrap();
+        assert!(minimo.aggiunte.is_empty());
     }
 
     #[test]

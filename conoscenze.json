@@ -50,6 +50,8 @@
     "2e89550f1b1c-dubbedanimefeed.baby-beamup.club": "dubbedanimefeed",
     "kisskh.co": "kisskh",
     "kisskh.id": "kisskh",
+    "kissneo.co": "kissneo",
+    "myasiantv.com.bz": "myasiantv",
     "kisskh.la": "kisskh",
     "kisskh.me": "kisskh",
     "mkvdrama.net": "mkvdrama",
@@ -254,5 +256,9 @@
   "relays": [
     "api.allorigins.win/raw?url={url}",
     "r.jina.ai/{url_raw}"
+  ],
+  "aggiunte": [
+    "https://kissneo.co",
+    "https://myasiantv.com.bz"
   ]
 }

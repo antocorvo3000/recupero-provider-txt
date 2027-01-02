@@ -51,9 +51,11 @@
     "justwatch.com": "justwatch",
     "kissasian.com.ci": "drama_public_player",
     "kisskh.co": "kisskh",
+    "kissneo.co": "kissneo",
     "meufutebol.oneplayhd.com": "meufutebol",
     "mihon.app": "streamcenter",
     "mkvdrama.net": "mkvdrama",
+    "myasiantv.com.bz": "myasiantv",
     "nebula.tv": "nebula",
     "onlineserietv.mom": "toonitalia",
     "pluto.tv": "plutotv",
@@ -291,6 +293,9 @@
     "kisskh.co": [
       "kisskh"
     ],
+    "kissneo.co": [
+      "kissneo"
+    ],
     "meufutebol.oneplayhd.com": [
       "meufutebol"
     ],
@@ -299,6 +304,9 @@
     ],
     "mkvdrama.net": [
       "mkvdrama"
+    ],
+    "myasiantv.com.bz": [
+      "myasiantv"
     ],
     "nebula.tv": [
       "nebula"

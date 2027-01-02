@@ -173,6 +173,9 @@ fn main() -> Result<()> {
     // sostituzioni come redirect verificati per il motore.
     if let Some(conoscenze) = conoscenze::Conoscenze::read(Path::new("conoscenze.json"))? {
         urls = apply_conoscenze(urls, &mut profiles, &mut logos, &mut redirects, &conoscenze);
+        // Indirizzi curati che nessuna fonte dichiara: entrano nella lista come
+        // qualsiasi altro URL e passano dagli stessi cammini dichiarati a mano.
+        urls.extend(conoscenze.aggiunte.iter().cloned());
         // Cammini dichiarati a mano: la home di alcuni siti è solo un guscio che
         // il browser riempie a valle; l'indirizzo del provider nel feed passa al
         // percorso del catalogo, dove il catalogo è renderizzato dal server.
