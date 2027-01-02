@@ -63,7 +63,8 @@
     "tvvoo.stremio-italia.eu": "tvvoo",
     "tugaflix.vercel.app": "tugaflix",
     "www.figarocorso.info": "figarocorso",
-    "meufutebol.oneplayhd.com": "meufutebol"
+    "meufutebol.oneplayhd.com": "meufutebol",
+    "vidrock.net": "vidrock"
   },
   "sostituzioni": {
     "1337x.to": "1337x.pro",
@@ -117,6 +118,7 @@
     "anime-doppiati-ita.example.org": "2e89550f1b1c-dubbedanimefeed.baby-beamup.club",
     "kisskh.example.org": "kisskh.co",
     "mkvdrama.example.org": "mkvdrama.net",
+    "vidrock.example.org": "vidrock.net",
     "stremverse.example.org": "stremverse1.alwaysdata.net",
     "watchio.example.org": "watchio-addon.pages.dev",
     "watchly.example.org": "watchly.pi.at.eu.org",
@@ -182,6 +184,9 @@
       "items": "/results",
       "title": "/title",
       "path": "/{/slug}"
+    },
+    "vidrock": {
+      "mode": "vidrock"
     },
     "stremverse": {
       "mode": "stremio"

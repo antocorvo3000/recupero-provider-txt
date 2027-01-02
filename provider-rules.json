@@ -450,6 +450,10 @@
       "host": "twitch.tv"
     },
     {
+      "profile": "vidrock",
+      "host": "vidrock.net"
+    },
+    {
       "profile": "vixsrc",
       "host": "vixsrc.to"
     },
@@ -595,6 +599,12 @@
       "profile": "tvvoo",
       "driver": {
         "mode": "stremio"
+      }
+    },
+    {
+      "profile": "vidrock",
+      "driver": {
+        "mode": "vidrock"
       }
     },
     {

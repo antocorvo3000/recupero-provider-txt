@@ -60,6 +60,7 @@ https://torrentio.strem.fun/providers=ilcorsaronero,1337x,apibay|language=italia
 https://tugaflix.vercel.app
 https://tvvoo.stremio-italia.eu/cfg-uk-pt/manifest.json
 https://twitch.tv
+https://vidrock.net
 https://vixsrc.to
 https://vsmov.com
 https://watch.plex.tv
