@@ -306,10 +306,6 @@
       "host": "evrstrmng.sbs"
     },
     {
-      "profile": "figarocorso",
-      "host": "figarocorso.info"
-    },
-    {
       "profile": "filmpertutti",
       "host": "film-pertutti.info"
     },
@@ -468,10 +464,6 @@
     {
       "profile": "watchio",
       "host": "watchio-addon.pages.dev"
-    },
-    {
-      "profile": "watchly",
-      "host": "watchly.pi.at.eu.org"
     }
   ],
   "drivers": [
@@ -520,12 +512,6 @@
       "driver": {
         "cards": ".post-thumb a[title]",
         "mode": "html"
-      }
-    },
-    {
-      "profile": "figarocorso",
-      "driver": {
-        "mode": "stremio"
       }
     },
     {
@@ -609,12 +595,6 @@
     },
     {
       "profile": "watchio",
-      "driver": {
-        "mode": "stremio"
-      }
-    },
-    {
-      "profile": "watchly",
       "driver": {
         "mode": "stremio"
       }

@@ -65,7 +65,6 @@ https://vixsrc.to
 https://vsmov.com
 https://watch.plex.tv
 https://watchio-addon.pages.dev
-https://watchly.pi.at.eu.org
 https://www.animesaturn.cx
 https://www.animesaturn.net
 https://www.animeworld.ac
@@ -73,5 +72,4 @@ https://www.animeworld.so
 https://www.arte.tv
 https://www.discoveryplus.com
 https://www.dubbindo.site
-https://www.figarocorso.info/stremio/manifest.json
 https://www.justwatch.com

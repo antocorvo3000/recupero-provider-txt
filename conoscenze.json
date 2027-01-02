@@ -58,11 +58,9 @@
     "mkvdrama.com": "mkvdrama",
     "stremverse1.alwaysdata.net": "stremverse",
     "watchio-addon.pages.dev": "watchio",
-    "watchly.pi.at.eu.org": "watchly",
     "cotonetnet-cotonet.hf.space": "cotonet",
     "tvvoo.stremio-italia.eu": "tvvoo",
     "tugaflix.vercel.app": "tugaflix",
-    "www.figarocorso.info": "figarocorso",
     "meufutebol.oneplayhd.com": "meufutebol",
     "vidrock.net": "vidrock"
   },
@@ -194,9 +192,6 @@
     "watchio": {
       "mode": "stremio"
     },
-    "watchly": {
-      "mode": "stremio"
-    },
     "cotonet": {
       "mode": "stremio"
     },
@@ -204,9 +199,6 @@
       "mode": "stremio"
     },
     "tugaflix": {
-      "mode": "stremio"
-    },
-    "figarocorso": {
       "mode": "stremio"
     },
     "meufutebol": {
@@ -221,7 +213,6 @@
     "tantifilm.store": "/film",
     "casa-cinema.quest": "/film",
     "casa-cinema.surf": "/film",
-    "www.figarocorso.info": "/stremio/manifest.json",
     "tvvoo.stremio-italia.eu": "/cfg-uk-pt/manifest.json"
   },
   "esclusi": [
@@ -255,7 +246,10 @@
     "streamingcommunityz.rodeo",
     "streamingita.homes",
     "v.vidxgo.co",
-    "ww38.animeunity.so"
+    "ww38.animeunity.so",
+    "watchly.pi.at.eu.org",
+    "www.figarocorso.info",
+    "figarocorso.info"
   ],
   "relays": [
     "api.allorigins.win/raw?url={url}",

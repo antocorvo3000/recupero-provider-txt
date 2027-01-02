@@ -335,20 +335,24 @@ fn apply_conoscenze(
             .and_then(|url| url.domain().map(str::to_owned))
             .map(|host| host.trim_start_matches("www.").to_owned())
     };
-    for target in sostituzioni.values() {
+    for grezzo in sostituzioni.values() {
+        // Le chiavi delle sostituzioni e gli esclusi sono normalizzati senza
+        // `www.`, i valori no: il target si normalizza prima dei confronti,
+        // altrimenti un successore escluso con "www." rientrava in lista.
+        let target = grezzo.trim_start_matches("www.");
         // Un target che ha a sua volta un successore non e' finale: nella
         // lista entra solo il successore ultimo della catena.
-        if sostituzioni.contains_key(target.as_str()) {
+        if sostituzioni.contains_key(target) {
             continue;
         }
-        if esclusi.contains(target)
+        if esclusi.iter().any(|host| host == target)
             || filtrate
                 .iter()
-                .any(|value| host_of(value).is_some_and(|host| &host == target))
+                .any(|value| host_of(value).is_some_and(|host| host == target))
         {
             continue;
         }
-        filtrate.insert(format!("https://{target}/"));
+        filtrate.insert(format!("https://{grezzo}/"));
     }
     // Adattatori dichiarati a mano: collegano un profilo già noto al driver del
     // motore (permettono, ad esempio, di usare il catalogo JSON di un sito
@@ -585,6 +589,26 @@ mod tests {
         assert_eq!(row.target, "https://erede.example/vecchia-pagina");
         assert_eq!(redirects["https://cambio.example/"].target, "https://vivo.example/");
         assert_eq!(redirects["https://parcheggiato.example/"].target, "https://altrove.example/");
+    }
+
+    #[test]
+    fn apply_conoscenze_non_reinserisce_un_successore_escluso_con_www() {
+        // Il valore di una sostituzione puo' portare "www." mentre gli esclusi
+        // sono normalizzati: il successore escluso non deve rientrare in lista
+        // nemmeno quando la fonte lo ha dimenticato.
+        let value: conoscenze::Conoscenze = serde_json::from_str(
+            r#"{"schema":1,
+                 "providers":{"www.mirato.example":"generic"},
+                 "sostituzioni":{"vecchio.example":"www.mirato.example"},
+                 "esclusi":["www.mirato.example","mirato.example"]}"#,
+        )
+        .unwrap();
+        let mut profiles = sources::Profiles::default();
+        let mut logos = sources::Logos::new();
+        let mut redirects = catalogue::History::new();
+        let out =
+            apply_conoscenze(Addresses::new(), &mut profiles, &mut logos, &mut redirects, &value);
+        assert!(out.is_empty(), "il successore escluso e' rientrato: {out:?}");
     }
 
     #[test]
