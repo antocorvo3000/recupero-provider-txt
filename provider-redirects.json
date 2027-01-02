@@ -31,13 +31,9 @@
     "target": "https://www.animesaturn.net/",
     "decision": "http_generico"
   },
-  "https://animeunity.cv/": {
-    "target": "https://animeunity.cv/",
-    "decision": "http_403"
-  },
   "https://animeunity.cx/": {
-    "target": "https://animeunity.cx/",
-    "decision": "http_403"
+    "target": "https://animeunity.cv/",
+    "decision": "http_generico"
   },
   "https://animeworld.ac/": {
     "target": "https://www.animeworld.ac/",
@@ -231,10 +227,6 @@
     "target": "https://meufutebol.oneplayhd.com/",
     "decision": "verifica_browser"
   },
-  "https://mkvdrama.net/": {
-    "target": "https://mkvdrama.net/",
-    "decision": "verifica_browser"
-  },
   "https://onlineserietv.com/": {
     "target": "https://onlineserietv.mom/",
     "decision": "sostituito"
@@ -242,10 +234,6 @@
   "https://onlineserietv.lol/": {
     "target": "https://onlineserietv.mom/",
     "decision": "sostituito"
-  },
-  "https://onlineserietv.mom/": {
-    "target": "https://onlineserietv.mom/",
-    "decision": "http_403"
   },
   "https://play.altadefinizionex.date/": {
     "target": "https://alta.altadefinizionex.boats/",
@@ -276,28 +264,24 @@
     "decision": "sostituito"
   },
   "https://streamingcommunityz.gratis/": {
-    "target": "https://streamingcommunityz.gratis/",
-    "decision": "verifica_browser"
+    "target": "https://streamingcommunityz.rentals/",
+    "decision": "http_generico"
   },
   "https://streamingcommunityz.llc/": {
     "target": "https://streamingcommunityz.gratis/",
     "decision": "sostituito"
   },
-  "https://streamingcommunityz.rentals/": {
-    "target": "https://streamingcommunityz.rentals/",
-    "decision": "verifica_browser"
-  },
   "https://streamingcommunityz.services/": {
-    "target": "https://streamingcommunityz.services/",
-    "decision": "verifica_browser"
+    "target": "https://streamingcommunityz.rentals/",
+    "decision": "http_generico"
   },
   "https://streamingcommunityz.technology/": {
-    "target": "https://streamingcommunityz.technology/",
-    "decision": "verifica_browser"
+    "target": "https://streamingcommunityz.rentals/",
+    "decision": "http_generico"
   },
   "https://streamingunity.fun/": {
-    "target": "https://streamingunity.fun/",
-    "decision": "verifica_browser"
+    "target": "https://streamingunity.day/",
+    "decision": "http_generico"
   },
   "https://stremverse1.alwaysdata.net/": {
     "target": "https://stremverse1.alwaysdata.net/",
@@ -331,17 +315,13 @@
     "target": "https://play.altadefinizionex.date/",
     "decision": "sostituito"
   },
-  "https://vixsrc.to/": {
-    "target": "https://vixsrc.to/",
-    "decision": "verifica_browser"
-  },
   "https://watchio-addon.pages.dev/": {
     "target": "https://watchio-addon.pages.dev/configure/",
     "decision": "http_generico"
   },
   "https://www.animesaturn.cx/": {
-    "target": "https://www.animesaturn.net/",
-    "decision": "http_generico"
+    "target": "https://www.animesaturn.cx/",
+    "decision": "http_403"
   },
   "https://www.animesaturn.tv/": {
     "target": "https://animesaturn.net/",
