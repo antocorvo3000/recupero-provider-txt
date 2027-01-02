@@ -19,6 +19,7 @@ https://cb01uno.today
 https://cb01uno.uno
 https://cine-blog01.pics
 https://cinemacitytv.cfd
+https://cotonetnet-cotonet.hf.space
 https://dinostreaming.it
 https://dramadizilerim.org
 https://eurostream.buzz
@@ -36,7 +37,10 @@ https://icv.stremio-italia.eu/manifest.json
 https://il-geniodellostreaming.guru/film
 https://inv.nadeko.net
 https://kissasian.com.ci
+https://kisskh.co
+https://meufutebol.oneplayhd.com
 https://mihon.app
+https://mkvdrama.net
 https://nebula.tv
 https://onlineserietv.mom
 https://pluto.tv/us/watch/live-tv
@@ -50,12 +54,17 @@ https://streamingcommunityz.rentals
 https://streamingcommunityz.services
 https://streamingcommunityz.technology
 https://streamingunity.fun
+https://stremverse1.alwaysdata.net
 https://tantifilm.store/film
 https://torrentio.strem.fun/providers=ilcorsaronero,1337x,apibay|language=italian/manifest.json
+https://tugaflix.vercel.app
+https://tvvoo.stremio-italia.eu/cfg-uk-pt/manifest.json
 https://twitch.tv
 https://vixsrc.to
 https://vsmov.com
 https://watch.plex.tv
+https://watchio-addon.pages.dev
+https://watchly.pi.at.eu.org
 https://www.animesaturn.cx
 https://www.animesaturn.net
 https://www.animeworld.ac
@@ -63,4 +72,5 @@ https://www.animeworld.so
 https://www.arte.tv
 https://www.discoveryplus.com
 https://www.dubbindo.site
+https://www.figarocorso.info/stremio/manifest.json
 https://www.justwatch.com

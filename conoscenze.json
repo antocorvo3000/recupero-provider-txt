@@ -19,6 +19,7 @@
     "evrstrmng.autos": "eurostreaming",
     "evrstrmng.boats": "eurostreaming",
     "evrstrmng.homes": "eurostreaming",
+    "evrstrmng.sbs": "eurostreaming",
     "film-pertutti.info": "filmpertutti",
     "film-pertutti.tattoo": "filmpertutti",
     "filmpertuttiiii.nuovo.live": "filmpertutti",
@@ -41,11 +42,28 @@
     "streamingcommunityz.llc": "streamingcommunity",
     "streamingcommunityz.rentals": "streamingcommunity",
     "streamingcommunityz.services": "streamingcommunity",
+    "streamingcommunityz.technology": "streamingcommunity",
     "tanti-film.tech": "tantifilm",
     "tantifilm.store": "tantifilm",
     "vero.altadefinizionex.loan": "altadefinizioneclick",
     "cinemacitytv.cfd": "cinemacity",
-    "2e89550f1b1c-dubbedanimefeed.baby-beamup.club": "dubbedanimefeed"
+    "2e89550f1b1c-dubbedanimefeed.baby-beamup.club": "dubbedanimefeed",
+    "kisskh.co": "kisskh",
+    "kisskh.id": "kisskh",
+    "kisskh.la": "kisskh",
+    "kisskh.me": "kisskh",
+    "mkvdrama.net": "mkvdrama",
+    "mkvdrama.org": "mkvdrama",
+    "mkvdrama.in": "mkvdrama",
+    "mkvdrama.com": "mkvdrama",
+    "stremverse1.alwaysdata.net": "stremverse",
+    "watchio-addon.pages.dev": "watchio",
+    "watchly.pi.at.eu.org": "watchly",
+    "cotonetnet-cotonet.hf.space": "cotonet",
+    "tvvoo.stremio-italia.eu": "tvvoo",
+    "tugaflix.vercel.app": "tugaflix",
+    "www.figarocorso.info": "figarocorso",
+    "meufutebol.oneplayhd.com": "meufutebol"
   },
   "sostituzioni": {
     "1337x.to": "1337x.pro",
@@ -96,7 +114,19 @@
     "tantifilm.casa": "tantifilm.store",
     "animesaturn.tv": "animesaturn.net",
     "cinemacity.cc": "cinemacitytv.cfd",
-    "anime-doppiati-ita.example.org": "2e89550f1b1c-dubbedanimefeed.baby-beamup.club"
+    "anime-doppiati-ita.example.org": "2e89550f1b1c-dubbedanimefeed.baby-beamup.club",
+    "kisskh.example.org": "kisskh.co",
+    "mkvdrama.example.org": "mkvdrama.net",
+    "stremverse.example.org": "stremverse1.alwaysdata.net",
+    "watchio.example.org": "watchio-addon.pages.dev",
+    "watchly.example.org": "watchly.pi.at.eu.org",
+    "cotonet.example.org": "cotonetnet-cotonet.hf.space",
+    "tvvoo.example.org": "tvvoo.stremio-italia.eu",
+    "tugaflix.example.org": "tugaflix.vercel.app",
+    "figarocorso.example.org": "www.figarocorso.info",
+    "meufutebol.example.org": "meufutebol.oneplayhd.com",
+    "evrstrmng.sbs.example.org": "evrstrmng.sbs",
+    "streamingcommunityz.technology.example.org": "streamingcommunityz.technology"
   },
   "drivers": {
     "hd4me": {
@@ -137,6 +167,45 @@
     },
     "dubbedanimefeed": {
       "mode": "stremio"
+    },
+    "kisskh": {
+      "mode": "json",
+      "search": "/api/DramaList/Search?q={query}",
+      "catalog": "/api/DramaList/MostView",
+      "items": "",
+      "title": "/title",
+      "path": "/drama/{/id}"
+    },
+    "mkvdrama": {
+      "mode": "json",
+      "catalog": "/titles/?page={page}",
+      "items": "/results",
+      "title": "/title",
+      "path": "/{/slug}"
+    },
+    "stremverse": {
+      "mode": "stremio"
+    },
+    "watchio": {
+      "mode": "stremio"
+    },
+    "watchly": {
+      "mode": "stremio"
+    },
+    "cotonet": {
+      "mode": "stremio"
+    },
+    "tvvoo": {
+      "mode": "stremio"
+    },
+    "tugaflix": {
+      "mode": "stremio"
+    },
+    "figarocorso": {
+      "mode": "stremio"
+    },
+    "meufutebol": {
+      "mode": "stremio"
     }
   },
   "cammini": {
@@ -146,7 +215,9 @@
     "il-geniodellostreaming.guru": "/film",
     "tantifilm.store": "/film",
     "casa-cinema.quest": "/film",
-    "casa-cinema.surf": "/film"
+    "casa-cinema.surf": "/film",
+    "www.figarocorso.info": "/stremio/manifest.json",
+    "tvvoo.stremio-italia.eu": "/cfg-uk-pt/manifest.json"
   },
   "esclusi": [
     "altadefinizione.nuovo.live",

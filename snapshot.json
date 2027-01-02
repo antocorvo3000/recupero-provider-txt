@@ -399,7 +399,7 @@
       "https://lordchannel.net/",
       "https://piratestreaming.design/",
       "https://pluto.tv/us/watch/live-tv",
-      "https://streamingcommunityz.technology/",
+      "https://streamingcommunityz.rentals/",
       "https://streamingita.homes/",
       "https://tanti-film.blog/",
       "https://toonitalia.xyz/",
@@ -445,7 +445,7 @@
         "piratestreaming.design": "piratestreaming",
         "pluto.tv": "plutotv",
         "raiplay.it": "raiplay",
-        "streamingcommunityz.technology": "streamingcommunity",
+        "streamingcommunityz.rentals": "streamingcommunity",
         "streamingita.homes": "streamingita",
         "tanti-film.blog": "tantifilm",
         "toonitalia.xyz": "toonitalia",
@@ -593,7 +593,7 @@
         "raiplay.it": [
           "raiplay"
         ],
-        "streamingcommunityz.technology": [
+        "streamingcommunityz.rentals": [
           "streamingcommunity"
         ],
         "streamingita.homes": [
@@ -616,7 +616,7 @@
         ]
       },
       "revisions": {
-        "Stream4me/addon": "6426e26e16e7d776d2c7c93a62800fb734881e4f"
+        "Stream4me/addon": "4c9f8469b75559217a29ce36b18107dfa8ffb0e2"
       }
     },
     "logos": {
@@ -696,7 +696,7 @@
       "resolver:playtube": "https://raw.githubusercontent.com/Stream4me/media/master/resources/thumb/playtube.png",
       "resolver:voe": "https://i.postimg.cc/4xzBfwBd/voe.png",
       "resolver:youdbox": "https://raw.githubusercontent.com/Stream4me/media/master/resources/thumb/youdbox.png",
-      "streamingcommunityz.technology": "https://raw.githubusercontent.com/Stream4me/media/master/resources/thumb/streamingcommunity.png",
+      "streamingcommunityz.rentals": "https://raw.githubusercontent.com/Stream4me/media/master/resources/thumb/streamingcommunity.png",
       "streamingita.homes": "https://raw.githubusercontent.com/Stream4me/media/master/resources/thumb/streamingita.png",
       "tanti-film.blog": "https://raw.githubusercontent.com/Stream4me/media/master/resources/thumb/tantifilm.png",
       "toonitalia.xyz": "https://raw.githubusercontent.com/Stream4me/media/master/resources/thumb/toonitalia.png",
@@ -940,7 +940,7 @@
       "https://cb01net.lol/",
       "https://cinemacity.cc/",
       "https://dlstreams.pk/",
-      "https://evrstrmng.sbs/",
+      "https://eurostreamings.digital/",
       "https://guarda-serie.ovh/",
       "https://guardahd.stream/",
       "https://guardaplay.autos/",
@@ -967,7 +967,7 @@
         "cb01net.lol": "cb01",
         "cinemacity.cc": "cinemacity",
         "dlstreams.pk": "dlhd",
-        "evrstrmng.sbs": "eurostreaming",
+        "eurostreamings.digital": "eurostreaming",
         "guarda-serie.ovh": "guardaserie",
         "guardahd.stream": "guardahd",
         "guardaplay.autos": "guardaflix",
@@ -1022,7 +1022,7 @@
         "dlstreams.pk": [
           "dlhd"
         ],
-        "evrstrmng.sbs": [
+        "eurostreamings.digital": [
           "eurostreaming"
         ],
         "guarda-serie.ovh": [
@@ -1064,7 +1064,7 @@
         ]
       },
       "revisions": {
-        "qwertyuiop8899/streamvix": "6aa9126e40c0dca5d5207a07ab645026ca99acf7"
+        "qwertyuiop8899/streamvix": "550baf1108ec6134518a0ddc4e3123c105f8040e"
       }
     },
     "logos": {}

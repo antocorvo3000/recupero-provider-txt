@@ -203,6 +203,14 @@
     "target": "https://inv.nadeko.net/feed/popular",
     "decision": "http_generico"
   },
+  "https://kisskh.co/": {
+    "target": "https://kisskh.co/",
+    "decision": "verifica_browser"
+  },
+  "https://meufutebol.oneplayhd.com/": {
+    "target": "https://meufutebol.oneplayhd.com/",
+    "decision": "verifica_browser"
+  },
   "https://onlineserietv.com/": {
     "target": "https://onlineserietv.mom/",
     "decision": "sostituito"
@@ -267,6 +275,10 @@
     "target": "https://streamingunity.fun/",
     "decision": "verifica_browser"
   },
+  "https://stremverse1.alwaysdata.net/": {
+    "target": "https://stremverse1.alwaysdata.net/",
+    "decision": "login"
+  },
   "https://tanti-film.blog/": {
     "target": "https://tantifilm.store/",
     "decision": "sostituito"
@@ -294,6 +306,10 @@
   "https://vero.altadefinizionex.loan/": {
     "target": "https://play.altadefinizionex.date/",
     "decision": "sostituito"
+  },
+  "https://watchio-addon.pages.dev/": {
+    "target": "https://watchio-addon.pages.dev/configure/",
+    "decision": "http_generico"
   },
   "https://www.animesaturn.cx/": {
     "target": "https://www.animesaturn.net/",

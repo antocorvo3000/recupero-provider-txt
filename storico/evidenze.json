@@ -43,7 +43,7 @@
   },
   {
     "source": "Stream4me/addon",
-    "revision": "6426e26e16e7d776d2c7c93a62800fb734881e4f",
+    "revision": "4c9f8469b75559217a29ce36b18107dfa8ffb0e2",
     "files": [
       "channels.json",
       "channels/1337x.py",
@@ -98,7 +98,7 @@
   },
   {
     "source": "qwertyuiop8899/streamvix",
-    "revision": "6aa9126e40c0dca5d5207a07ab645026ca99acf7",
+    "revision": "550baf1108ec6134518a0ddc4e3123c105f8040e",
     "files": [
       "config/domains.json",
       "config/provider_urls.json",

@@ -262,6 +262,10 @@
       "host": "cinestore.cinetecadibologna.it"
     },
     {
+      "profile": "cotonet",
+      "host": "cotonetnet-cotonet.hf.space"
+    },
+    {
       "profile": "daddylive",
       "host": "daddylive.dad"
     },
@@ -300,6 +304,10 @@
     {
       "profile": "eurostreaming",
       "host": "evrstrmng.sbs"
+    },
+    {
+      "profile": "figarocorso",
+      "host": "figarocorso.info"
     },
     {
       "profile": "filmpertutti",
@@ -358,8 +366,20 @@
       "host": "kissasian.com.ci"
     },
     {
+      "profile": "kisskh",
+      "host": "kisskh.co"
+    },
+    {
+      "profile": "meufutebol",
+      "host": "meufutebol.oneplayhd.com"
+    },
+    {
       "profile": "streamcenter",
       "host": "mihon.app"
+    },
+    {
+      "profile": "mkvdrama",
+      "host": "mkvdrama.net"
     },
     {
       "profile": "nebula",
@@ -406,12 +426,24 @@
       "host": "streamingunity.fun"
     },
     {
+      "profile": "stremverse",
+      "host": "stremverse1.alwaysdata.net"
+    },
+    {
       "profile": "tantifilm",
       "host": "tantifilm.store"
     },
     {
       "profile": "torrentio",
       "host": "torrentio.strem.fun"
+    },
+    {
+      "profile": "tugaflix",
+      "host": "tugaflix.vercel.app"
+    },
+    {
+      "profile": "tvvoo",
+      "host": "tvvoo.stremio-italia.eu"
     },
     {
       "profile": "twitch",
@@ -428,6 +460,14 @@
     {
       "profile": "plexwatch",
       "host": "watch.plex.tv"
+    },
+    {
+      "profile": "watchio",
+      "host": "watchio-addon.pages.dev"
+    },
+    {
+      "profile": "watchly",
+      "host": "watchly.pi.at.eu.org"
     }
   ],
   "drivers": [
@@ -460,6 +500,12 @@
       }
     },
     {
+      "profile": "cotonet",
+      "driver": {
+        "mode": "stremio"
+      }
+    },
+    {
       "profile": "dubbedanimefeed",
       "driver": {
         "mode": "stremio"
@@ -470,6 +516,12 @@
       "driver": {
         "cards": ".post-thumb a[title]",
         "mode": "html"
+      }
+    },
+    {
+      "profile": "figarocorso",
+      "driver": {
+        "mode": "stremio"
       }
     },
     {
@@ -494,10 +546,67 @@
       }
     },
     {
+      "profile": "kisskh",
+      "driver": {
+        "catalog": "/api/DramaList/MostView",
+        "items": "",
+        "mode": "json",
+        "path": "/drama/{/id}",
+        "search": "/api/DramaList/Search?q={query}",
+        "title": "/title"
+      }
+    },
+    {
+      "profile": "meufutebol",
+      "driver": {
+        "mode": "stremio"
+      }
+    },
+    {
+      "profile": "mkvdrama",
+      "driver": {
+        "catalog": "/titles/?page={page}",
+        "items": "/results",
+        "mode": "json",
+        "path": "/{/slug}",
+        "title": "/title"
+      }
+    },
+    {
+      "profile": "stremverse",
+      "driver": {
+        "mode": "stremio"
+      }
+    },
+    {
       "profile": "tantifilm",
       "driver": {
         "cards": "a[href*=\"/film-in-italiano/\"]",
         "mode": "html"
+      }
+    },
+    {
+      "profile": "tugaflix",
+      "driver": {
+        "mode": "stremio"
+      }
+    },
+    {
+      "profile": "tvvoo",
+      "driver": {
+        "mode": "stremio"
+      }
+    },
+    {
+      "profile": "watchio",
+      "driver": {
+        "mode": "stremio"
+      }
+    },
+    {
+      "profile": "watchly",
+      "driver": {
+        "mode": "stremio"
       }
     }
   ],

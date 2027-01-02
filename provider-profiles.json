@@ -25,6 +25,7 @@
     "cine-blog01.pics": "cineblog001",
     "cinemacitytv.cfd": "cinemacity",
     "cinestore.cinetecadibologna.it": "cinetecadibologna",
+    "cotonetnet-cotonet.hf.space": "cotonet",
     "daddylive.dad": "daddylive",
     "dinostreaming.it": "dinostreaming",
     "discoveryplus.com": "discoveryplus",
@@ -35,6 +36,7 @@
     "eurostream.buzz": "eurostreaming",
     "evrstrmng.homes": "eurostreaming",
     "evrstrmng.sbs": "eurostreaming",
+    "figarocorso.info": "figarocorso",
     "film-pertutti.info": "filmpertutti",
     "film-pertutti.tattoo": "filmpertutti",
     "filmsenzalimit.online": "filmsenzalimiti",
@@ -49,7 +51,10 @@
     "inv.nadeko.net": "invidious",
     "justwatch.com": "justwatch",
     "kissasian.com.ci": "drama_public_player",
+    "kisskh.co": "kisskh",
+    "meufutebol.oneplayhd.com": "meufutebol",
     "mihon.app": "streamcenter",
+    "mkvdrama.net": "mkvdrama",
     "nebula.tv": "nebula",
     "onlineserietv.mom": "toonitalia",
     "pluto.tv": "plutotv",
@@ -62,12 +67,17 @@
     "streamingcommunityz.services": "streamingcommunity",
     "streamingcommunityz.technology": "streamingcommunity",
     "streamingunity.fun": "streamingcommunity",
+    "stremverse1.alwaysdata.net": "stremverse",
     "tantifilm.store": "tantifilm",
     "torrentio.strem.fun": "torrentio",
+    "tugaflix.vercel.app": "tugaflix",
+    "tvvoo.stremio-italia.eu": "tvvoo",
     "twitch.tv": "twitch",
     "vixsrc.to": "vixsrc",
     "vsmov.com": "drama_embed_api",
-    "watch.plex.tv": "plexwatch"
+    "watch.plex.tv": "plexwatch",
+    "watchio-addon.pages.dev": "watchio",
+    "watchly.pi.at.eu.org": "watchly"
   },
   "video": {
     "ahvsh.com": "streamhide",
@@ -203,6 +213,9 @@
     "cinestore.cinetecadibologna.it": [
       "cinetecadibologna"
     ],
+    "cotonetnet-cotonet.hf.space": [
+      "cotonet"
+    ],
     "daddylive.dad": [
       "daddylive"
     ],
@@ -232,6 +245,9 @@
     ],
     "evrstrmng.sbs": [
       "eurostreaming"
+    ],
+    "figarocorso.info": [
+      "figarocorso"
     ],
     "film-pertutti.info": [
       "filmpertutti"
@@ -276,8 +292,17 @@
     "kissasian.com.ci": [
       "drama_public_player"
     ],
+    "kisskh.co": [
+      "kisskh"
+    ],
+    "meufutebol.oneplayhd.com": [
+      "meufutebol"
+    ],
     "mihon.app": [
       "streamcenter"
+    ],
+    "mkvdrama.net": [
+      "mkvdrama"
     ],
     "nebula.tv": [
       "nebula"
@@ -316,11 +341,20 @@
     "streamingunity.fun": [
       "streamingcommunity"
     ],
+    "stremverse1.alwaysdata.net": [
+      "stremverse"
+    ],
     "tantifilm.store": [
       "tantifilm"
     ],
     "torrentio.strem.fun": [
       "torrentio"
+    ],
+    "tugaflix.vercel.app": [
+      "tugaflix"
+    ],
+    "tvvoo.stremio-italia.eu": [
+      "tvvoo"
     ],
     "twitch.tv": [
       "twitch"
@@ -334,6 +368,12 @@
     ],
     "watch.plex.tv": [
       "plexwatch"
+    ],
+    "watchio-addon.pages.dev": [
+      "watchio"
+    ],
+    "watchly.pi.at.eu.org": [
+      "watchly"
     ]
   }
 }
