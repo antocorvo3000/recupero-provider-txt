@@ -219,6 +219,10 @@
     "target": "https://inv.nadeko.net/feed/popular",
     "decision": "http_generico"
   },
+  "https://italia.altadefinizionex.garden/": {
+    "target": "https://italia.altadefinizionex.garden/",
+    "decision": "verifica_browser"
+  },
   "https://kisskh.co/": {
     "target": "https://kisskh.co/",
     "decision": "verifica_browser"
@@ -240,7 +244,7 @@
     "decision": "sostituito"
   },
   "https://pluto.tv/us/watch/live-tv": {
-    "target": "https://pluto.tv/it/watch/live-tv/",
+    "target": "https://pluto.tv/us/watch/live-tv/",
     "decision": "http_generico"
   },
   "https://serietv.guardaseriex.online/": {
@@ -324,8 +328,8 @@
     "decision": "http_generico"
   },
   "https://www.animesaturn.cx/": {
-    "target": "https://www.animesaturn.net/",
-    "decision": "http_generico"
+    "target": "https://www.animesaturn.cx/",
+    "decision": "http_403"
   },
   "https://www.animesaturn.tv/": {
     "target": "https://animesaturn.net/",
