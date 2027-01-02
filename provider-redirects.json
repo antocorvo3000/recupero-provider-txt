@@ -164,8 +164,12 @@
     "decision": "http_generico"
   },
   "https://gratis.altadefinizionex.garden/": {
-    "target": "https://italia.altadefinizionex.garden",
+    "target": "https://guarda.altadefinizionex.yachts",
     "decision": "origine_estranea"
+  },
+  "https://guarda.altadefinizionex.yachts/": {
+    "target": "https://guarda.altadefinizionex.yachts/",
+    "decision": "verifica_browser"
   },
   "https://guardaplay.autos/": {
     "target": "https://guardaplay.beauty/",
@@ -328,8 +332,8 @@
     "decision": "http_generico"
   },
   "https://www.animesaturn.cx/": {
-    "target": "https://www.animesaturn.net/",
-    "decision": "http_generico"
+    "target": "https://www.animesaturn.cx/",
+    "decision": "http_403"
   },
   "https://www.animesaturn.tv/": {
     "target": "https://animesaturn.net/",
